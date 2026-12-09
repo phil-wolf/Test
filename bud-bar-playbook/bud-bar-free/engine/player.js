@@ -26,7 +26,7 @@
   var LAST = screens.length - 1;
 
   /* Learner state. Saved to cmi.suspend_data as compact JSON. */
-  var st = { i: 0, max: 0, quiz: { a: [], s: null, n: 0 }, calc: null };
+  var st = { i: 0, max: 0, quiz: { a: [], s: null, n: 0 }, calc: null, chk: [] };
   var status = 'incomplete';
   var startedAt = Date.now();
   var saveTimer = null;
@@ -47,6 +47,7 @@
           st.max = d.m | 0;
           if (d.q) st.quiz = { a: d.q.a || [], s: d.q.s == null ? null : d.q.s, n: d.q.n | 0 };
           st.calc = d.c || null;
+          st.chk = Array.isArray(d.k) ? d.k : [];
         }
       } catch (e) { /* ignore bad data from an older version */ }
     }
@@ -60,7 +61,7 @@
   function save() {
     clearTimeout(saveTimer);
     S.set('cmi.core.lesson_location', String(st.i));
-    S.set('cmi.suspend_data', JSON.stringify({ v: 1, m: st.max, q: st.quiz, c: st.calc }));
+    S.set('cmi.suspend_data', JSON.stringify({ v: 1, m: st.max, q: st.quiz, c: st.calc, k: st.chk }));
     S.commit();
   }
   function saveSoon() { clearTimeout(saveTimer); saveTimer = setTimeout(save, 800); }
@@ -210,7 +211,58 @@
   function closeMenuIfOverlay() { if (!wide.matches) setMenu(false); }
 
   /* ---------------- Embeds ---------------- */
-  var EMBEDS = { quiz: renderQuiz, calculator: renderCalculator };
+  var EMBEDS = { quiz: renderQuiz, calculator: renderCalculator, checklist: renderChecklist };
+
+  /* Self-check: one Yes / Somewhat / Not yet row per statement, scored live. Not graded. */
+  function renderChecklist(box, data) {
+    var items = data.statements_html, choices = data.choices;
+    if (data.intro_html) box.appendChild(el('p', null, data.intro_html));
+    var wrap = el('div', 'checklist');
+    items.forEach(function (t, qi) {
+      var fs = el('fieldset', 'chk-row');
+      fs.appendChild(el('legend', null, '<span class="qnum">' + (qi + 1) + ' of ' + items.length + '</span> ' + t));
+      var opts = el('div', 'chk-opts');
+      choices.forEach(function (c, ci) {
+        var id = 'k' + qi + 'c' + ci;
+        var lab = el('label', 'chk-opt');
+        lab.htmlFor = id;
+        var inp = el('input');
+        inp.type = 'radio'; inp.name = 'k' + qi; inp.id = id; inp.value = String(ci);
+        if (st.chk[qi] === ci) inp.checked = true;
+        inp.addEventListener('change', function () { st.chk[qi] = ci; update(); saveSoon(); });
+        lab.append(inp, el('span', null, c.label_html));
+        opts.appendChild(lab);
+      });
+      fs.appendChild(opts);
+      wrap.appendChild(fs);
+    });
+    box.appendChild(wrap);
+    var out = el('div', 'chk-result');
+    out.setAttribute('role', 'status');
+    out.setAttribute('aria-live', 'polite');
+    box.appendChild(out);
+    if (data.note_html) box.appendChild(el('p', 'chk-note', data.note_html));
+
+    function update() {
+      var done = 0, pts = 0, maxPts = 0;
+      var top = Math.max.apply(null, choices.map(function (c) { return c.points; }));
+      items.forEach(function (t, qi) {
+        maxPts += top;
+        var ci = st.chk[qi];
+        if (typeof ci === 'number' && choices[ci]) { done++; pts += choices[ci].points; }
+      });
+      if (done < items.length) {
+        out.className = 'chk-result';
+        out.textContent = 'Answered ' + done + ' of ' + items.length + '. Your result appears when every statement has an answer.';
+        return;
+      }
+      var band = data.results.filter(function (b) { return pts >= b.min; })[0] || data.results[data.results.length - 1];
+      out.className = 'chk-result done';
+      out.innerHTML = '<p class="chk-score">Your score: ' + pts + ' of ' + maxPts + '</p><p class="chk-title">' +
+        band.title_html + '</p><p>' + band.text_html + '</p>';
+    }
+    update();
+  }
 
   function renderQuiz(box, data) {
     var qs = data.questions;

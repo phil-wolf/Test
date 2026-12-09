@@ -2,8 +2,8 @@
 window.COURSE_DATA = {
  "id": "com.cashom.budbar.paidsample",
  "title": "Bud Bar Business Playbook: Staffing & the Certified Service Standard (Sample)",
- "version": "1.0.4",
- "built": "2026-11-20 19:22",
+ "version": "1.0.5",
+ "built": "2026-12-09 15:42",
  "completion": "end",
  "passing_score": null,
  "logo_mark": "cashom-mark.png",

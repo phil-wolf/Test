@@ -1,0 +1,44 @@
+# Your first 90 days
+
+## Days 1–30: confirm and set up
+
+Do these before you spend money on equipment or take a deposit:
+
+1. **Confirm the rules** for your state, county, and city, and which model they allow. [PHILIP TO VERIFY]
+2. **Talk to a cannabis attorney** about your model and your client contract. [PHILIP TO VERIFY]
+3. **Talk to an accountant** about business structure, taxes, and bookkeeping.
+4. **Form and register the business** in your state.
+5. **Get insurance quotes** from insurers who cover cannabis event services. [PHILIP TO VERIFY — coverage types and requirements]
+6. **Get THC ServePro certified** yourself, so you can train and lead staff to the same standard.
+
+## Days 31–60: build your offer
+
+- **Packages:** two or three clear packages (for example: Basic, Standard, Premium) with hours, staff, and what's included.
+- **Pricing:** use the calculator from earlier with real quotes, and set a minimum booking.
+- **Contract and intake form:** a client contract reviewed by your attorney, and an intake form for every booking. [PHILIP TO VERIFY]
+- **Equipment:** buy only what your packages need. Rent or borrow the rest at first.
+- **One-page overview:** services, certified staff, responsible-service approach, and contact details.
+- **Simple online presence:** a basic website or booking page with photos and an inquiry form.
+
+## Days 61–90: first bookings
+
+- **Make a list** of 25 planners, event producers, venues, and caterers in your area.
+- **Contact five a week:** call or email, use your 30-second pitch, and send your overview.
+- **Run a test event:** a small event for friends or a partner vendor, where allowed, to practice setup, timing, and service. [PHILIP TO VERIFY]
+- **Ask for feedback** after every event, and ask happy clients for a review and a referral.
+- **Book your first paid event,** and use the intake form for every booking.
+
+## Track these numbers
+
+Start a simple spreadsheet on day one and update it after every event:
+
+| Number | Why it matters |
+|---|---|
+| Inquiries and bookings | Shows whether your outreach is working |
+| Revenue per event | Shows whether your packages are priced right |
+| Costs per event | Labor, supplies, travel, and other costs |
+| Profit per event | What's left before taxes and your own time |
+| Referral sources | Tells you which planners and vendors to focus on |
+| Startup costs recovered | How close you are to break-even |
+
+> If after 90 days you have no bookings, review your pricing, your outreach list, and your pitch before spending more money.

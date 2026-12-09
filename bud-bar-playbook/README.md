@@ -4,7 +4,7 @@ Two SCORM 1.2 packages, built from editable content files:
 
 | Package | Zip to upload | Status reported to the LMS |
 |---|---|---|
-| **Free:** "Is a bud bar business right for you?" (4 modules + 5-question quiz, ~20 min) | `bud-bar-free_scorm12.zip` | `passed` / `failed` (80% to pass) + score |
+| **Free:** "Is a bud bar business right for you?" (7 modules + 10-question quiz, ~45 min) | `bud-bar-free_scorm12.zip` | `passed` / `failed` (80% to pass) + score |
 | **Paid sample:** "Staffing & the Certified Service Standard" (~10 min, intake form, 3-question check) | `bud-bar-paid-sample_scorm12.zip` | `completed` (on reaching the last screen) + knowledge-check score |
 
 Everything is plain HTML/CSS/JavaScript with no external CDNs: fonts, logo and code are all inside each zip.
@@ -40,14 +40,18 @@ content/
   free/
     course.json               title, version, passing score, module order
     01-what-is-a-bud-bar.md   one Markdown file per module
-    02-business-models.md
-    03-costs-and-revenue.md
+    02-right-for-you.md
+    self-check.json           self-check statements, points, result bands
+    03-your-clients.md
+    04-business-models.md
+    05-costs-and-revenue.md
     calculator.json           calculator labels + example dollar figures
-    04-state-landscape.md
+    06-state-landscape.md
     state-table.json          the state list and statuses
-    05-quiz.md
+    07-first-90-days.md
+    08-quiz.md
     quiz.json                 quiz questions, answers, feedback
-    06-next-steps.md          end screen, paid-playbook link
+    09-next-steps.md          recap, end screen, paid-playbook link
   paid-sample/
     course.json
     01-staffing-and-certified-service.md
@@ -75,6 +79,7 @@ Normal paragraph text. **bold**, *italic*, [link text](https://example.com)
 
 [[calculator:calculator.json]]          <- interactive pieces ("embeds")
 [[quiz:quiz.json]]
+[[checklist:self-check.json]]           <- ungraded Yes / Somewhat / Not yet self-check
 [[state-table:state-table.json]]
 [[download:intake-form.json|Button text]]
 ```
@@ -176,4 +181,4 @@ To see exactly what the course sent, open the registration's details or launch h
 
 ## 5. Before real learners see this
 
-Go through **`VERIFY_LIST.md`**. It lists every `[PHILIP TO VERIFY]` item with file, line and screen. Fix each in the content file, delete the marker, and rebuild; the list updates itself. Also replace the placeholder link `https://example.com/bud-bar-playbook` in `content/free/06-next-steps.md` and `content/paid-sample/03-sample-complete.md`.
+Go through **`VERIFY_LIST.md`**. It lists every `[PHILIP TO VERIFY]` item with file, line and screen. Fix each in the content file, delete the marker, and rebuild; the list updates itself. Also replace the placeholder link `https://example.com/bud-bar-playbook` in `content/free/09-next-steps.md` and `content/paid-sample/03-sample-complete.md`.

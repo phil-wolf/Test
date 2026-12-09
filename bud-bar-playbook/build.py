@@ -217,7 +217,28 @@ def handle_embed(kind, fname, label, ctx, where):
         return {"html": f'<p class="download"><a class="btn btn-primary" href="downloads/{out_name}" '
                         f'target="_blank" rel="noopener">{text}<span class="sr-only"> (opens in a new tab)</span></a></p>'}
 
-    raise BuildError(f"{where}: unknown embed [[{kind}:...]] (use quiz, calculator, state-table, or download)")
+    if kind == "checklist":
+        items = data.get("statements") or []
+        choices = data.get("choices") or []
+        bands = data.get("results") or []
+        if not items or len(choices) < 2 or not bands:
+            raise BuildError(f"{rel}: needs \"statements\", at least 2 \"choices\", and \"results\"")
+        for c in choices:
+            if not isinstance(c.get("points"), (int, float)):
+                raise BuildError(f"{rel}: every choice needs a number in \"points\"")
+        for b in bands:
+            if not isinstance(b.get("min"), (int, float)):
+                raise BuildError(f"{rel}: every result needs a number in \"min\"")
+        return {"embed": "checklist", "data": {
+            "intro_html": inline(data.get("intro", "")),
+            "statements_html": [inline(t) for t in items],
+            "choices": [{"label_html": inline(c["label"]), "points": c["points"]} for c in choices],
+            "results": sorted([{"min": b["min"], "title_html": inline(b["title"]), "text_html": inline(b["text"])}
+                               for b in bands], key=lambda b: -b["min"]),
+            "note_html": inline(data.get("note", "")),
+        }}
+
+    raise BuildError(f"{where}: unknown embed [[{kind}:...]] (use quiz, calculator, checklist, state-table, or download)")
 
 
 def render_form(data, cfg):

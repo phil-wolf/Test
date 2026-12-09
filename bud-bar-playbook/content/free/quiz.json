@@ -13,6 +13,28 @@
       "feedback": "A bud bar sells a service at private events: setup, trained staff, education, and the guest experience."
     },
     {
+      "question": "Your self-check shows \"Not yet\" for savings and event experience. What's the most sensible next step?",
+      "options": [
+        "Launch anyway and use deposits to cover startup costs",
+        "Give up on the idea",
+        "Work events for an established company and build savings before launching",
+        "Skip the self-check and focus on marketing"
+      ],
+      "answer": 3,
+      "feedback": "A \"Not yet\" tells you what to build first. Working events and building savings closes the gap before you spend money."
+    },
+    {
+      "question": "What does a wedding or event planner usually care about most when choosing a bud bar?",
+      "options": [
+        "A reliable vendor who shows up prepared and doesn't cause problems",
+        "The lowest possible price",
+        "How many social media followers you have",
+        "Whether you sell cannabis products"
+      ],
+      "answer": 1,
+      "feedback": "Planners put their reputation on every vendor they recommend. Reliability and low risk matter most."
+    },
+    {
       "question": "Which group is the best source of repeat bookings?",
       "options": [
         "Walk-in shoppers",
@@ -22,6 +44,17 @@
       ],
       "answer": 2,
       "feedback": "Planners and event producers book many events a year. One good relationship can mean steady work."
+    },
+    {
+      "question": "Where is a good place to meet planners and event producers?",
+      "options": [
+        "Industry networking groups, venue open houses, and introductions from other vendors",
+        "Only through paid online ads",
+        "Cold-calling couples from wedding announcements",
+        "Waiting for them to find you"
+      ],
+      "answer": 1,
+      "feedback": "Planners and event producers meet vendors through industry groups, venue events, and referrals from caterers, DJs, and other service providers."
     },
     {
       "question": "Which bud bar business model is allowed?",
@@ -55,6 +88,28 @@
       ],
       "answer": 2,
       "feedback": "Break-even = startup costs ÷ profit per event. $4,000 ÷ $800 = 5 events."
+    },
+    {
+      "question": "In your first 30 days, what should you do before buying equipment or taking a deposit?",
+      "options": [
+        "Print business cards",
+        "Book as many events as possible",
+        "Hire a full team",
+        "Confirm state, county, and city rules for your model"
+      ],
+      "answer": 4,
+      "feedback": "Rules decide which model you can run. Confirm them first, with help from a cannabis attorney."
+    },
+    {
+      "question": "Why run a small test event before your first paid booking?",
+      "options": [
+        "To practice setup, timing, and service before a paying client is watching",
+        "Because it's required to get a license",
+        "To avoid buying insurance",
+        "So you can skip using an intake form"
+      ],
+      "answer": 1,
+      "feedback": "A test event, where allowed, lets you find problems with setup, timing, and service while the stakes are low."
     }
   ]
 }

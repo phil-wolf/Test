@@ -2,8 +2,8 @@
 window.COURSE_DATA = {
  "id": "com.cashom.budbar.free",
  "title": "Bud Bar Business Playbook: Is a Bud Bar Business Right for You?",
- "version": "1.0.4",
- "built": "2026-11-20 19:22",
+ "version": "1.0.5",
+ "built": "2026-12-09 15:42",
  "completion": "quiz",
  "passing_score": 80,
  "logo_mark": "cashom-mark.png",
@@ -49,8 +49,136 @@ window.COURSE_DATA = {
    ]
   },
   {
-   "id": "02-business-models",
-   "file": "02-business-models.md",
+   "id": "02-right-for-you",
+   "file": "02-right-for-you.md",
+   "title": "Is this business right for you?",
+   "screens": [
+    {
+     "title_html": "What the work is really like",
+     "blocks": [
+      {
+       "html": "<p>Running a bud bar is part event work, part sales, part small-business admin.</p><ul><li><strong>Nights and weekends:</strong> most events are Friday to Sunday, and peak wedding season fills fast.</li><li><strong>Long event days:</strong> loading, travel, setup, service, teardown, and the drive home. A 4-hour event can be a 9-hour day.</li><li><strong>Selling every week:</strong> bookings come from calls, follow-ups, and relationships with planners and event producers.</li><li><strong>Admin:</strong> quotes, contracts, invoices, staff schedules, and bookkeeping.</li><li><strong>Uneven income:</strong> busy months and slow months. You need savings to cover the gaps.</li></ul>"
+      }
+     ]
+    },
+    {
+     "title_html": "Skills that matter most",
+     "blocks": [
+      {
+       "html": "<div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Skill</th><th scope=\"col\">Why it matters</th></tr></thead><tbody><tr><th scope=\"row\">Product knowledge</th><td>Guests and clients trust you to explain products, effects, and pacing</td></tr><tr><th scope=\"row\">Guest service</th><td>You manage the room, not just the bar</td></tr><tr><th scope=\"row\">Sales</th><td>No bookings, no business</td></tr><tr><th scope=\"row\">Reliability</th><td>Planners only recommend vendors who show up on time and set up right</td></tr><tr><th scope=\"row\">Money tracking</th><td>Small mistakes in pricing or costs wipe out profit</td></tr><tr><th scope=\"row\">Leading a team</th><td>Your staff represent your brand at every event</td></tr></tbody></table></div><p>You do not need all of these on day one. You need to know which ones you are missing and how you will cover them.</p>"
+      }
+     ]
+    },
+    {
+     "title_html": "Quick self-check",
+     "blocks": [
+      {
+       "html": "<p>Answer honestly. This is not graded and nothing is sent anywhere.</p>"
+      },
+      {
+       "embed": "checklist",
+       "data": {
+        "intro_html": "For each statement, choose <strong>Yes</strong>, <strong>Somewhat</strong>, or <strong>Not yet</strong>.",
+        "statements_html": [
+         "I know cannabis product types, effects, and pacing well enough to explain them to first-time guests.",
+         "I can work most Friday, Saturday, and Sunday nights during event season.",
+         "I stay calm and keep service moving when an event gets busy or something goes wrong.",
+         "I'm willing to call, email, and meet planners and event producers to ask for their business.",
+         "I can track income and costs for each event and stick to a budget.",
+         "I have, or can raise, enough money to cover startup costs without relying on the first events.",
+         "I have reliable transportation that can carry a bar setup and supplies.",
+         "I'm willing to research and confirm state and local rules before I take any bookings.",
+         "I'm comfortable hiring, training, and leading a small team.",
+         "I can handle income that changes from month to month."
+        ],
+        "choices": [
+         {
+          "label_html": "Yes",
+          "points": 2
+         },
+         {
+          "label_html": "Somewhat",
+          "points": 1
+         },
+         {
+          "label_html": "Not yet",
+          "points": 0
+         }
+        ],
+        "results": [
+         {
+          "min": 15,
+          "title_html": "Strong fit",
+          "text_html": "You have most of what this business needs. Keep going, and use the rest of this course to check the numbers and the rules in your state."
+         },
+         {
+          "min": 9,
+          "title_html": "Possible fit",
+          "text_html": "You have a base to build on. Look at your \"Somewhat\" and \"Not yet\" answers and make a plan to close those gaps before you launch."
+         },
+         {
+          "min": 0,
+          "title_html": "Not yet",
+          "text_html": "That's useful to know now, before you spend money. The next screen covers ways to build experience and savings first."
+         }
+        ],
+        "note_html": "This self-check is a starting point for your own planning, not a prediction of success."
+       }
+      }
+     ]
+    },
+    {
+     "title_html": "If you're not ready yet",
+     "blocks": [
+      {
+       "html": "<p>A \"not yet\" is useful information. Ways to close the gap:</p><ul><li><strong>Work events first:</strong> staff for an established bud bar, caterer, or mobile bar company to learn how events run.</li><li><strong>Get certified:</strong> complete THC ServePro certification so you can show clients and venues a service standard.</li><li><strong>Find a mentor:</strong> free small-business mentors are available through SCORE and local Small Business Development Centers.</li><li><strong>Build savings:</strong> set a target for startup costs plus three months of personal expenses.</li><li><strong>Start learning your state's rules now:</strong> they decide which model you can run. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li></ul>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "03-your-clients",
+   "file": "03-your-clients.md",
+   "title": "Your clients",
+   "screens": [
+    {
+     "title_html": "Four client types, four sets of needs",
+     "blocks": [
+      {
+       "html": "<div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Client</th><th scope=\"col\">What they want from you</th><th scope=\"col\">What they ask first</th></tr></thead><tbody><tr><th scope=\"row\">Couples</th><td>A smooth, memorable part of their wedding or party</td><td>\"What does it cost and what's included?\"</td></tr><tr><th scope=\"row\">Wedding and event planners</th><td>A vendor who makes them look good and causes no problems</td><td>\"Are you insured, and have you worked this venue?\" <mark class=\"verify\">[PHILIP TO VERIFY — insurance requirements vary]</mark></td></tr><tr><th scope=\"row\">Event producers</th><td>Reliable service they can book again and again</td><td>\"Can you handle this guest count and timeline?\"</td></tr><tr><th scope=\"row\">Corporate hosts</th><td>Professional, low-risk service that fits their brand</td><td>\"How do you manage guest safety and responsible service?\"</td></tr></tbody></table></div><p>Couples book once. Planners, event producers, and corporate hosts can book many times.</p>"
+      }
+     ]
+    },
+    {
+     "title_html": "Why planners and event producers come first",
+     "blocks": [
+      {
+       "html": "<ul><li><strong>Repeat work:</strong> one planner may run dozens of events a year.</li><li><strong>Referrals:</strong> couples and companies ask their planner who to hire.</li><li><strong>Credibility:</strong> being on a planner's or venue's vendor list tells clients you are safe to book.</li><li><strong>Fewer sales calls:</strong> one relationship can replace many one-off pitches.</li></ul><p>Many other service providers can refer you too: caterers, mobile bar companies, DJs, photographers, and venue coordinators.</p>"
+      }
+     ]
+    },
+    {
+     "title_html": "Where to meet them",
+     "blocks": [
+      {
+       "html": "<ul><li>Local wedding and event industry networking groups</li><li>Bridal and event shows (where cannabis vendors are allowed) <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li>Venue open houses and vendor showcases</li><li>Introductions from caterers, DJs, and other vendors you work with</li><li>Social media, with care: platforms limit cannabis promotion <mark class=\"verify\">[PHILIP TO VERIFY — check each platform's current rules]</mark></li></ul><p>Bring a one-page overview with your services, your certified staff, and how you handle responsible service.</p>"
+      }
+     ]
+    },
+    {
+     "title_html": "A 30-second pitch",
+     "blocks": [
+      {
+       "html": "<p>Practice saying it out loud until it sounds natural:</p><div class=\"callout\"><p>\"I run [Company], a mobile cannabis bar service for private events. We bring the setup and THC ServePro certified staff who guide guests, pace service, and keep things running smoothly. We work with planners and event producers to make the cannabis part of an event simple and low-risk. Can I send you our one-page overview?\"</p></div><p>Change the details to match your model and what is allowed in your state. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></p>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "04-business-models",
+   "file": "04-business-models.md",
    "title": "Business models",
    "screens": [
     {
@@ -88,8 +216,8 @@ window.COURSE_DATA = {
    ]
   },
   {
-   "id": "03-costs-and-revenue",
-   "file": "03-costs-and-revenue.md",
+   "id": "05-costs-and-revenue",
+   "file": "05-costs-and-revenue.md",
    "title": "Startup costs and event math",
    "screens": [
     {
@@ -218,8 +346,8 @@ window.COURSE_DATA = {
    ]
   },
   {
-   "id": "04-state-landscape",
-   "file": "04-state-landscape.md",
+   "id": "06-state-landscape",
+   "file": "06-state-landscape.md",
    "title": "State landscape",
    "screens": [
     {
@@ -249,15 +377,54 @@ window.COURSE_DATA = {
    ]
   },
   {
-   "id": "05-quiz",
-   "file": "05-quiz.md",
+   "id": "07-first-90-days",
+   "file": "07-first-90-days.md",
+   "title": "Your first 90 days",
+   "screens": [
+    {
+     "title_html": "Days 1–30: confirm and set up",
+     "blocks": [
+      {
+       "html": "<p>Do these before you spend money on equipment or take a deposit:</p><ol><li><strong>Confirm the rules</strong> for your state, county, and city, and which model they allow. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Talk to a cannabis attorney</strong> about your model and your client contract. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Talk to an accountant</strong> about business structure, taxes, and bookkeeping.</li><li><strong>Form and register the business</strong> in your state.</li><li><strong>Get insurance quotes</strong> from insurers who cover cannabis event services. <mark class=\"verify\">[PHILIP TO VERIFY — coverage types and requirements]</mark></li><li><strong>Get THC ServePro certified</strong> yourself, so you can train and lead staff to the same standard.</li></ol>"
+      }
+     ]
+    },
+    {
+     "title_html": "Days 31–60: build your offer",
+     "blocks": [
+      {
+       "html": "<ul><li><strong>Packages:</strong> two or three clear packages (for example: Basic, Standard, Premium) with hours, staff, and what's included.</li><li><strong>Pricing:</strong> use the calculator from earlier with real quotes, and set a minimum booking.</li><li><strong>Contract and intake form:</strong> a client contract reviewed by your attorney, and an intake form for every booking. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Equipment:</strong> buy only what your packages need. Rent or borrow the rest at first.</li><li><strong>One-page overview:</strong> services, certified staff, responsible-service approach, and contact details.</li><li><strong>Simple online presence:</strong> a basic website or booking page with photos and an inquiry form.</li></ul>"
+      }
+     ]
+    },
+    {
+     "title_html": "Days 61–90: first bookings",
+     "blocks": [
+      {
+       "html": "<ul><li><strong>Make a list</strong> of 25 planners, event producers, venues, and caterers in your area.</li><li><strong>Contact five a week:</strong> call or email, use your 30-second pitch, and send your overview.</li><li><strong>Run a test event:</strong> a small event for friends or a partner vendor, where allowed, to practice setup, timing, and service. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Ask for feedback</strong> after every event, and ask happy clients for a review and a referral.</li><li><strong>Book your first paid event,</strong> and use the intake form for every booking.</li></ul>"
+      }
+     ]
+    },
+    {
+     "title_html": "Track these numbers",
+     "blocks": [
+      {
+       "html": "<p>Start a simple spreadsheet on day one and update it after every event:</p><div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Number</th><th scope=\"col\">Why it matters</th></tr></thead><tbody><tr><th scope=\"row\">Inquiries and bookings</th><td>Shows whether your outreach is working</td></tr><tr><th scope=\"row\">Revenue per event</th><td>Shows whether your packages are priced right</td></tr><tr><th scope=\"row\">Costs per event</th><td>Labor, supplies, travel, and other costs</td></tr><tr><th scope=\"row\">Profit per event</th><td>What's left before taxes and your own time</td></tr><tr><th scope=\"row\">Referral sources</th><td>Tells you which planners and vendors to focus on</td></tr><tr><th scope=\"row\">Startup costs recovered</th><td>How close you are to break-even</td></tr></tbody></table></div><div class=\"callout\"><p>If after 90 days you have no bookings, review your pricing, your outreach list, and your pitch before spending more money.</p></div>"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "08-quiz",
+   "file": "08-quiz.md",
    "title": "Quiz",
    "screens": [
     {
      "title_html": "Final quiz",
      "blocks": [
       {
-       "html": "<p>Five questions. You need 80% (4 of 5) to pass. You can try again if you don't pass.</p>"
+       "html": "<p>Ten questions covering the whole course. You need 80% (8 of 10) to pass. You can try again if you don't pass.</p>"
       },
       {
        "embed": "quiz",
@@ -275,6 +442,28 @@ window.COURSE_DATA = {
           "feedback_html": "A bud bar sells a service at private events: setup, trained staff, education, and the guest experience."
          },
          {
+          "q_html": "Your self-check shows \"Not yet\" for savings and event experience. What's the most sensible next step?",
+          "options_html": [
+           "Launch anyway and use deposits to cover startup costs",
+           "Give up on the idea",
+           "Work events for an established company and build savings before launching",
+           "Skip the self-check and focus on marketing"
+          ],
+          "answer": 2,
+          "feedback_html": "A \"Not yet\" tells you what to build first. Working events and building savings closes the gap before you spend money."
+         },
+         {
+          "q_html": "What does a wedding or event planner usually care about most when choosing a bud bar?",
+          "options_html": [
+           "A reliable vendor who shows up prepared and doesn't cause problems",
+           "The lowest possible price",
+           "How many social media followers you have",
+           "Whether you sell cannabis products"
+          ],
+          "answer": 0,
+          "feedback_html": "Planners put their reputation on every vendor they recommend. Reliability and low risk matter most."
+         },
+         {
           "q_html": "Which group is the best source of repeat bookings?",
           "options_html": [
            "Walk-in shoppers",
@@ -284,6 +473,17 @@ window.COURSE_DATA = {
           ],
           "answer": 1,
           "feedback_html": "Planners and event producers book many events a year. One good relationship can mean steady work."
+         },
+         {
+          "q_html": "Where is a good place to meet planners and event producers?",
+          "options_html": [
+           "Industry networking groups, venue open houses, and introductions from other vendors",
+           "Only through paid online ads",
+           "Cold-calling couples from wedding announcements",
+           "Waiting for them to find you"
+          ],
+          "answer": 0,
+          "feedback_html": "Planners and event producers meet vendors through industry groups, venue events, and referrals from caterers, DJs, and other service providers."
          },
          {
           "q_html": "Which bud bar business model is allowed?",
@@ -317,6 +517,28 @@ window.COURSE_DATA = {
           ],
           "answer": 1,
           "feedback_html": "Break-even = startup costs ÷ profit per event. $4,000 ÷ $800 = 5 events."
+         },
+         {
+          "q_html": "In your first 30 days, what should you do before buying equipment or taking a deposit?",
+          "options_html": [
+           "Print business cards",
+           "Book as many events as possible",
+           "Hire a full team",
+           "Confirm state, county, and city rules for your model"
+          ],
+          "answer": 3,
+          "feedback_html": "Rules decide which model you can run. Confirm them first, with help from a cannabis attorney."
+         },
+         {
+          "q_html": "Why run a small test event before your first paid booking?",
+          "options_html": [
+           "To practice setup, timing, and service before a paying client is watching",
+           "Because it's required to get a license",
+           "To avoid buying insurance",
+           "So you can skip using an intake form"
+          ],
+          "answer": 0,
+          "feedback_html": "A test event, where allowed, lets you find problems with setup, timing, and service while the stakes are low."
          }
         ]
        }
@@ -326,15 +548,15 @@ window.COURSE_DATA = {
    ]
   },
   {
-   "id": "06-next-steps",
-   "file": "06-next-steps.md",
+   "id": "09-next-steps",
+   "file": "09-next-steps.md",
    "title": "Next steps",
    "screens": [
     {
-     "title_html": "Is a bud bar business right for you?",
+     "title_html": "What you covered",
      "blocks": [
       {
-       "html": "<p>It may be a good fit if you:</p><ul><li>Know cannabis products and enjoy educating guests</li><li>Like events, planning, and working weekends</li><li>Can sell your service to planners, event producers, and venues</li><li>Are willing to confirm the rules in your state before you launch <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li></ul>"
+       "html": "<ul><li><strong>What a bud bar is:</strong> a mobile cannabis service business for private events, not a store.</li><li><strong>Fit:</strong> the work, the skills it takes, and your self-check result.</li><li><strong>Clients:</strong> couples, planners, event producers, and corporate hosts, and why planners and event producers come first.</li><li><strong>Models:</strong> service-fee / BYO, licensed partner, and licensed operator, and why the state decides. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Numbers:</strong> startup costs, profit per event, and break-even.</li><li><strong>Your first 90 days:</strong> confirm rules, build your offer, then book.</li></ul><p>Your next step: confirm the rules where you live before you spend money. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></p>"
       }
      ]
     },

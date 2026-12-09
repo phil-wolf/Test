@@ -1,0 +1,27 @@
+{
+  "_help": "Statements for the self-check on the 'Is this business right for you?' screen. Each choice is worth \"points\". A result shows when the score is at or above its \"min\". You can add, remove, or reword statements; adjust the \"min\" values if you change how many there are.",
+  "intro": "For each statement, choose **Yes**, **Somewhat**, or **Not yet**.",
+  "statements": [
+    "I know cannabis product types, effects, and pacing well enough to explain them to first-time guests.",
+    "I can work most Friday, Saturday, and Sunday nights during event season.",
+    "I stay calm and keep service moving when an event gets busy or something goes wrong.",
+    "I'm willing to call, email, and meet planners and event producers to ask for their business.",
+    "I can track income and costs for each event and stick to a budget.",
+    "I have, or can raise, enough money to cover startup costs without relying on the first events.",
+    "I have reliable transportation that can carry a bar setup and supplies.",
+    "I'm willing to research and confirm state and local rules before I take any bookings.",
+    "I'm comfortable hiring, training, and leading a small team.",
+    "I can handle income that changes from month to month."
+  ],
+  "choices": [
+    { "label": "Yes", "points": 2 },
+    { "label": "Somewhat", "points": 1 },
+    { "label": "Not yet", "points": 0 }
+  ],
+  "results": [
+    { "min": 15, "title": "Strong fit", "text": "You have most of what this business needs. Keep going, and use the rest of this course to check the numbers and the rules in your state." },
+    { "min": 9, "title": "Possible fit", "text": "You have a base to build on. Look at your \"Somewhat\" and \"Not yet\" answers and make a plan to close those gaps before you launch." },
+    { "min": 0, "title": "Not yet", "text": "That's useful to know now, before you spend money. The next screen covers ways to build experience and savings first." }
+  ],
+  "note": "This self-check is a starting point for your own planning, not a prediction of success."
+}

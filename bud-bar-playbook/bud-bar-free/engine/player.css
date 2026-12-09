@@ -103,6 +103,22 @@ tbody th { color: var(--text-heading); font-weight: 600; }
 .feedback { margin: .6rem 0 0; }
 .is-correct .feedback strong { color: var(--success); }
 .is-wrong .feedback strong { color: var(--error); }
+.checklist { margin: 0 0 1rem; }
+.chk-row { background: var(--surface); border: 1px solid var(--border-rosegold); border-radius: var(--radius); padding: .8rem 1rem .9rem; margin: 0 0 .7rem; }
+.chk-row legend { float: left; width: 100%; padding: 0; margin-bottom: .4rem; font-weight: 600; color: var(--text-heading); }
+.chk-row legend + * { clear: both; }
+.chk-opts { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chk-opt { display: flex; gap: .45rem; align-items: center; padding: .4rem .8rem; min-height: 44px; border: 1px solid var(--border-rosegold); border-radius: 999px; cursor: pointer; }
+.chk-opt:hover { background: var(--surface-soft); }
+.chk-opt input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); margin: 0; }
+.chk-opt:has(input:checked) { background: var(--surface-soft); border-color: var(--accent); border-width: 2px; }
+.chk-result { background: var(--surface); border-radius: var(--radius); padding: .8rem 1rem; font-weight: 600; }
+.chk-result.done { border: 2px solid var(--accent); }
+.chk-result p { margin: 0 0 .4rem; }
+.chk-result p:last-child { margin: 0; font-weight: 400; }
+.chk-score { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--brand-copper); }
+.chk-title { font-size: 1.15rem; color: var(--text-heading); }
+.chk-note { font-size: .92rem; margin-top: .8rem; }
 .quiz-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
 .quiz-result { margin-top: 1rem; font-weight: 600; background: var(--surface); padding: .8rem 1rem; border-radius: var(--radius); }
 .quiz-result:empty { display: none; }

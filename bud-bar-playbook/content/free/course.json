@@ -2,7 +2,7 @@
   "id": "com.cashom.budbar.free",
   "title": "Bud Bar Business Playbook: Is a Bud Bar Business Right for You?",
   "short_title": "Bud Bar Business Playbook · Free",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "package_folder": "bud-bar-free",
   "zip_name": "bud-bar-free_scorm12.zip",
   "logo_mark": "cashom-mark.png",
@@ -12,10 +12,13 @@
   "passing_score": 80,
   "modules": [
     "01-what-is-a-bud-bar.md",
-    "02-business-models.md",
-    "03-costs-and-revenue.md",
-    "04-state-landscape.md",
-    "05-quiz.md",
-    "06-next-steps.md"
+    "02-right-for-you.md",
+    "03-your-clients.md",
+    "04-business-models.md",
+    "05-costs-and-revenue.md",
+    "06-state-landscape.md",
+    "07-first-90-days.md",
+    "08-quiz.md",
+    "09-next-steps.md"
   ]
 }
