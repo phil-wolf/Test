@@ -2,8 +2,8 @@
 window.COURSE_DATA = {
  "id": "com.cashom.budbar.free",
  "title": "Bud Bar Business Playbook: Is a Bud Bar Business Right for You?",
- "version": "1.0.5",
- "built": "2026-12-09 15:42",
+ "version": "1.0.6",
+ "built": "2026-12-13 16:08",
  "completion": "quiz",
  "passing_score": 80,
  "logo_mark": "cashom-mark.png",
@@ -410,6 +410,22 @@ window.COURSE_DATA = {
      "blocks": [
       {
        "html": "<p>Start a simple spreadsheet on day one and update it after every event:</p><div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Number</th><th scope=\"col\">Why it matters</th></tr></thead><tbody><tr><th scope=\"row\">Inquiries and bookings</th><td>Shows whether your outreach is working</td></tr><tr><th scope=\"row\">Revenue per event</th><td>Shows whether your packages are priced right</td></tr><tr><th scope=\"row\">Costs per event</th><td>Labor, supplies, travel, and other costs</td></tr><tr><th scope=\"row\">Profit per event</th><td>What's left before taxes and your own time</td></tr><tr><th scope=\"row\">Referral sources</th><td>Tells you which planners and vendors to focus on</td></tr><tr><th scope=\"row\">Startup costs recovered</th><td>How close you are to break-even</td></tr></tbody></table></div><div class=\"callout\"><p>If after 90 days you have no bookings, review your pricing, your outreach list, and your pitch before spending more money.</p></div>"
+      }
+     ]
+    },
+    {
+     "title_html": "Case study: how one bud bar got started",
+     "blocks": [
+      {
+       "html": "<p><mark class=\"verify\">[PHILIP TO VERIFY — case study outline. Replace every bracketed item with the company's real answers, with their permission, before publishing.]</mark></p><p><strong>[Company name, or \"A bud bar company in (state)\"]</strong> · [City/region, state] · Started [year] · [Number] staff</p><ul><li><strong>Model:</strong> [service-fee / BYO, licensed partner, or licensed operator] and why they chose it</li><li><strong>Startup cost:</strong> about $[amount], mostly spent on [top two or three items]</li><li><strong>First client:</strong> [who it was, e.g. a planner or a couple] and how they found them</li><li><strong>Time to first paid event:</strong> [weeks or months from starting]</li><li><strong>Typical event today:</strong> [guest count], [hours], about $[price]</li></ul>"
+      }
+     ]
+    },
+    {
+     "title_html": "Case study: what they learned",
+     "blocks": [
+      {
+       "html": "<p><mark class=\"verify\">[PHILIP TO VERIFY — case study outline, continued.]</mark></p><ul><li><strong>What went wrong early:</strong> [one real mistake or surprise]</li><li><strong>What worked best for getting bookings:</strong> [e.g. planner referrals, venue vendor lists]</li><li><strong>What they'd do differently:</strong> [one or two things]</li></ul><div class=\"callout\"><p>\"[A short quote from the owner, in their own words.]\" — [Name, title, or \"Owner\"]</p></div><p>Every business is different. Their results depend on their state, market, and model, and are not a promise of yours.</p>"
       }
      ]
     }

@@ -42,3 +42,27 @@ Start a simple spreadsheet on day one and update it after every event:
 | Startup costs recovered | How close you are to break-even |
 
 > If after 90 days you have no bookings, review your pricing, your outreach list, and your pitch before spending more money.
+
+## Case study: how one bud bar got started
+
+[PHILIP TO VERIFY — case study outline. Replace every bracketed item with the company's real answers, with their permission, before publishing.]
+
+**[Company name, or "A bud bar company in (state)"]** · [City/region, state] · Started [year] · [Number] staff
+
+- **Model:** [service-fee / BYO, licensed partner, or licensed operator] and why they chose it
+- **Startup cost:** about $[amount], mostly spent on [top two or three items]
+- **First client:** [who it was, e.g. a planner or a couple] and how they found them
+- **Time to first paid event:** [weeks or months from starting]
+- **Typical event today:** [guest count], [hours], about $[price]
+
+## Case study: what they learned
+
+[PHILIP TO VERIFY — case study outline, continued.]
+
+- **What went wrong early:** [one real mistake or surprise]
+- **What worked best for getting bookings:** [e.g. planner referrals, venue vendor lists]
+- **What they'd do differently:** [one or two things]
+
+> "[A short quote from the owner, in their own words.]" — [Name, title, or "Owner"]
+
+Every business is different. Their results depend on their state, market, and model, and are not a promise of yours.
