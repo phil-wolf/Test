@@ -87,7 +87,7 @@ button.on { background: var(--blue); color: var(--paper); border-color: var(--bl
 }
 .sizer { position: relative; }
 .canvas {
-  position: relative; width: 1880px; height: 2280px; transform-origin: 0 0;
+  position: relative; width: 4280px; height: 3480px; transform-origin: 0 0;
   background-color: var(--paper);
   background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px);
   background-size: 22px 22px;
@@ -95,7 +95,7 @@ button.on { background: var(--blue); color: var(--paper); border-color: var(--bl
 .canvas.connecting { cursor: crosshair; }
 .canvas.connecting .draggable { cursor: crosshair; }
 
-svg.lines { position: absolute; left: 0; top: 0; width: 1880px; height: 2280px; z-index: 0; pointer-events: none; overflow: visible; }
+svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; z-index: 0; pointer-events: none; overflow: visible; }
 .conn .vis { fill: none; stroke-width: 2; stroke-linecap: round; }
 .conn.on .vis { stroke-width: 3.2; }
 .conn .hit { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; cursor: pointer; }
@@ -254,7 +254,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 1880px; height: 2280px; 
     </div>
   </div>
   <span class="status" id="saveState" role="status"></span>
-  <p class="hint" id="hint">Click any text to edit it. Hover a box for <b>⠿</b> move, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten).</p>
+  <p class="hint" id="hint">Click any text to edit it. Hover a box for <b>⠿</b> move, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
 </header>
 
 <div class="stage">
@@ -312,7 +312,9 @@ svg.lines { position: absolute; left: 0; top: 0; width: 1880px; height: 2280px; 
 <script>
 (() => {
   'use strict';
-  const W = 1880, H = 2280;
+  // canvas = original map area plus empty margin: DX on the left, 1200 on the right and below
+  const DX = 1200, W = 4280, H = 3480;
+  const LAYOUT = 2; // boards without this layout tag predate the left margin and are shifted right by DX
   const KEY = 'cashom-ecosystem-map:v1', ZKEY = 'cashom-ecosystem-map:zoom', LKEY = 'cashom-ecosystem-map:legend', SKEY = 'cashom-ecosystem-map:sections';
   const COLORS = ['green', 'blue', 'purple', 'red', 'gold', 'black'];
   const KINDS = ['node', 'side-note', 'plain-text', 'line-label'];
@@ -529,6 +531,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 1880px; height: 2280px; 
   }
   function normalize(d) {
     if (!d || !Array.isArray(d.elements) || !Array.isArray(d.connections)) return null;
+    const sx = d.layout === LAYOUT ? 0 : DX;
     const ids = new Set(), elements = [];
     for (const e of d.elements) {
       if (!e || typeof e.id !== 'string' || !/^[A-Za-z][\w-]{0,60}$/.test(e.id) || ids.has(e.id) || !KINDS.includes(e.kind)) continue;
@@ -536,7 +539,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 1880px; height: 2280px; 
       if (clash && !(clash.parentNode === canvas && clash.dataset.kind)) continue; // never shadow page UI ids
       ids.add(e.id);
       elements.push({
-        id: e.id, kind: e.kind, x: clamp(num(e.x), 0, W - 20), y: clamp(num(e.y), 0, H - 20),
+        id: e.id, kind: e.kind, x: clamp(num(e.x) + sx, 0, W - 20), y: clamp(num(e.y), 0, H - 20),
         w: num(e.w) > 0 ? clamp(num(e.w), 40, 900) : undefined, h: num(e.h) > 0 ? clamp(num(e.h), 20, 900) : undefined,
         color: colorOf(e.color), shape: SHAPES.includes(e.shape) ? e.shape : 'pill',
         html: typeof e.html === 'string' ? e.html.slice(0, 20000) : '',
@@ -551,11 +554,11 @@ svg.lines { position: absolute; left: 0; top: 0; width: 1880px; height: 2280px; 
       cids.add(id);
       const o = { id, from: c.from, to: c.to, color: colorOf(c.color), dash: !!c.dash };
       if (c.both) o.both = true;
-      if (c.bend && Number.isFinite(+c.bend.x) && Number.isFinite(+c.bend.y)) o.bend = { x: num(c.bend.x), y: num(c.bend.y) };
+      if (c.bend && Number.isFinite(+c.bend.x) && Number.isFinite(+c.bend.y)) o.bend = { x: num(c.bend.x) + sx, y: num(c.bend.y) };
       if (typeof c.label === 'string' && c.label.trim()) o.label = c.label.slice(0, 500);
       connections.push(o);
     });
-    return { elements, connections };
+    return { layout: LAYOUT, elements, connections };
   }
 
   /* ---------------- elements ---------------- */
@@ -591,6 +594,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 1880px; height: 2280px; 
   const allEls = () => [...canvas.querySelectorAll(':scope > [data-kind]')];
   function serialize() {
     return {
+      layout: LAYOUT,
       elements: allEls().map(el => {
         const cl = el.cloneNode(true);
         cl.querySelectorAll('.h').forEach(h => h.remove());
@@ -942,7 +946,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 1880px; height: 2280px; 
   $('#resetBtn').addEventListener('click', () => {
     if (connectMode) setConnect(false);
     build(normalize(JSON.parse(JSON.stringify(DEFAULT))));
-    commit();
+    commit(); scrollToContent();
     toast('Back to the original board. Ctrl/Cmd+Z undoes this.');
   });
 
@@ -1000,15 +1004,33 @@ svg.lines { position: absolute; left: 0; top: 0; width: 1880px; height: 2280px; 
   /* ---------------- zoom ---------------- */
   const zoomLbl = $('#zoomLbl');
   function setScale(s, remember = true) {
-    scale = clamp(Math.round(s * 100) / 100, 0.3, 1.6);
+    const old = scale, cx = (board.scrollLeft + board.clientWidth / 2) / old, cy = (board.scrollTop + board.clientHeight / 2) / old;
+    scale = clamp(Math.round(s * 100) / 100, 0.15, 1.6);
     canvas.style.transform = `scale(${scale})`;
     sizer.style.width = W * scale + 'px'; sizer.style.height = H * scale + 'px';
+    board.scrollLeft = cx * scale - board.clientWidth / 2; board.scrollTop = cy * scale - board.clientHeight / 2;
     zoomLbl.textContent = Math.round(scale * 100) + '%';
     if (remember) try { localStorage.setItem(ZKEY, String(scale)); } catch (err) { /* convenience only */ }
   }
   $('#zIn').addEventListener('click', () => setScale(scale + 0.1));
   $('#zOut').addEventListener('click', () => setScale(scale - 0.1));
-  $('#zFit').addEventListener('click', () => setScale(Math.min((board.clientWidth - 4) / W, (board.clientHeight - 4) / H)));
+  function contentBounds() {
+    const els = allEls();
+    if (!els.length) return { x: DX, y: 0, w: 1880, h: 1200 };
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    els.forEach(el => { x0 = Math.min(x0, el.offsetLeft); y0 = Math.min(y0, el.offsetTop);
+      x1 = Math.max(x1, el.offsetLeft + el.offsetWidth); y1 = Math.max(y1, el.offsetTop + el.offsetHeight); });
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
+  function scrollToContent(pad = 24) {
+    const b = contentBounds();
+    board.scrollLeft = b.x * scale - pad; board.scrollTop = b.y * scale - pad;
+  }
+  $('#zFit').addEventListener('click', () => {
+    const b = contentBounds();
+    setScale(Math.min((board.clientWidth - 48) / b.w, (board.clientHeight - 48) / b.h));
+    scrollToContent();
+  });
 
   // legend
   const legend = $('#legend'), lt = $('#legendToggle');
@@ -1064,7 +1086,8 @@ svg.lines { position: absolute; left: 0; top: 0; width: 1880px; height: 2280px; 
 
   let z = null, lmin = false;
   try { z = parseFloat(localStorage.getItem(ZKEY)); lmin = localStorage.getItem(LKEY) === '1'; } catch (err) { z = null; }
-  setScale(Number.isFinite(z) && z > 0 ? z : clamp((board.clientWidth - 4) / W, 0.45, 1), false);
+  setScale(Number.isFinite(z) && z > 0 ? z : clamp((board.clientWidth - 4) / 1880, 0.45, 1), false);
+  scrollToContent();
   setLegend(lmin);
 
   let toastTimer = 0;
