@@ -222,6 +222,10 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
 .kbody li { margin: 2px 0; }
 .kbody p { margin: 8px 0 0; }
 .kbody .money-tag { font-weight: 800; color: var(--gold); }
+.kbody .ltr {
+  display: inline-block; min-width: 1.5em; padding: 0 4px; box-sizing: border-box; text-align: center;
+  font: 700 11px/1.55 var(--font-ui); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 5px; vertical-align: 1px;
+}
 .lfoot { display: flex; flex-wrap: wrap; gap: 6px; flex: none; }
 .lfoot button { padding: 4px 8px; font-size: 11px; }
 .sw-line { width: 18px; border-radius: 5px; background: var(--surface); }
@@ -365,32 +369,32 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
   const DEFAULT_KEYS = [{
     id: 'key-offering', title: 'Offering plan key',
     html: '<div class="kh">Questions for each offering</div><ol>' +
-      '<li><b>Potential money:</b> what could this bring in?</li>' +
-      '<li><b>Speed:</b> how soon does money come in?</li>' +
-      '<li><b>Energy cost:</b> how much of my time does it take?</li>' +
-      '<li><b>Who can help:</b> people, partners, resellers</li>' +
-      '<li><b>Sales strategy:</b> how it gets sold, and to whom</li>' +
-      '<li><b>1-2-3 action plan:</b> the next three moves</li></ol>' +
-      '<div class="kh">💰 Potential money (1–5)</div><ul>' +
+      '<li>💰 <span class="ltr">$</span> <b>Potential money:</b> what could this bring in?</li>' +
+      '<li>⚡ <span class="ltr">S</span> <b>Speed:</b> how soon does money come in?</li>' +
+      '<li>🔋 <span class="ltr">E</span> <b>Energy cost:</b> how much of my time does it take?</li>' +
+      '<li>🤝 <span class="ltr">H</span> <b>Who can help:</b> people, partners, resellers</li>' +
+      '<li>📣 <span class="ltr">P</span> <b>Sales strategy:</b> how it gets sold, and to whom</li>' +
+      '<li>🔢 <span class="ltr">#</span> <b>1-2-3 action plan:</b> the next three moves</li></ol>' +
+      '<div class="kh">💰 <span class="ltr">$</span> Potential money (1–5)</div><ul>' +
       '<li><span class="money-tag">$</span>: small side income</li>' +
       '<li><span class="money-tag">$$</span>: helpful</li>' +
       '<li><span class="money-tag">$$$</span>: meaningful revenue line</li>' +
       '<li><span class="money-tag">$$$$</span>: major revenue line</li>' +
       '<li><span class="money-tag">$$$$$</span>: could carry the business</li></ul>' +
-      '<div class="kh">⚡ Speed (1–5)</div><ul>' +
+      '<div class="kh">⚡ <span class="ltr">S</span> Speed (1–5)</div><ul>' +
       '<li><b>5:</b> cash this month (already built and sellable)</li>' +
       '<li><b>4:</b> 30–60 days</li>' +
       '<li><b>3:</b> one quarter</li>' +
       '<li><b>2:</b> 6 months</li>' +
       '<li><b>1:</b> 12+ months, or blocked by something outside your control</li></ul>' +
-      '<div class="kh">🔋 Energy cost (1–5; higher means lighter on you)</div><ul>' +
+      '<div class="kh">🔋 <span class="ltr">E</span> Energy cost (1–5; higher means lighter on you)</div><ul>' +
       '<li><b>5:</b> Minimal. It runs itself or someone else carries it.</li>' +
       '<li><b>4:</b> Light. Teaching, check-ins, approvals, a sales call here and there.</li>' +
       '<li><b>3:</b> Moderate. Steady weekly time, but not every day.</li>' +
       '<li><b>2:</b> Heavy. Weeks of focused building, producing or selling.</li>' +
       '<li><b>1:</b> All-consuming. It takes over your calendar.</li></ul>' +
       '<p><b>Total score:</b> money + speed + energy, out of 15. Higher means put your energy there now.</p>' +
-      '<p>🎁 <b>Incentives box (buyers):</b> “Show me an incentive and I will show you an outcome.” What gets someone to buy now?</p>'
+      '<p>🎁 <span class="ltr">I</span> <b>Incentives box (buyers):</b> “Show me an incentive and I will show you an outcome.” What gets someone to buy now?</p>'
   }];
 
   const DEFAULT = {
@@ -1216,12 +1220,16 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
       addedSection = true;
     }
   }
-  try { if (!sections.includes('hospitality')) localStorage.setItem(SKEY, JSON.stringify([...sections, 'hospitality'])); } catch (err) { /* convenience only */ }
+  // one-time: swap the saved Offering plan key for its v2 text (letter codes added)
+  const offering = restored && !sections.includes('offering-v2') && start.keys.find(k => k.id === 'key-offering');
+  if (offering) { offering.html = DEFAULT_KEYS[0].html; addedSection = true; }
+  const flags = [...new Set([...sections, 'hospitality', 'offering-v2'])];
+  try { if (flags.length !== sections.length) localStorage.setItem(SKEY, JSON.stringify(flags)); } catch (err) { /* convenience only */ }
   build(start);
   saved = snapshot();
   syncButtons();
   saveState.textContent = restored ? 'Restored your saved board' : 'Original layout';
-  if (addedSection) { persist(); saveState.textContent = 'Restored your board + added the hospitality section below'; }
+  if (addedSection) { persist(); saveState.textContent = 'Restored your board with the latest updates'; }
 
   let z = null, lmin = false;
   try { z = parseFloat(localStorage.getItem(ZKEY)); lmin = localStorage.getItem(LKEY) === '1'; } catch (err) { z = null; }
