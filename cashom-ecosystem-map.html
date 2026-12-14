@@ -228,6 +228,16 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
 .ltabs button[aria-selected="true"] { color: var(--ink); background: var(--bg); border-color: var(--line); }
 .ltabs button.add { color: var(--ink); font-size: 13px; padding: 3px 8px; }
 .lpanel { overflow: auto; min-height: 0; }
+.legend.sized .lpanel { flex: 1; }
+.legend.sized.min { height: auto !important; width: auto !important; }
+.lgrip {
+  position: absolute; top: -9px; left: -9px; width: 20px; height: 20px; box-sizing: border-box; z-index: 1;
+  border-radius: 50%; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 2px 6px var(--shadow);
+  color: var(--muted); display: flex; align-items: center; justify-content: center;
+  font: 400 12px/1 var(--font-body); cursor: nwse-resize; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.lgrip:hover, .legend.resizing .lgrip { color: var(--paper); background: var(--focus); border-color: var(--focus); }
+.legend.min .lgrip { display: none; }
 .lpanel.colors { display: grid; gap: 4px; }
 .lpanel.colors > b { font: 700 11px/1 var(--font-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 .lpanel.colors > div { display: flex; align-items: center; gap: 7px; }
@@ -318,6 +328,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
     </div>
   </div>
   <aside class="legend" id="legend" aria-label="Keys">
+    <span class="lgrip" id="legendGrip" title="Drag to resize the key (double-click to reset)" aria-hidden="true">⤡</span>
     <div class="ltabs" id="ltabs" role="tablist" aria-label="Keys">
       <button type="button" role="tab" data-key="colors" aria-selected="true">Color key</button>
       <button type="button" class="add" id="keyAdd" title="Add a key tab" aria-label="Add a key tab">+</button>
@@ -1247,6 +1258,34 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
   // legend
   const legend = $('#legend'), lt = $('#legendToggle');
   function setLegend(min) { legend.classList.toggle('min', min); lt.textContent = min ? 'Show keys' : 'Hide keys'; }
+  // resize from the top-left corner (the panel is pinned bottom-right); size is a per-browser preference
+  const grip = $('#legendGrip'), LSKEY = 'cashom-ecosystem-map:legendsize';
+  function applyLegendSize(sz) {
+    const stage = legend.parentElement;
+    if (!sz) { legend.style.width = legend.style.height = legend.style.maxWidth = ''; legend.classList.remove('sized'); return; }
+    const w = clamp(sz.w, 180, Math.max(180, stage.clientWidth - 24)), h = clamp(sz.h, 120, Math.max(120, stage.clientHeight - 24));
+    legend.style.width = w + 'px'; legend.style.height = h + 'px'; legend.style.maxWidth = 'none';
+    legend.classList.add('sized');
+  }
+  let legendSize = null;
+  try { const v = JSON.parse(localStorage.getItem(LSKEY) || 'null'); if (v && v.w > 0 && v.h > 0) legendSize = v; } catch (err) { /* convenience only */ }
+  grip.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const x0 = e.clientX, y0 = e.clientY, w0 = legend.offsetWidth, h0 = legend.offsetHeight;
+    legend.classList.add('resizing');
+    track(e, ev => { legendSize = { w: Math.round(w0 - (ev.clientX - x0)), h: Math.round(h0 - (ev.clientY - y0)) }; applyLegendSize(legendSize); },
+      () => {
+        legend.classList.remove('resizing');
+        if (legendSize) legendSize = { w: legend.offsetWidth, h: legend.offsetHeight };
+        try { localStorage.setItem(LSKEY, JSON.stringify(legendSize)); } catch (err) { /* convenience only */ }
+      });
+  });
+  grip.addEventListener('dblclick', () => {
+    legendSize = null; applyLegendSize(null);
+    try { localStorage.removeItem(LSKEY); } catch (err) { /* convenience only */ }
+    toast('Key back to its automatic size');
+  });
+  window.addEventListener('resize', () => { if (legendSize) applyLegendSize(legendSize); });
   lt.addEventListener('click', () => { const m = !legend.classList.contains('min'); setLegend(m); try { localStorage.setItem(LKEY, m ? '1' : '0'); } catch (err) { /* convenience only */ } });
 
   /* ---------------- keyboard ---------------- */
@@ -1305,6 +1344,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
   setScale(Number.isFinite(z) && z > 0 ? z : clamp((board.clientWidth - 4) / 1880, 0.45, 1), false);
   scrollToContent();
   setLegend(lmin);
+  applyLegendSize(legendSize);
 
   let toastTimer = 0;
   function toast(msg) {
