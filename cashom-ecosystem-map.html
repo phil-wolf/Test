@@ -178,6 +178,16 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
 .h-del  { top: -11px; left: -11px; color: var(--red); }
 .h-style{ bottom: -11px; right: -11px; cursor: pointer; font-size: 11px; }
 .h-dash { bottom: -11px; left: -11px; cursor: pointer; font-size: 11px; }
+/* text alignment */
+.h-align { top: -11px; left: 50%; transform: translateX(-50%); cursor: pointer; }
+.h-align svg { width: 12px; height: 12px; display: block; }
+.al-left { text-align: left; }
+.al-center { text-align: center; }
+.al-right { text-align: right; }
+.node.circle.al-left { align-items: flex-start; }
+.node.circle.al-center { align-items: center; }
+.node.circle.al-right { align-items: flex-end; }
+.gp-head { text-align: initial; }
 /* side grab bars for resizing width */
 .h.h-rsz {
   width: 8px; top: 50%; height: max(20px, calc(100% - 26px)); transform: translateY(-50%);
@@ -287,7 +297,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
     </div>
   </div>
   <span class="status" id="saveState" role="status"></span>
-  <p class="hint" id="hint">Click any text to edit it. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
+  <p class="hint" id="hint">Click any text to edit it. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline, the top-middle button for left / center / right text. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
 </header>
 
 <div class="stage">
@@ -616,7 +626,8 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
         w: num(e.w) > 0 ? clamp(num(e.w), 40, 2000) : undefined, h: num(e.h) > 0 ? clamp(num(e.h), 20, 900) : undefined,
         color: colorOf(e.color), shape: SHAPES.includes(e.shape) ? e.shape : 'pill',
         html: typeof e.html === 'string' ? e.html.slice(0, 20000) : '',
-        ...(e.dash && e.kind === 'node' ? { dash: true } : {})
+        ...(e.dash && e.kind === 'node' ? { dash: true } : {}),
+        ...(ALIGNS.includes(e.align) ? { align: e.align } : {})
       });
     }
     const cids = new Set(), connections = [];
@@ -653,12 +664,37 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
     el.classList.add('draggable');
     addHandle(el, 'h-drag', '⠿', 'Drag to move');
     addHandle(el, 'h-del', '✕', 'Delete');
+    addHandle(el, 'h-align', '', '');
+    syncAlignHandle(el);
     addHandle(el, 'h-rsz h-rsz-l', '', 'Drag to change width');
     addHandle(el, 'h-rsz h-rsz-r', '', 'Drag to change width');
     if (el.dataset.kind === 'node') {
       addHandle(el, 'h-style', '🎨', 'Change color');
       addHandle(el, 'h-dash', '┅', 'Dashed / solid outline');
     }
+  }
+  const ALIGNS = ['left', 'center', 'right'];
+  const alignIcon = a => {
+    const xs = a === 'left' ? [[2, 14], [2, 10], [2, 14], [2, 10]] : a === 'right' ? [[2, 14], [6, 14], [2, 14], [6, 14]] : [[2, 14], [4, 12], [2, 14], [4, 12]];
+    return '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">' +
+      xs.map(([x1, x2], i) => `<line x1="${x1}" y1="${3 + i * 3.4}" x2="${x2}" y2="${3 + i * 3.4}"/>`).join('') + '</svg>';
+  };
+  function alignOf(el) {
+    if (el.dataset.align) return el.dataset.align;
+    const ta = getComputedStyle(el).textAlign;
+    return ta === 'center' ? 'center' : ta === 'right' || ta === 'end' ? 'right' : 'left';
+  }
+  function syncAlignHandle(el) {
+    const h = el.querySelector(':scope > .h-align'); if (!h) return;
+    const a = el.isConnected ? alignOf(el) : (el.dataset.align || (el.dataset.kind === 'node' && el.dataset.shape !== 'list' ? 'center' : 'left'));
+    const next = ALIGNS[(ALIGNS.indexOf(a) + 1) % 3];
+    h.innerHTML = alignIcon(a);
+    h.title = `Text: ${a} aligned (click for ${next})`;
+  }
+  function setAlign(el, a) {
+    ALIGNS.forEach(x => el.classList.remove('al-' + x));
+    el.classList.add('al-' + a); el.dataset.align = a;
+    syncAlignHandle(el);
   }
   function makeEl(e) {
     const d = document.createElement('div');
@@ -669,6 +705,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
     if (e.w) d.style.width = e.w + 'px';
     if (e.h) d.style.minHeight = e.h + 'px';
     if (e.dash) { d.classList.add('dashed'); d.dataset.dash = '1'; }
+    if (e.align) { d.classList.add('al-' + e.align); d.dataset.align = e.align; }
     d.innerHTML = sanitize(e.html);
     prepare(d);
     return d;
@@ -689,6 +726,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
         if (el.style.width) o.w = num(parseFloat(el.style.width));
         if (el.style.minHeight) o.h = num(parseFloat(el.style.minHeight));
         if (el.dataset.dash) o.dash = true;
+        if (el.dataset.align) o.align = el.dataset.align;
         return o;
       }),
       connections: conns.map(c => ({ ...c }))
@@ -701,6 +739,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
     const frag = document.createDocumentFragment();
     data.elements.forEach(e => frag.append(makeEl(e)));
     canvas.append(frag);
+    allEls().forEach(syncAlignHandle);
     conns = data.connections.map(c => ({ ...c, bend: c.bend ? { ...c.bend } : undefined }));
     renderConnections();
     renderKeys(data.keys || []);
@@ -957,6 +996,9 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
     } else if (h.classList.contains('h-style')) {
       const next = COLORS[(COLORS.indexOf(el.dataset.color) + 1) % COLORS.length];
       el.classList.remove('c-' + el.dataset.color); el.classList.add('c-' + next); el.dataset.color = next;
+      commit();
+    } else if (h.classList.contains('h-align')) {
+      setAlign(el, ALIGNS[(ALIGNS.indexOf(alignOf(el)) + 1) % 3]);
       commit();
     } else if (h.classList.contains('h-dash')) {
       if (el.dataset.dash) delete el.dataset.dash; else el.dataset.dash = '1';
