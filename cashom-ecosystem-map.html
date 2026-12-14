@@ -87,7 +87,7 @@ button.on { background: var(--blue); color: var(--paper); border-color: var(--bl
 }
 .sizer { position: relative; }
 .canvas {
-  position: relative; width: 4280px; height: 3480px; transform-origin: 0 0;
+  position: relative; width: 8280px; height: 5480px; transform-origin: 0 0;
   background-color: var(--paper);
   background-image: radial-gradient(var(--dot) 1.2px, transparent 1.3px);
   background-size: 22px 22px;
@@ -95,7 +95,7 @@ button.on { background: var(--blue); color: var(--paper); border-color: var(--bl
 .canvas.connecting { cursor: crosshair; }
 .canvas.connecting .draggable { cursor: crosshair; }
 
-svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; z-index: 0; pointer-events: none; overflow: visible; }
+svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; z-index: 0; pointer-events: none; overflow: visible; }
 .conn .vis { fill: none; stroke-width: 2; stroke-linecap: round; }
 .conn.on .vis { stroke-width: 3.2; }
 .conn .hit { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; cursor: pointer; }
@@ -404,9 +404,12 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
 <script>
 (() => {
   'use strict';
-  // canvas = original map area plus empty margin: DX on the left, 1200 on the right and below
-  const DX = 1200, W = 4280, H = 3480;
-  const LAYOUT = 2; // boards without this layout tag predate the left margin and are shifted right by DX
+  // canvas = original 1880px-wide map area plus empty margin: DX on the left, 3200 on the right and 3200 below
+  const DX = 3200, W = 8280, H = 5480;
+  // Boards are tagged with the layout they were saved in; older ones are shifted right on load by the
+  // left margin added since: untagged (no margin) by 3200, layout 2 (1200 margin) by 2000.
+  const LAYOUT = 3;
+  const shiftFor = layout => layout === LAYOUT ? 0 : layout === 2 ? 2000 : DX;
   const KEY = 'cashom-ecosystem-map:v1', ZKEY = 'cashom-ecosystem-map:zoom', LKEY = 'cashom-ecosystem-map:legend', SKEY = 'cashom-ecosystem-map:sections', TKEY = 'cashom-ecosystem-map:keytab';
   const COLORS = ['green', 'blue', 'purple', 'red', 'gold', 'black'];
   const KINDS = ['node', 'side-note', 'plain-text', 'line-label'];
@@ -655,7 +658,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
   }
   function normalize(d) {
     if (!d || !Array.isArray(d.elements) || !Array.isArray(d.connections)) return null;
-    const sx = d.layout === LAYOUT ? 0 : DX;
+    const sx = shiftFor(d.layout);
     const ids = new Set(), elements = [];
     for (const e of d.elements) {
       if (!e || typeof e.id !== 'string' || !/^[A-Za-z][\w-]{0,60}$/.test(e.id) || ids.has(e.id) || !KINDS.includes(e.kind)) continue;
@@ -1339,7 +1342,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
   const zoomLbl = $('#zoomLbl');
   function setScale(s, remember = true) {
     const old = scale, cx = (board.scrollLeft + board.clientWidth / 2) / old, cy = (board.scrollTop + board.clientHeight / 2) / old;
-    scale = clamp(Math.round(s * 100) / 100, 0.15, 1.6);
+    scale = clamp(Math.round(s * 100) / 100, 0.1, 1.6);
     canvas.style.transform = `scale(${scale})`;
     sizer.style.width = W * scale + 'px'; sizer.style.height = H * scale + 'px';
     board.scrollLeft = cx * scale - board.clientWidth / 2; board.scrollTop = cy * scale - board.clientHeight / 2;
