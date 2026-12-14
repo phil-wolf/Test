@@ -178,6 +178,15 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
 .h-del  { top: -11px; left: -11px; color: var(--red); }
 .h-style{ bottom: -11px; right: -11px; cursor: pointer; font-size: 11px; }
 .h-dash { bottom: -11px; left: -11px; cursor: pointer; font-size: 11px; }
+/* side grab bars for resizing width */
+.h.h-rsz {
+  width: 8px; top: 50%; height: max(20px, calc(100% - 26px)); transform: translateY(-50%);
+  border-radius: 4px; border-color: var(--muted); cursor: ew-resize; padding: 0;
+}
+.h-rsz-r { right: -5px; }
+.h-rsz-l { left: -5px; }
+.h.h-rsz:hover, .dragging > .h.h-rsz { background: var(--focus); border-color: var(--focus); }
+.node.circle > .h-rsz { height: 36%; }
 .node.circle > .h-drag { top: 6%; right: 6%; }
 .node.circle > .h-del  { top: 6%; left: 6%; }
 .node.circle > .h-style{ bottom: 6%; right: 6%; }
@@ -278,7 +287,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
     </div>
   </div>
   <span class="status" id="saveState" role="status"></span>
-  <p class="hint" id="hint">Click any text to edit it. Hover a box for <b>⠿</b> move, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
+  <p class="hint" id="hint">Click any text to edit it. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
 </header>
 
 <div class="stage">
@@ -604,7 +613,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
       ids.add(e.id);
       elements.push({
         id: e.id, kind: e.kind, x: clamp(num(e.x) + sx, 0, W - 20), y: clamp(num(e.y), 0, H - 20),
-        w: num(e.w) > 0 ? clamp(num(e.w), 40, 900) : undefined, h: num(e.h) > 0 ? clamp(num(e.h), 20, 900) : undefined,
+        w: num(e.w) > 0 ? clamp(num(e.w), 40, 2000) : undefined, h: num(e.h) > 0 ? clamp(num(e.h), 20, 900) : undefined,
         color: colorOf(e.color), shape: SHAPES.includes(e.shape) ? e.shape : 'pill',
         html: typeof e.html === 'string' ? e.html.slice(0, 20000) : '',
         ...(e.dash && e.kind === 'node' ? { dash: true } : {})
@@ -644,6 +653,8 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
     el.classList.add('draggable');
     addHandle(el, 'h-drag', '⠿', 'Drag to move');
     addHandle(el, 'h-del', '✕', 'Delete');
+    addHandle(el, 'h-rsz h-rsz-l', '', 'Drag to change width');
+    addHandle(el, 'h-rsz h-rsz-r', '', 'Drag to change width');
     if (el.dataset.kind === 'node') {
       addHandle(el, 'h-style', '🎨', 'Change color');
       addHandle(el, 'h-dash', '┅', 'Dashed / solid outline');
@@ -909,6 +920,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
     if (h) {
       e.preventDefault(); e.stopPropagation();
       if (h.classList.contains('h-drag')) startDrag(e, h.parentElement);
+      else if (h.classList.contains('h-rsz')) startResize(e, h.parentElement, h.classList.contains('h-rsz-l') ? 'l' : 'r');
       return;
     }
     const bend = e.target.closest('.bend');
@@ -952,6 +964,21 @@ svg.lines { position: absolute; left: 0; top: 0; width: 4280px; height: 3480px; 
       commit();
     }
   });
+  const MIN_W = 60, MAX_W = 2000;
+  function startResize(e, el, side) {
+    const p0 = canvasPt(e), x0 = el.offsetLeft, w0 = el.offsetWidth, right = x0 + w0;
+    let moved = false;
+    el.classList.add('dragging');
+    track(e, ev => {
+      const dx = canvasPt(ev).x - p0.x;
+      let w;
+      if (side === 'r') w = clamp(w0 + dx, MIN_W, Math.min(MAX_W, W - x0));
+      else { w = clamp(w0 - dx, MIN_W, Math.min(MAX_W, right)); el.style.left = (right - w) + 'px'; }
+      el.style.width = w + 'px';
+      moved = true;
+      renderConnections(); showTools();
+    }, () => { el.classList.remove('dragging'); if (moved) commit(); });
+  }
   function startDrag(e, el) {
     const p0 = canvasPt(e), x0 = el.offsetLeft, y0 = el.offsetTop;
     let moved = false;
