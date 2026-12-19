@@ -2,8 +2,8 @@
 window.COURSE_DATA = {
  "id": "com.cashom.budbar.free",
  "title": "Bud Bar Business Playbook: Is a Bud Bar Business Right for You?",
- "version": "1.0.6",
- "built": "2026-12-13 16:08",
+ "version": "1.0.7",
+ "built": "2026-12-19 22:04",
  "completion": "quiz",
  "passing_score": 80,
  "logo_mark": "cashom-mark.png",
@@ -34,7 +34,7 @@ window.COURSE_DATA = {
      "title_html": "Who hires a bud bar",
      "blocks": [
       {
-       "html": "<ul><li><strong>Couples</strong> planning weddings, engagement parties, and rehearsal dinners</li><li><strong>Wedding and event planners</strong> who need a reliable cannabis service provider to recommend</li><li><strong>Event producers</strong> running private parties, product launches, and brand activations</li><li><strong>Corporate hosts</strong> holding private company events and client gatherings</li><li><strong>Venues and caterers</strong> looking for a service provider they can refer</li></ul><p>Planners and event producers matter most. They book many events a year, so one good relationship can mean steady work.</p>"
+       "html": "<ul><li><strong>Couples</strong> planning weddings, engagement parties, and rehearsal dinners</li><li><strong>Wedding and event planners</strong> who need a reliable cannabis service provider to recommend</li><li><strong>Event producers</strong> running private parties, product launches, and brand activations</li><li><strong>Corporate hosts</strong> holding private company events and client gatherings</li><li><strong>Private party hosts</strong> throwing birthdays, bachelor and bachelorette parties, anniversaries, and other celebrations</li><li><strong>Venues and caterers</strong> looking for a service provider they can refer</li></ul><p>Planners and event producers matter most. They book many events a year, so one good relationship can mean steady work.</p>"
       }
      ]
     },
@@ -143,10 +143,18 @@ window.COURSE_DATA = {
    "title": "Your clients",
    "screens": [
     {
-     "title_html": "Four client types, four sets of needs",
+     "title_html": "Five client types, five sets of needs",
      "blocks": [
       {
-       "html": "<div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Client</th><th scope=\"col\">What they want from you</th><th scope=\"col\">What they ask first</th></tr></thead><tbody><tr><th scope=\"row\">Couples</th><td>A smooth, memorable part of their wedding or party</td><td>\"What does it cost and what's included?\"</td></tr><tr><th scope=\"row\">Wedding and event planners</th><td>A vendor who makes them look good and causes no problems</td><td>\"Are you insured, and have you worked this venue?\" <mark class=\"verify\">[PHILIP TO VERIFY — insurance requirements vary]</mark></td></tr><tr><th scope=\"row\">Event producers</th><td>Reliable service they can book again and again</td><td>\"Can you handle this guest count and timeline?\"</td></tr><tr><th scope=\"row\">Corporate hosts</th><td>Professional, low-risk service that fits their brand</td><td>\"How do you manage guest safety and responsible service?\"</td></tr></tbody></table></div><p>Couples book once. Planners, event producers, and corporate hosts can book many times.</p>"
+       "html": "<div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Client</th><th scope=\"col\">What they want from you</th><th scope=\"col\">What they ask first</th></tr></thead><tbody><tr><th scope=\"row\">Couples</th><td>A smooth, memorable part of their wedding or party</td><td>\"What does it cost and what's included?\"</td></tr><tr><th scope=\"row\">Wedding and event planners</th><td>A vendor who makes them look good and causes no problems</td><td>\"Are you insured, and have you worked this venue?\" <mark class=\"verify\">[PHILIP TO VERIFY — insurance requirements vary]</mark></td></tr><tr><th scope=\"row\">Event producers</th><td>Reliable service they can book again and again</td><td>\"Can you handle this guest count and timeline?\"</td></tr><tr><th scope=\"row\">Corporate hosts</th><td>Professional, low-risk service that fits their brand</td><td>\"How do you manage guest safety and responsible service?\"</td></tr><tr><th scope=\"row\">Private party hosts</th><td>A fun, well-run celebration for their group, within a set budget</td><td>\"Can you come to our home or rental, and what's the minimum?\"</td></tr></tbody></table></div><p>Couples and private party hosts usually book once, but they tell their friends. Planners, event producers, and corporate hosts can book many times.</p>"
+      }
+     ]
+    },
+    {
+     "title_html": "Private parties: birthdays, bachelor and bachelorette parties",
+     "blocks": [
+      {
+       "html": "<p>Private parties are often the easiest first bookings. They're smaller, shorter, and decided by one or two people.</p><ul><li><strong>What's different:</strong> smaller groups, shorter bookings, and tighter budgets. The organizer may be collecting money from the group.</li><li><strong>Where they happen:</strong> homes, vacation rentals, party buses, and private rooms. Check the property's or vendor's rules first. <mark class=\"verify\">[PHILIP TO VERIFY — rules for private residences and short-term rentals]</mark></li><li><strong>What to offer:</strong> a smaller party package with a clear minimum, such as 2–3 hours and one staff member.</li><li><strong>What to watch:</strong> guest age checks <mark class=\"verify\">[PHILIP TO VERIFY — age requirements]</mark>, pacing for first-time guests, and guests who are also drinking alcohol.</li><li><strong>Why they matter:</strong> guests at a good party become your next birthday, bachelorette, or wedding booking.</li></ul>"
       }
      ]
     },
@@ -162,7 +170,7 @@ window.COURSE_DATA = {
      "title_html": "Where to meet them",
      "blocks": [
       {
-       "html": "<ul><li>Local wedding and event industry networking groups</li><li>Bridal and event shows (where cannabis vendors are allowed) <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li>Venue open houses and vendor showcases</li><li>Introductions from caterers, DJs, and other vendors you work with</li><li>Social media, with care: platforms limit cannabis promotion <mark class=\"verify\">[PHILIP TO VERIFY — check each platform's current rules]</mark></li></ul><p>Bring a one-page overview with your services, your certified staff, and how you handle responsible service.</p>"
+       "html": "<ul><li>Local wedding and event industry networking groups</li><li>Bridal and event shows (where cannabis vendors are allowed) <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li>Venue open houses and vendor showcases</li><li>Introductions from caterers, DJs, and other vendors you work with</li><li>Party planners, bachelorette and bachelor party planning services, and party bus or vacation rental companies, for private parties <mark class=\"verify\">[PHILIP TO VERIFY — check each company's policies]</mark></li><li>Social media, with care: platforms limit cannabis promotion <mark class=\"verify\">[PHILIP TO VERIFY — check each platform's current rules]</mark></li></ul><p>Bring a one-page overview with your services, your certified staff, and how you handle responsible service.</p>"
       }
      ]
     },
@@ -393,7 +401,7 @@ window.COURSE_DATA = {
      "title_html": "Days 31–60: build your offer",
      "blocks": [
       {
-       "html": "<ul><li><strong>Packages:</strong> two or three clear packages (for example: Basic, Standard, Premium) with hours, staff, and what's included.</li><li><strong>Pricing:</strong> use the calculator from earlier with real quotes, and set a minimum booking.</li><li><strong>Contract and intake form:</strong> a client contract reviewed by your attorney, and an intake form for every booking. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Equipment:</strong> buy only what your packages need. Rent or borrow the rest at first.</li><li><strong>One-page overview:</strong> services, certified staff, responsible-service approach, and contact details.</li><li><strong>Simple online presence:</strong> a basic website or booking page with photos and an inquiry form.</li></ul>"
+       "html": "<ul><li><strong>Packages:</strong> two or three clear packages (for example: a short Party package for birthdays and bachelor or bachelorette groups, plus Standard and Premium) with hours, staff, and what's included.</li><li><strong>Pricing:</strong> use the calculator from earlier with real quotes, and set a minimum booking.</li><li><strong>Contract and intake form:</strong> a client contract reviewed by your attorney, and an intake form for every booking. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Equipment:</strong> buy only what your packages need. Rent or borrow the rest at first.</li><li><strong>One-page overview:</strong> services, certified staff, responsible-service approach, and contact details.</li><li><strong>Simple online presence:</strong> a basic website or booking page with photos and an inquiry form.</li></ul>"
       }
      ]
     },
@@ -572,7 +580,7 @@ window.COURSE_DATA = {
      "title_html": "What you covered",
      "blocks": [
       {
-       "html": "<ul><li><strong>What a bud bar is:</strong> a mobile cannabis service business for private events, not a store.</li><li><strong>Fit:</strong> the work, the skills it takes, and your self-check result.</li><li><strong>Clients:</strong> couples, planners, event producers, and corporate hosts, and why planners and event producers come first.</li><li><strong>Models:</strong> service-fee / BYO, licensed partner, and licensed operator, and why the state decides. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Numbers:</strong> startup costs, profit per event, and break-even.</li><li><strong>Your first 90 days:</strong> confirm rules, build your offer, then book.</li></ul><p>Your next step: confirm the rules where you live before you spend money. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></p>"
+       "html": "<ul><li><strong>What a bud bar is:</strong> a mobile cannabis service business for private events, not a store.</li><li><strong>Fit:</strong> the work, the skills it takes, and your self-check result.</li><li><strong>Clients:</strong> couples, planners, event producers, corporate hosts, and private party hosts, and why planners and event producers come first.</li><li><strong>Models:</strong> service-fee / BYO, licensed partner, and licensed operator, and why the state decides. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Numbers:</strong> startup costs, profit per event, and break-even.</li><li><strong>Your first 90 days:</strong> confirm rules, build your offer, then book.</li></ul><p>Your next step: confirm the rules where you live before you spend money. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></p>"
       }
      ]
     },

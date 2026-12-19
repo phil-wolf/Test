@@ -1,6 +1,6 @@
 # Your clients
 
-## Four client types, four sets of needs
+## Five client types, five sets of needs
 
 | Client | What they want from you | What they ask first |
 |---|---|---|
@@ -8,8 +8,19 @@
 | Wedding and event planners | A vendor who makes them look good and causes no problems | "Are you insured, and have you worked this venue?" [PHILIP TO VERIFY — insurance requirements vary] |
 | Event producers | Reliable service they can book again and again | "Can you handle this guest count and timeline?" |
 | Corporate hosts | Professional, low-risk service that fits their brand | "How do you manage guest safety and responsible service?" |
+| Private party hosts | A fun, well-run celebration for their group, within a set budget | "Can you come to our home or rental, and what's the minimum?" |
 
-Couples book once. Planners, event producers, and corporate hosts can book many times.
+Couples and private party hosts usually book once, but they tell their friends. Planners, event producers, and corporate hosts can book many times.
+
+## Private parties: birthdays, bachelor and bachelorette parties
+
+Private parties are often the easiest first bookings. They're smaller, shorter, and decided by one or two people.
+
+- **What's different:** smaller groups, shorter bookings, and tighter budgets. The organizer may be collecting money from the group.
+- **Where they happen:** homes, vacation rentals, party buses, and private rooms. Check the property's or vendor's rules first. [PHILIP TO VERIFY — rules for private residences and short-term rentals]
+- **What to offer:** a smaller party package with a clear minimum, such as 2–3 hours and one staff member.
+- **What to watch:** guest age checks [PHILIP TO VERIFY — age requirements], pacing for first-time guests, and guests who are also drinking alcohol.
+- **Why they matter:** guests at a good party become your next birthday, bachelorette, or wedding booking.
 
 ## Why planners and event producers come first
 
@@ -26,6 +37,7 @@ Many other service providers can refer you too: caterers, mobile bar companies, 
 - Bridal and event shows (where cannabis vendors are allowed) [PHILIP TO VERIFY]
 - Venue open houses and vendor showcases
 - Introductions from caterers, DJs, and other vendors you work with
+- Party planners, bachelorette and bachelor party planning services, and party bus or vacation rental companies, for private parties [PHILIP TO VERIFY — check each company's policies]
 - Social media, with care: platforms limit cannabis promotion [PHILIP TO VERIFY — check each platform's current rules]
 
 Bring a one-page overview with your services, your certified staff, and how you handle responsible service.

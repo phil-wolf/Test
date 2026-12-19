@@ -22,6 +22,7 @@ Think of it like a mobile cocktail bar company, but for cannabis. Your product i
 - **Wedding and event planners** who need a reliable cannabis service provider to recommend
 - **Event producers** running private parties, product launches, and brand activations
 - **Corporate hosts** holding private company events and client gatherings
+- **Private party hosts** throwing birthdays, bachelor and bachelorette parties, anniversaries, and other celebrations
 - **Venues and caterers** looking for a service provider they can refer
 
 Planners and event producers matter most. They book many events a year, so one good relationship can mean steady work.

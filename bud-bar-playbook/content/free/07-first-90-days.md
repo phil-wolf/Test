@@ -13,7 +13,7 @@ Do these before you spend money on equipment or take a deposit:
 
 ## Days 31–60: build your offer
 
-- **Packages:** two or three clear packages (for example: Basic, Standard, Premium) with hours, staff, and what's included.
+- **Packages:** two or three clear packages (for example: a short Party package for birthdays and bachelor or bachelorette groups, plus Standard and Premium) with hours, staff, and what's included.
 - **Pricing:** use the calculator from earlier with real quotes, and set a minimum booking.
 - **Contract and intake form:** a client contract reviewed by your attorney, and an intake form for every booking. [PHILIP TO VERIFY]
 - **Equipment:** buy only what your packages need. Rent or borrow the rest at first.

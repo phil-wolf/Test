@@ -17,7 +17,7 @@
     {
       "heading": "Event",
       "fields": [
-        {"label": "Event type", "type": "checkboxes", "options": ["Wedding", "Engagement / rehearsal", "Corporate event", "Private party", "Brand activation", "Other"]},
+        {"label": "Event type", "type": "checkboxes", "options": ["Wedding", "Engagement / rehearsal", "Corporate event", "Birthday", "Bachelor / bachelorette party", "Other private party", "Brand activation", "Other"]},
         {"label": "Event date", "type": "date"},
         {"label": "Bar service start time", "type": "time"},
         {"label": "Bar service end time", "type": "time"},

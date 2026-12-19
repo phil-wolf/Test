@@ -4,7 +4,7 @@
 
 - **What a bud bar is:** a mobile cannabis service business for private events, not a store.
 - **Fit:** the work, the skills it takes, and your self-check result.
-- **Clients:** couples, planners, event producers, and corporate hosts, and why planners and event producers come first.
+- **Clients:** couples, planners, event producers, corporate hosts, and private party hosts, and why planners and event producers come first.
 - **Models:** service-fee / BYO, licensed partner, and licensed operator, and why the state decides. [PHILIP TO VERIFY]
 - **Numbers:** startup costs, profit per event, and break-even.
 - **Your first 90 days:** confirm rules, build your offer, then book.
