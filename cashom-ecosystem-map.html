@@ -188,6 +188,49 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
 .node.circle.al-center { align-items: center; }
 .node.circle.al-right { align-items: flex-end; }
 .gp-head { text-align: initial; }
+/* focus tracker */
+.ft-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.ft-title { font: 700 18px/1.25 var(--font-ui); }
+.ft-clear, .ft .ftc-b, .ft-addrow {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; cursor: pointer;
+  font: 600 12px/1 var(--font-ui); color: var(--ink); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 7px; user-select: none; -webkit-user-select: none; white-space: nowrap;
+}
+.ft-clear { padding: 6px 10px; border-color: var(--green); color: var(--green); flex: none; }
+.ft-clear:hover, .ft .ftc-b:hover, .ft-addrow:hover { border-color: var(--muted); }
+.ft-table { width: 100%; border-collapse: collapse; font: 500 13px/1.3 var(--font-body); }
+.ft-table th, .ft-table td { padding: 6px 5px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.ft-table th { font: 700 10.5px/1.2 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ft-table .ft-dayh, .ft-table .ft-cell { text-align: center; }
+.ft-table .ft-cell { white-space: nowrap; }
+.ft-table .ft-num { white-space: nowrap; color: var(--muted); }
+.ft-table tfoot td { font-weight: 700; border-bottom: 0; }
+.ft-table tfoot .ft-total td { border-top: 2px solid var(--green); }
+.ft-table .ft-note { font: italic 400 12px/1.3 var(--font-body); color: var(--muted); text-align: center; }
+.ft-table .ft-done td { padding-top: 8px; }
+.ft-table td.ft-ctl, .ft-table th.ft-ctl { width: 82px; padding: 0 0 0 4px; border-bottom-color: transparent; }
+.chk {
+  display: inline-block; width: 15px; height: 15px; margin: 1.5px; box-sizing: border-box; vertical-align: middle;
+  border: 2px solid var(--green); border-radius: 4px; background: var(--surface); cursor: pointer; position: relative;
+  user-select: none; -webkit-user-select: none;
+}
+.chk:hover { box-shadow: 0 0 0 3px var(--green-soft); }
+.chk.done { background: var(--green); }
+.chk.done::after {
+  content: ''; position: absolute; left: 3.5px; top: 0.5px; width: 3.5px; height: 7.5px;
+  border: solid var(--paper); border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+.chk.chk-day { width: 24px; height: 24px; border-radius: 6px; border-width: 2.5px; }
+.chk.chk-day.done::after { left: 6.5px; top: 2px; width: 6px; height: 11px; border-width: 0 3px 3px 0; }
+.ft-count { display: block; margin-top: 3px; font: 600 11px/1 var(--font-ui); color: var(--muted); font-variant-numeric: tabular-nums; }
+.ft .ftc { opacity: 0; transition: opacity .12s; }
+.ft tr:hover .ftc, .ft:hover .ft-addrow, .draggable:focus-within .ft .ftc { opacity: 1; }
+.ft-rowctl { display: inline-flex; gap: 3px; }
+.ft .ftc-b { min-width: 24px; height: 22px; padding: 0 4px; }
+.ft .ftc-b.del { color: var(--red); }
+.ft-addrow { margin-top: 8px; padding: 6px 10px; }
+.canvas.connecting .ftc { display: none; }
+@media (prefers-reduced-motion: reduce) { .ft .ftc { transition: none; } }
 /* side grab bars for resizing width */
 .h.h-rsz {
   width: 8px; top: 50%; height: max(20px, calc(100% - 26px)); transform: translateY(-50%);
@@ -316,7 +359,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     </div>
   </div>
   <span class="status" id="saveState" role="status"></span>
-  <p class="hint" id="hint">Click any text to edit it. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline, the top-middle button for left / center / right text. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
+  <p class="hint" id="hint">Click any text to edit it. In the Focus tracker, click a box to check it off. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline, the top-middle button for left / center / right text. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
 </header>
 
 <div class="stage">
@@ -617,6 +660,38 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   const HOSP_CONNS = DEFAULT.connections.slice(nOrig);
   DEFAULT.elements.push(...HOSP_ELEMENTS);
 
+  /* ---------------- focus tracker (weekly 25-min session checklist) ---------------- */
+  const FT_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  const chkHtml = (cls = '') => `<span class="chk${cls}" role="checkbox" aria-checked="false"></span>`;
+  const ftRowHtml = (name, perDay, perWeek, n) => `<tr class="ft-row"><td class="ft-bucket">${name}</td>` +
+    `<td class="ft-num">${perDay}</td><td class="ft-num">${perWeek}</td>` +
+    FT_DAYS.map(() => `<td class="ft-cell">${chkHtml().repeat(n)}</td>`).join('') + '<td class="ft-ctl"></td></tr>';
+  const FOCUS_ROWS = [
+    ['Assessments &amp; course design', '25 min', '2 h 5 min', 1],
+    ['Licensing framework', '1 h 15 min', '6 h 15 min', 3],
+    ['Playbooks', '50 min', '4 h 10 min', 2],
+    ['Psychedelic therapists', '50 min', '4 h 10 min', 2],
+    ['Consumer education platform', '25 min', '2 h 5 min', 1],
+    ['Association', '25 min', '2 h 5 min', 1],
+    ['Structure / equity', '25 min', '2 h 5 min', 1],
+    ['Sponsor deck', '25 min', '2 h 5 min', 1],
+  ];
+  const FOCUS_HTML = '<div class="ft">' +
+    '<div class="ft-head"><div><div class="ft-title">Focus tracker</div>' +
+    '<div class="sub">25-min sessions · click a box after each one</div></div>' +
+    '<span class="ft-clear" role="button">Clear checks</span></div>' +
+    '<table class="ft-table"><thead><tr><th>Bucket</th><th>Per day</th><th>Per week</th>' +
+    FT_DAYS.map(d => `<th class="ft-dayh">${d}</th>`).join('') + '<th class="ft-ctl"></th></tr></thead><tbody>' +
+    FOCUS_ROWS.map(r => ftRowHtml(...r)).join('') + '</tbody><tfoot>' +
+    '<tr class="ft-total"><td>Focused work</td><td class="ft-num">5 h</td><td class="ft-num">25 h</td>' +
+    '<td class="ft-note" colspan="5">With 5-min breaks: 6 h a day, 30 h a week.</td><td class="ft-ctl"></td></tr>' +
+    '<tr class="ft-done"><td colspan="3">Day complete</td>' +
+    FT_DAYS.map(() => `<td class="ft-cell">${chkHtml(' chk-day')}<span class="ft-count">0/12</span></td>`).join('') +
+    '<td class="ft-ctl"></td></tr></tfoot></table></div>';
+  // x is pre-shift like the rest of DEFAULT: the 3200px left margin puts it at 2220, left of the map
+  const FOCUS_EL = { id: 'node-focus', kind: 'node', x: -980, y: 18, w: 860, color: 'green', shape: 'list', align: 'left', html: FOCUS_HTML };
+  DEFAULT.elements.push(FOCUS_EL);
+
   /* ---------------- state ---------------- */
   let conns = [];
   let selConn = null, hoverConn = null, hideTimer = 0;
@@ -740,6 +815,97 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     el.classList.add('al-' + a); el.dataset.align = a;
     syncAlignHandle(el);
   }
+  // checkboxes are plain spans (the sanitizer drops <input>); the +/- controls are rebuilt here each time
+  // and stripped again by serialize, like the hover handles
+  function ftBtn(act, label, title, extra = '') {
+    const b = document.createElement('span');
+    b.className = 'ftc-b' + extra; b.dataset.act = act; b.textContent = label; b.title = title;
+    b.contentEditable = 'false'; b.setAttribute('role', 'button');
+    return b;
+  }
+  function enhanceTracker(el) {
+    const ft = el.querySelector('.ft'); if (!ft) return;
+    ft.querySelectorAll('.ftc').forEach(n => n.remove());
+    ft.querySelectorAll('.chk, .ft-clear, .ft-count').forEach(n => { n.contentEditable = 'false'; });
+    ft.querySelectorAll('.chk').forEach(c => c.setAttribute('aria-checked', String(c.classList.contains('done'))));
+    ft.querySelectorAll('tbody tr').forEach(tr => {
+      let td = tr.querySelector(':scope > td.ft-ctl');
+      if (!td) { td = document.createElement('td'); td.className = 'ft-ctl'; tr.append(td); }
+      const g = document.createElement('span');
+      g.className = 'ftc ft-rowctl'; g.contentEditable = 'false';
+      g.append(ftBtn('del-chk', '−☐', 'Remove a checkbox from each day'), ftBtn('add-chk', '+☐', 'Add a checkbox to each day'),
+        ftBtn('del-row', '✕', 'Remove this row', ' del'));
+      td.append(g);
+    });
+    const add = document.createElement('span');
+    add.className = 'ftc ft-addrow'; add.dataset.act = 'add-row'; add.textContent = '+ Add row';
+    add.title = 'Add a bucket row'; add.contentEditable = 'false'; add.setAttribute('role', 'button');
+    ft.append(add);
+    ftCounts(ft);
+  }
+  function ftCounts(ft) {
+    const rows = [...ft.querySelectorAll('tbody tr')], counts = ft.querySelectorAll('tr.ft-done .ft-count');
+    FT_DAYS.forEach((_, d) => {
+      let tot = 0, done = 0;
+      rows.forEach(tr => {
+        const cell = tr.querySelectorAll(':scope > td.ft-cell')[d];
+        if (cell) { tot += cell.querySelectorAll('.chk').length; done += cell.querySelectorAll('.chk.done').length; }
+      });
+      if (counts[d]) counts[d].textContent = `${done}/${tot}`;
+    });
+  }
+  function trackerAction(t) {
+    const el = t.closest('[data-kind]'), ft = t.closest('.ft');
+    if (!el || !ft) return;
+    if (t.classList.contains('chk')) {
+      t.classList.toggle('done'); t.setAttribute('aria-checked', String(t.classList.contains('done')));
+      ftCounts(ft); return commit();
+    }
+    if (t.classList.contains('ft-clear')) {
+      ft.querySelectorAll('.chk.done').forEach(c => { c.classList.remove('done'); c.setAttribute('aria-checked', 'false'); });
+      ftCounts(ft); commit();
+      return toast('Checks cleared. Ctrl/Cmd+Z undoes this.');
+    }
+    const act = t.dataset.act, tr = t.closest('tr'), tbody = ft.querySelector('tbody');
+    if (act === 'add-chk' && tr) {
+      tr.querySelectorAll(':scope > td.ft-cell').forEach(td => td.insertAdjacentHTML('beforeend', chkHtml()));
+    } else if (act === 'del-chk' && tr) {
+      const cells = [...tr.querySelectorAll(':scope > td.ft-cell')];
+      if (cells.every(td => td.querySelectorAll('.chk').length <= 1)) return toast('Each day keeps at least one box. Use ✕ to remove the row.');
+      cells.forEach(td => { const cs = td.querySelectorAll('.chk'); if (cs.length > 1) cs[cs.length - 1].remove(); });
+    } else if (act === 'del-row' && tr) {
+      if (tbody.querySelectorAll('tr').length <= 1) return toast('The tracker keeps at least one row.');
+      tr.remove();
+    } else if (act === 'add-row' && tbody) {
+      tbody.insertAdjacentHTML('beforeend', ftRowHtml('New bucket', '25 min', '2 h 5 min', 1));
+    } else return;
+    enhanceTracker(el);
+    renderConnections(); showTools(); commit();
+    if (act === 'add-row') {
+      const cell = tbody.querySelector('tr:last-child .ft-bucket');
+      if (cell) { el.focus({ preventScroll: true }); const r = document.createRange(); r.selectNodeContents(cell); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    }
+  }
+  function placeTracker(el) {
+    const tw = el.offsetWidth, th = el.offsetHeight, gap = 60;
+    const others = allEls().filter(o => o !== el);
+    const rects = others.map(o => ({ x: o.offsetLeft, y: o.offsetTop, w: o.offsetWidth, h: o.offsetHeight }));
+    const hits = (x, y) => rects.some(r => x < r.x + r.w + gap && r.x < x + tw + gap && y < r.y + r.h + gap && r.y < y + th + gap);
+    const ns = others.find(o => /next\s*steps/i.test(o.textContent));
+    let x, y;
+    if (ns) { x = ns.offsetLeft - tw - gap; y = ns.offsetTop; }
+    else {
+      const minX = Math.min(...rects.map(r => r.x), DX), minY = Math.min(...rects.map(r => r.y), 18);
+      x = minX - tw - 120; y = minY;
+    }
+    y = clamp(y, 0, H - th);
+    while (x > 0 && hits(x, y)) x -= 40;           // slide left into open space
+    if (x < 0 || hits(Math.max(0, x), y)) {        // no room on that row: look further down the left margin
+      x = Math.max(0, Math.min(x, DX - tw - 120));
+      while (y < H - th && hits(x, y)) y += 40;
+    }
+    el.style.left = clamp(x, 0, W - tw) + 'px'; el.style.top = clamp(y, 0, H - th) + 'px';
+  }
   function makeEl(e) {
     const d = document.createElement('div');
     d.id = e.id;
@@ -752,6 +918,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     if (e.align) { d.classList.add('al-' + e.align); d.dataset.align = e.align; }
     d.innerHTML = sanitize(e.html);
     prepare(d);
+    enhanceTracker(d);
     return d;
   }
   const allEls = () => [...canvas.querySelectorAll(':scope > [data-kind]')];
@@ -762,7 +929,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
         html: p.querySelector('.kbody').innerHTML.trim() })),
       elements: allEls().map(el => {
         const cl = el.cloneNode(true);
-        cl.querySelectorAll('.h').forEach(h => h.remove());
+        cl.querySelectorAll('.h, .ftc').forEach(h => h.remove());
         const o = {
           id: el.id, kind: el.dataset.kind, x: num(parseFloat(el.style.left)), y: num(parseFloat(el.style.top)),
           color: el.dataset.color, shape: el.dataset.shape, html: cl.innerHTML.trim()
@@ -997,7 +1164,18 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   }
 
+  // tracker checkboxes and controls: no text caret, no toggling in Add line mode
+  let downInConnect = false;
+  const FT_HIT = '.chk, .ftc-b, .ft-addrow, .ft-clear';
+  canvas.addEventListener('mousedown', e => { if (e.target.closest(FT_HIT)) e.preventDefault(); });
+  canvas.addEventListener('click', e => {
+    const t = e.target.closest(FT_HIT);
+    if (!t || connectMode || downInConnect) return;
+    e.preventDefault();
+    trackerAction(t);
+  });
   canvas.addEventListener('pointerdown', e => {
+    downInConnect = connectMode;
     if (connectMode) return connectPick(e);
     const h = e.target.closest('.h');
     if (h) {
@@ -1447,9 +1625,16 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   // one-time: swap the saved Offering plan key for its v2 text (letter codes added)
   const offering = restored && !sections.includes('offering-v2') && start.keys.find(k => k.id === 'key-offering');
   if (offering) { offering.html = DEFAULT_KEYS[0].html; addedSection = true; }
-  const flags = [...new Set([...sections, 'hospitality', 'offering-v2'])];
+  const flags = [...new Set([...sections, 'hospitality', 'offering-v2', 'focus-tracker'])];
   try { if (flags.length !== sections.length) localStorage.setItem(SKEY, JSON.stringify(flags)); } catch (err) { /* convenience only */ }
   build(start);
+  // one-time: add the focus tracker to boards saved before it existed (if deleted later, it stays deleted)
+  if (restored && !sections.includes('focus-tracker') && !document.getElementById('node-focus')) {
+    const t = makeEl({ ...FOCUS_EL, x: 0, y: 0 });
+    canvas.append(t); syncAlignHandle(t); placeTracker(t);
+    renderConnections();
+    addedSection = true;
+  }
   saved = snapshot();
   syncButtons();
   saveState.textContent = restored ? 'Restored your saved board' : 'Original layout';
