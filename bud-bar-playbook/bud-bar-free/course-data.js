@@ -2,8 +2,8 @@
 window.COURSE_DATA = {
  "id": "com.cashom.budbar.free",
  "title": "Bud Bar Business Playbook: Is a Bud Bar Business Right for You?",
- "version": "1.0.7",
- "built": "2026-12-19 22:04",
+ "version": "1.0.8",
+ "built": "2026-12-19 22:10",
  "completion": "quiz",
  "passing_score": 80,
  "logo_mark": "cashom-mark.png",
@@ -57,7 +57,7 @@ window.COURSE_DATA = {
      "title_html": "What the work is really like",
      "blocks": [
       {
-       "html": "<p>Running a bud bar is part event work, part sales, part small-business admin.</p><ul><li><strong>Nights and weekends:</strong> most events are Friday to Sunday, and peak wedding season fills fast.</li><li><strong>Long event days:</strong> loading, travel, setup, service, teardown, and the drive home. A 4-hour event can be a 9-hour day.</li><li><strong>Selling every week:</strong> bookings come from calls, follow-ups, and relationships with planners and event producers.</li><li><strong>Admin:</strong> quotes, contracts, invoices, staff schedules, and bookkeeping.</li><li><strong>Uneven income:</strong> busy months and slow months. You need savings to cover the gaps.</li></ul>"
+       "html": "<p>Running a bud bar is part event work, part relationship building, part small-business admin.</p><ul><li><strong>Nights and weekends:</strong> most events are Friday to Sunday, and peak wedding season fills fast.</li><li><strong>Long event days:</strong> loading, travel, setup, service, teardown, and the drive home. A 4-hour event can be a 9-hour day.</li><li><strong>Building relationships:</strong> most of the sales work comes early, getting to know planners, event producers, and venues. Once those relationships and your online listings are working, most bookings come to you as inquiries. This part can be done part-time.</li><li><strong>Admin:</strong> quotes, contracts, invoices, staff schedules, and bookkeeping.</li><li><strong>Uneven income:</strong> busy months and slow months. You need savings to cover the gaps.</li></ul>"
       }
      ]
     },
@@ -65,7 +65,7 @@ window.COURSE_DATA = {
      "title_html": "Skills that matter most",
      "blocks": [
       {
-       "html": "<div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Skill</th><th scope=\"col\">Why it matters</th></tr></thead><tbody><tr><th scope=\"row\">Product knowledge</th><td>Guests and clients trust you to explain products, effects, and pacing</td></tr><tr><th scope=\"row\">Guest service</th><td>You manage the room, not just the bar</td></tr><tr><th scope=\"row\">Sales</th><td>No bookings, no business</td></tr><tr><th scope=\"row\">Reliability</th><td>Planners only recommend vendors who show up on time and set up right</td></tr><tr><th scope=\"row\">Money tracking</th><td>Small mistakes in pricing or costs wipe out profit</td></tr><tr><th scope=\"row\">Leading a team</th><td>Your staff represent your brand at every event</td></tr></tbody></table></div><p>You do not need all of these on day one. You need to know which ones you are missing and how you will cover them.</p>"
+       "html": "<div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Skill</th><th scope=\"col\">Why it matters</th></tr></thead><tbody><tr><th scope=\"row\">Product knowledge</th><td>Guests and clients trust you to explain products, effects, and pacing</td></tr><tr><th scope=\"row\">Guest service</th><td>You manage the room, not just the bar</td></tr><tr><th scope=\"row\">Relationship building</th><td>Most bookings come from planners, venues, and past clients who know and trust you</td></tr><tr><th scope=\"row\">Fast follow-up</th><td>People who send an inquiry often book the first vendor who replies</td></tr><tr><th scope=\"row\">Reliability</th><td>Planners only recommend vendors who show up on time and set up right</td></tr><tr><th scope=\"row\">Money tracking</th><td>Small mistakes in pricing or costs wipe out profit</td></tr><tr><th scope=\"row\">Leading a team</th><td>Your staff represent your brand at every event</td></tr></tbody></table></div><p>You do not need all of these on day one. You need to know which ones you are missing and how you will cover them.</p>"
       }
      ]
     },
@@ -83,7 +83,7 @@ window.COURSE_DATA = {
          "I know cannabis product types, effects, and pacing well enough to explain them to first-time guests.",
          "I can work most Friday, Saturday, and Sunday nights during event season.",
          "I stay calm and keep service moving when an event gets busy or something goes wrong.",
-         "I'm willing to call, email, and meet planners and event producers to ask for their business.",
+         "I'm willing to build relationships with planners, event producers, and venues, and reply to inquiries quickly.",
          "I can track income and costs for each event and stick to a budget.",
          "I have, or can raise, enough money to cover startup costs without relying on the first events.",
          "I have reliable transportation that can carry a bar setup and supplies.",
@@ -179,6 +179,14 @@ window.COURSE_DATA = {
      "blocks": [
       {
        "html": "<p>Practice saying it out loud until it sounds natural:</p><div class=\"callout\"><p>\"I run [Company], a mobile cannabis bar service for private events. We bring the setup and THC ServePro certified staff who guide guests, pace service, and keep things running smoothly. We work with planners and event producers to make the cannabis part of an event simple and low-risk. Can I send you our one-page overview?\"</p></div><p>Change the details to match your model and what is allowed in your state. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></p>"
+      }
+     ]
+    },
+    {
+     "title_html": "How bookings come in",
+     "blocks": [
+      {
+       "html": "<p>You don't need to spend your days making cold calls. Sales work happens in two stages:</p><ol><li><strong>Up front: build relationships.</strong> Meet planners, event producers, venues, and other vendors in person. This is part-time work at the start, and it keeps paying off.</li><li><strong>After that: answer inquiries.</strong> Referrals and online searches bring people to you. Your job is to reply quickly and send a clear quote.</li></ol><p>Ways to get found online:</p><ul><li><strong>A simple website</strong> that names your city, service area, and event types (weddings, corporate events, birthdays, bachelor and bachelorette parties), with photos and an inquiry form</li><li><strong>Search basics (SEO):</strong> a page for each main event type and city you serve, and the words people actually search, such as \"cannabis bar for weddings in [city]\"</li><li><strong>Business profiles and listing sites</strong> for wedding and event vendors, where cannabis services are allowed <mark class=\"verify\">[PHILIP TO VERIFY — check each site's cannabis policy]</mark></li><li><strong>Reviews:</strong> ask every happy client for one. Reviews help both search results and referrals.</li></ul>"
       }
      ]
     }
@@ -347,7 +355,7 @@ window.COURSE_DATA = {
      "title_html": "Reading the numbers",
      "blocks": [
       {
-       "html": "<ul><li><strong>Profit per event is before taxes</strong> and before paying yourself for sales calls, travel, and admin time.</li><li><strong>To raise profit:</strong> add a per-guest fee, sell add-ons, set a minimum booking, or cut paid setup hours.</li><li><strong>Watch for hidden costs:</strong> unpaid hours, travel and parking, cancellations, and late payments.</li><li><strong>Break-even:</strong> startup costs ÷ profit per event = how many events it takes to earn back what you spent to start.</li></ul>"
+       "html": "<ul><li><strong>Profit per event is before taxes</strong> and before paying yourself for relationship building, travel, and admin time.</li><li><strong>To raise profit:</strong> add a per-guest fee, sell add-ons, set a minimum booking, or cut paid setup hours.</li><li><strong>Watch for hidden costs:</strong> unpaid hours, travel and parking, cancellations, and late payments.</li><li><strong>Break-even:</strong> startup costs ÷ profit per event = how many events it takes to earn back what you spent to start.</li></ul>"
       }
      ]
     }
@@ -401,7 +409,7 @@ window.COURSE_DATA = {
      "title_html": "Days 31–60: build your offer",
      "blocks": [
       {
-       "html": "<ul><li><strong>Packages:</strong> two or three clear packages (for example: a short Party package for birthdays and bachelor or bachelorette groups, plus Standard and Premium) with hours, staff, and what's included.</li><li><strong>Pricing:</strong> use the calculator from earlier with real quotes, and set a minimum booking.</li><li><strong>Contract and intake form:</strong> a client contract reviewed by your attorney, and an intake form for every booking. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Equipment:</strong> buy only what your packages need. Rent or borrow the rest at first.</li><li><strong>One-page overview:</strong> services, certified staff, responsible-service approach, and contact details.</li><li><strong>Simple online presence:</strong> a basic website or booking page with photos and an inquiry form.</li></ul>"
+       "html": "<ul><li><strong>Packages:</strong> two or three clear packages (for example: a short Party package for birthdays and bachelor or bachelorette groups, plus Standard and Premium) with hours, staff, and what's included.</li><li><strong>Pricing:</strong> use the calculator from earlier with real quotes, and set a minimum booking.</li><li><strong>Contract and intake form:</strong> a client contract reviewed by your attorney, and an intake form for every booking. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Equipment:</strong> buy only what your packages need. Rent or borrow the rest at first.</li><li><strong>One-page overview:</strong> services, certified staff, responsible-service approach, and contact details.</li><li><strong>Get found online:</strong> a basic website with your city, service area, and event types, plus business profiles and listing sites where cannabis services are allowed. <mark class=\"verify\">[PHILIP TO VERIFY — check each site's policy]</mark></li></ul>"
       }
      ]
     },
@@ -409,7 +417,7 @@ window.COURSE_DATA = {
      "title_html": "Days 61–90: first bookings",
      "blocks": [
       {
-       "html": "<ul><li><strong>Make a list</strong> of 25 planners, event producers, venues, and caterers in your area.</li><li><strong>Contact five a week:</strong> call or email, use your 30-second pitch, and send your overview.</li><li><strong>Run a test event:</strong> a small event for friends or a partner vendor, where allowed, to practice setup, timing, and service. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Ask for feedback</strong> after every event, and ask happy clients for a review and a referral.</li><li><strong>Book your first paid event,</strong> and use the intake form for every booking.</li></ul>"
+       "html": "<ul><li><strong>Make a list</strong> of 25 planners, event producers, venues, and caterers in your area.</li><li><strong>Build relationships:</strong> aim to meet five people a week at networking events, venue open houses, and through vendors you know. Use your 30-second pitch and follow up with your overview.</li><li><strong>Answer every inquiry the same day,</strong> with a clear quote and next step.</li><li><strong>Run a test event:</strong> a small event for friends or a partner vendor, where allowed, to practice setup, timing, and service. <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li><strong>Ask for feedback</strong> after every event, and ask happy clients for a review and a referral.</li><li><strong>Book your first paid event,</strong> and use the intake form for every booking.</li></ul>"
       }
      ]
     },
@@ -417,7 +425,7 @@ window.COURSE_DATA = {
      "title_html": "Track these numbers",
      "blocks": [
       {
-       "html": "<p>Start a simple spreadsheet on day one and update it after every event:</p><div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Number</th><th scope=\"col\">Why it matters</th></tr></thead><tbody><tr><th scope=\"row\">Inquiries and bookings</th><td>Shows whether your outreach is working</td></tr><tr><th scope=\"row\">Revenue per event</th><td>Shows whether your packages are priced right</td></tr><tr><th scope=\"row\">Costs per event</th><td>Labor, supplies, travel, and other costs</td></tr><tr><th scope=\"row\">Profit per event</th><td>What's left before taxes and your own time</td></tr><tr><th scope=\"row\">Referral sources</th><td>Tells you which planners and vendors to focus on</td></tr><tr><th scope=\"row\">Startup costs recovered</th><td>How close you are to break-even</td></tr></tbody></table></div><div class=\"callout\"><p>If after 90 days you have no bookings, review your pricing, your outreach list, and your pitch before spending more money.</p></div>"
+       "html": "<p>Start a simple spreadsheet on day one and update it after every event:</p><div class=\"table-wrap\"><table><thead><tr><th scope=\"col\">Number</th><th scope=\"col\">Why it matters</th></tr></thead><tbody><tr><th scope=\"row\">Inquiries and bookings</th><td>Shows whether your relationships and listings are working</td></tr><tr><th scope=\"row\">Revenue per event</th><td>Shows whether your packages are priced right</td></tr><tr><th scope=\"row\">Costs per event</th><td>Labor, supplies, travel, and other costs</td></tr><tr><th scope=\"row\">Profit per event</th><td>What's left before taxes and your own time</td></tr><tr><th scope=\"row\">Lead sources</th><td>Tells you which planners, vendors, and listing sites bring bookings</td></tr><tr><th scope=\"row\">Startup costs recovered</th><td>How close you are to break-even</td></tr></tbody></table></div><div class=\"callout\"><p>If after 90 days you have no bookings, review your pricing, your relationships, and your online listings before spending more money.</p></div>"
       }
      ]
     },
@@ -588,7 +596,7 @@ window.COURSE_DATA = {
      "title_html": "Get the full Bud Bar Business Playbook",
      "blocks": [
       {
-       "html": "<p>The full playbook is built for budtenders, event producers, and event service providers who are ready to launch. It includes:</p><ul><li>State-by-state guidance on which models fit where <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li>Pricing, packages, and proposal templates</li><li>Staffing and the Certified Service Standard (THC ServePro)</li><li>Client intake, contract, and event-day checklists</li><li>Outreach scripts for planners, event producers, and venues</li><li>An insurance and risk checklist <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li></ul><p><a href=\"https://example.com/bud-bar-playbook\" target=\"_blank\" rel=\"noopener\">Get the full playbook<span class=\"sr-only\"> (opens in a new tab)</span></a></p>"
+       "html": "<p>The full playbook is built for budtenders, event producers, and event service providers who are ready to launch. It includes:</p><ul><li>State-by-state guidance on which models fit where <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li><li>Pricing, packages, and proposal templates</li><li>Staffing and the Certified Service Standard (THC ServePro)</li><li>Client intake, contract, and event-day checklists</li><li>Scripts for introducing yourself to planners, event producers, and venues, and for answering inquiries</li><li>An insurance and risk checklist <mark class=\"verify\">[PHILIP TO VERIFY]</mark></li></ul><p><a href=\"https://example.com/bud-bar-playbook\" target=\"_blank\" rel=\"noopener\">Get the full playbook<span class=\"sr-only\"> (opens in a new tab)</span></a></p>"
       }
      ]
     }

@@ -19,7 +19,7 @@ The full playbook is built for budtenders, event producers, and event service pr
 - Pricing, packages, and proposal templates
 - Staffing and the Certified Service Standard (THC ServePro)
 - Client intake, contract, and event-day checklists
-- Outreach scripts for planners, event producers, and venues
+- Scripts for introducing yourself to planners, event producers, and venues, and for answering inquiries
 - An insurance and risk checklist [PHILIP TO VERIFY]
 
 [Get the full playbook](https://example.com/bud-bar-playbook)

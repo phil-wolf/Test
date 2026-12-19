@@ -18,12 +18,13 @@ Do these before you spend money on equipment or take a deposit:
 - **Contract and intake form:** a client contract reviewed by your attorney, and an intake form for every booking. [PHILIP TO VERIFY]
 - **Equipment:** buy only what your packages need. Rent or borrow the rest at first.
 - **One-page overview:** services, certified staff, responsible-service approach, and contact details.
-- **Simple online presence:** a basic website or booking page with photos and an inquiry form.
+- **Get found online:** a basic website with your city, service area, and event types, plus business profiles and listing sites where cannabis services are allowed. [PHILIP TO VERIFY — check each site's policy]
 
 ## Days 61–90: first bookings
 
 - **Make a list** of 25 planners, event producers, venues, and caterers in your area.
-- **Contact five a week:** call or email, use your 30-second pitch, and send your overview.
+- **Build relationships:** aim to meet five people a week at networking events, venue open houses, and through vendors you know. Use your 30-second pitch and follow up with your overview.
+- **Answer every inquiry the same day,** with a clear quote and next step.
 - **Run a test event:** a small event for friends or a partner vendor, where allowed, to practice setup, timing, and service. [PHILIP TO VERIFY]
 - **Ask for feedback** after every event, and ask happy clients for a review and a referral.
 - **Book your first paid event,** and use the intake form for every booking.
@@ -34,14 +35,14 @@ Start a simple spreadsheet on day one and update it after every event:
 
 | Number | Why it matters |
 |---|---|
-| Inquiries and bookings | Shows whether your outreach is working |
+| Inquiries and bookings | Shows whether your relationships and listings are working |
 | Revenue per event | Shows whether your packages are priced right |
 | Costs per event | Labor, supplies, travel, and other costs |
 | Profit per event | What's left before taxes and your own time |
-| Referral sources | Tells you which planners and vendors to focus on |
+| Lead sources | Tells you which planners, vendors, and listing sites bring bookings |
 | Startup costs recovered | How close you are to break-even |
 
-> If after 90 days you have no bookings, review your pricing, your outreach list, and your pitch before spending more money.
+> If after 90 days you have no bookings, review your pricing, your relationships, and your online listings before spending more money.
 
 ## Case study: how one bud bar got started
 

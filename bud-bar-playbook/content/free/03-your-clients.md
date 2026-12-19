@@ -49,3 +49,17 @@ Practice saying it out loud until it sounds natural:
 > "I run [Company], a mobile cannabis bar service for private events. We bring the setup and THC ServePro certified staff who guide guests, pace service, and keep things running smoothly. We work with planners and event producers to make the cannabis part of an event simple and low-risk. Can I send you our one-page overview?"
 
 Change the details to match your model and what is allowed in your state. [PHILIP TO VERIFY]
+
+## How bookings come in
+
+You don't need to spend your days making cold calls. Sales work happens in two stages:
+
+1. **Up front: build relationships.** Meet planners, event producers, venues, and other vendors in person. This is part-time work at the start, and it keeps paying off.
+2. **After that: answer inquiries.** Referrals and online searches bring people to you. Your job is to reply quickly and send a clear quote.
+
+Ways to get found online:
+
+- **A simple website** that names your city, service area, and event types (weddings, corporate events, birthdays, bachelor and bachelorette parties), with photos and an inquiry form
+- **Search basics (SEO):** a page for each main event type and city you serve, and the words people actually search, such as "cannabis bar for weddings in [city]"
+- **Business profiles and listing sites** for wedding and event vendors, where cannabis services are allowed [PHILIP TO VERIFY — check each site's cannabis policy]
+- **Reviews:** ask every happy client for one. Reviews help both search results and referrals.
