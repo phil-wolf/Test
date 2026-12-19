@@ -2,8 +2,8 @@
 window.COURSE_DATA = {
  "id": "com.cashom.budbar.free",
  "title": "Bud Bar Business Playbook: Is a Bud Bar Business Right for You?",
- "version": "1.0.8",
- "built": "2026-12-19 22:10",
+ "version": "1.0.9",
+ "built": "2026-12-19 22:21",
  "completion": "quiz",
  "passing_score": 80,
  "logo_mark": "cashom-mark.png",
@@ -85,7 +85,7 @@ window.COURSE_DATA = {
          "I stay calm and keep service moving when an event gets busy or something goes wrong.",
          "I'm willing to build relationships with planners, event producers, and venues, and reply to inquiries quickly.",
          "I can track income and costs for each event and stick to a budget.",
-         "I have, or can raise, enough money to cover startup costs without relying on the first events.",
+         "I understand the different types of cannabis compounds, such as THC, CBD, and terpenes, and the effects and feelings each one can produce.",
          "I have reliable transportation that can carry a bar setup and supplies.",
          "I'm willing to research and confirm state and local rules before I take any bookings.",
          "I'm comfortable hiring, training, and leading a small team.",
@@ -474,15 +474,15 @@ window.COURSE_DATA = {
           "feedback_html": "A bud bar sells a service at private events: setup, trained staff, education, and the guest experience."
          },
          {
-          "q_html": "Your self-check shows \"Not yet\" for savings and event experience. What's the most sensible next step?",
+          "q_html": "Your self-check shows \"Not yet\" for event experience and leading a team. What's the most sensible next step?",
           "options_html": [
-           "Launch anyway and use deposits to cover startup costs",
+           "Launch anyway and learn on the job at paid events",
            "Give up on the idea",
-           "Work events for an established company and build savings before launching",
+           "Work events for an established company to build experience before launching",
            "Skip the self-check and focus on marketing"
           ],
           "answer": 2,
-          "feedback_html": "A \"Not yet\" tells you what to build first. Working events and building savings closes the gap before you spend money."
+          "feedback_html": "A \"Not yet\" tells you what to build first. Working events for an established company closes the gap before you spend money."
          },
          {
           "q_html": "What does a wedding or event planner usually care about most when choosing a bud bar?",

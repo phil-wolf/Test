@@ -7,21 +7,42 @@
     "I stay calm and keep service moving when an event gets busy or something goes wrong.",
     "I'm willing to build relationships with planners, event producers, and venues, and reply to inquiries quickly.",
     "I can track income and costs for each event and stick to a budget.",
-    "I have, or can raise, enough money to cover startup costs without relying on the first events.",
+    "I understand the different types of cannabis compounds, such as THC, CBD, and terpenes, and the effects and feelings each one can produce.",
     "I have reliable transportation that can carry a bar setup and supplies.",
     "I'm willing to research and confirm state and local rules before I take any bookings.",
     "I'm comfortable hiring, training, and leading a small team.",
     "I can handle income that changes from month to month."
   ],
   "choices": [
-    { "label": "Yes", "points": 2 },
-    { "label": "Somewhat", "points": 1 },
-    { "label": "Not yet", "points": 0 }
+    {
+      "label": "Yes",
+      "points": 2
+    },
+    {
+      "label": "Somewhat",
+      "points": 1
+    },
+    {
+      "label": "Not yet",
+      "points": 0
+    }
   ],
   "results": [
-    { "min": 15, "title": "Strong fit", "text": "You have most of what this business needs. Keep going, and use the rest of this course to check the numbers and the rules in your state." },
-    { "min": 9, "title": "Possible fit", "text": "You have a base to build on. Look at your \"Somewhat\" and \"Not yet\" answers and make a plan to close those gaps before you launch." },
-    { "min": 0, "title": "Not yet", "text": "That's useful to know now, before you spend money. The next screen covers ways to build experience and savings first." }
+    {
+      "min": 15,
+      "title": "Strong fit",
+      "text": "You have most of what this business needs. Keep going, and use the rest of this course to check the numbers and the rules in your state."
+    },
+    {
+      "min": 9,
+      "title": "Possible fit",
+      "text": "You have a base to build on. Look at your \"Somewhat\" and \"Not yet\" answers and make a plan to close those gaps before you launch."
+    },
+    {
+      "min": 0,
+      "title": "Not yet",
+      "text": "That's useful to know now, before you spend money. The next screen covers ways to build experience and savings first."
+    }
   ],
   "note": "This self-check is a starting point for your own planning, not a prediction of success."
 }
