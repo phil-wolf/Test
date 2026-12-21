@@ -267,6 +267,21 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
 .tp-add input { flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px; }
 .tp-add input:focus { outline: none; border-color: var(--focus); }
 .todo-pop .tp-add button { border-color: var(--green); color: var(--green); }
+.tp-sec { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); }
+.tp-docs { list-style: none; margin: 5px 0 0; padding: 0; max-height: 160px; overflow: auto; }
+.tp-docs li { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.tp-docs li.tp-empty { padding: 3px 0; }
+.tp-docs a { flex: 1; min-width: 0; display: flex; gap: 6px; align-items: center; padding: 5px 6px; border-radius: 6px; color: var(--blue, #2f6fd6); text-decoration: none; font-size: 13.5px; }
+.tp-docs a span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tp-docs a:hover { background: var(--paper); text-decoration: underline; }
+.tp-adddoc input:first-child { flex: 1.6; }
+.todo-pop.ro .tp-adddoc { display: none; }
+#tpSeeDone { color: var(--green); border-color: transparent; padding: 4px 6px; }
+#tpSeeDone:hover { border-color: var(--line); }
+.todo-pop { max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: auto; }
+.m-docs { display: flex; flex-wrap: wrap; gap: 6px; padding: 7px 0 2px; }
+.m-docs a { font: 600 12.5px/1.2 var(--font-ui); color: var(--blue, #2f6fd6); text-decoration: none; padding: 5px 9px; border: 1px solid var(--line); border-radius: 999px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.m-docs a:hover { border-color: currentColor; }
 .tp-when { flex: none; font: 600 11px/1 var(--font-ui); color: var(--green); white-space: nowrap; }
 .tp-mode { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line); font: 600 11px/1.3 var(--font-ui); color: var(--muted); }
 .todo-pop.ro .tp-add { display: none; }
@@ -426,7 +441,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     </div>
   </div>
   <span class="status" id="saveState" role="status"></span>
-  <p class="hint" id="hint">Click any text to edit it. In the Focus tracker, click a box to check it off, and click 📝 beside a bucket for its to-do list, and use <b>☑ To-do list</b> to see every bucket’s to-dos together. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline, the top-middle button for left / center / right text. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
+  <p class="hint" id="hint">Click any text to edit it. In the Focus tracker, click a box to check it off, and click 📝 beside a bucket for its to-dos and linked Google Docs, and use <b>☑ To-do list</b> to see every bucket’s to-dos together. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline, the top-middle button for left / center / right text. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
 </header>
 
 <div class="stage">
@@ -511,11 +526,16 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 <div class="toast" id="toast"></div>
 <div class="todo-pop" id="todoPop" hidden role="dialog" aria-labelledby="tpTitle">
-  <div class="tp-head"><div><div class="tp-kicker">To-do list</div><div class="tp-title" id="tpTitle"></div></div>
+  <div class="tp-head"><div><div class="tp-kicker">To-dos</div><div class="tp-title" id="tpTitle"></div></div>
     <button type="button" class="tp-x" id="tpClose" aria-label="Close to-do list">✕</button></div>
   <ul class="tp-list" id="tpList"></ul>
   <form class="tp-add" id="tpAdd"><input id="tpInput" maxlength="300" placeholder="Add a to-do, then press Enter" aria-label="New to-do"><button type="submit">Add</button></form>
-  <div class="tp-foot"><span id="tpCount"></span><button type="button" id="tpClearDone">Clear done</button></div>
+  <div class="tp-foot"><span id="tpCount"></span><button type="button" id="tpSeeDone" hidden>See done in ☑ To-do list</button></div>
+  <div class="tp-sec">
+    <div class="tp-kicker">Google Docs</div>
+    <ul class="tp-docs" id="tpDocs"></ul>
+    <form class="tp-add tp-adddoc" id="tpAddDoc"><input id="tpUrl" type="url" inputmode="url" maxlength="2000" placeholder="Paste a Google Docs link" aria-label="Google Docs link"><input id="tpUrlName" maxlength="200" placeholder="Name (optional)" aria-label="Name for the link"><button type="submit">Add</button></form>
+  </div>
   <div class="tp-mode" id="tpMode"></div>
 </div>
 <div class="modal" id="mmodal" hidden>
@@ -975,16 +995,41 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       t: (i.querySelector('.td-t') || i).textContent, done: i.classList.contains('done'), doneAt: +i.dataset.at || 0
     })) : [];
   }
-  function writeLocal(tr, items) {
-    if (!items.length) { const st = localStore(tr, false); if (st) st.remove(); return; }
-    localStore(tr, true).replaceChildren(...items.map(it => {
-      const d = document.createElement('div'), t = document.createElement('span');
-      d.className = 'td-i' + (it.done ? ' done' : ''); d.dataset.id = it.id;
-      if (it.done && it.doneAt) d.dataset.at = String(it.doneAt);
-      t.className = 'td-t'; t.textContent = it.t; d.append(t);
-      return d;
-    }));
+  function localDocs(tr) {
+    const st = localStore(tr, false);
+    return st ? [...st.querySelectorAll('.td-l')].map((l, n) => ({
+      id: /^[\w-]{1,60}$/.test(l.dataset.id || '') ? l.dataset.id : 'k' + n,
+      title: (l.querySelector('.td-t') || l).textContent, url: l.dataset.url || ''
+    })).filter(d => safeUrl(d.url)) : [];
   }
+  function writeLocal(tr, items, docs) {
+    if (!items.length && !docs.length) { const st = localStore(tr, false); if (st) st.remove(); return; }
+    const row = (cls, id, text) => {
+      const d = document.createElement('div'), t = document.createElement('span');
+      d.className = cls; d.dataset.id = id; t.className = 'td-t'; t.textContent = text; d.append(t);
+      return d;
+    };
+    localStore(tr, true).replaceChildren(
+      ...items.map(it => { const d = row('td-i' + (it.done ? ' done' : ''), it.id, it.t); if (it.done && it.doneAt) d.dataset.at = String(it.doneAt); return d; }),
+      ...docs.map(dc => { const d = row('td-l', dc.id, dc.title); d.dataset.url = dc.url; return d; }));
+  }
+  // links: https only (shown as links to everyone who can see the lists)
+  const safeUrl = u => { try { const x = new URL(String(u).trim()); return x.protocol === 'https:' && String(u).length <= 2000 ? x.href : ''; } catch { return ''; } };
+  function docLabel(url) {
+    try {
+      const x = new URL(url), h = x.hostname.replace(/^www\./, ''), path = x.pathname;
+      if (h === 'docs.google.com') {
+        if (path.startsWith('/document')) return 'Google Doc';
+        if (path.startsWith('/spreadsheets')) return 'Google Sheet';
+        if (path.startsWith('/presentation')) return 'Google Slides';
+        if (path.startsWith('/forms')) return 'Google Form';
+        return 'Google Docs file';
+      }
+      if (h === 'drive.google.com') return path.includes('/folders/') ? 'Google Drive folder' : 'Google Drive file';
+      return h;
+    } catch { return 'Link'; }
+  }
+  const docIcon = url => { const l = docLabel(url); return /Sheet/.test(l) ? '📊' : /Slides/.test(l) ? '📽️' : /folder/.test(l) ? '📁' : '📄'; };
 
   let tdb = null, canWrite = true, shared = null;   // shared: Map(bucket key -> {name, order, items, updatedAt})
   const pend = new Map(), busy = new Set(), softT = new Map(), migrating = new Set();
@@ -994,20 +1039,26 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     if (shared) return ((shared.get(bk) || {}).items || []).map(o => ({ ...o }));
     const tr = rowByKey(bk); return tr ? localItems(tr) : [];
   }
-  function saveItems(bk, items, soft) {
+  function docsOf(bk) {
+    if (shared) return ((shared.get(bk) || {}).docs || []).map(o => ({ ...o }));
+    const tr = rowByKey(bk); return tr ? localDocs(tr) : [];
+  }
+  function saveEntry(bk, items, docs, soft) {
     if (shared) {
       if (!canWrite) return;
       const tr = rowByKey(bk), prev = shared.get(bk) || {};
       const body = { name: tr ? rowName(tr) : (prev.name || 'Bucket'), order: tr ? trackerRows().indexOf(tr) : (prev.order ?? 999),
-        items, updatedAt: Date.now() };
+        items, docs, updatedAt: Date.now() };
       shared.set(bk, body);
       soft ? softWrite(bk, body) : queueWrite(bk, body);
     } else {
       const tr = rowByKey(bk); if (!tr) return;
-      writeLocal(tr, items); soft ? scheduleCommit() : commit();
+      writeLocal(tr, items, docs); soft ? scheduleCommit() : commit();
     }
     refreshBadges();
   }
+  const saveItems = (bk, items, soft) => saveEntry(bk, items, docsOf(bk), soft);
+  const saveDocs = (bk, docs) => saveEntry(bk, itemsOf(bk), docs);
   function softWrite(bk, body) {
     clearTimeout(softT.get(bk)); pend.set(bk, body);
     softT.set(bk, setTimeout(() => { softT.delete(bk); runWrites(bk); }, 500));
@@ -1051,8 +1102,12 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       t: typeof o.t === 'string' ? o.t.slice(0, 300) : '', done: o.done === true,
       doneAt: Number.isFinite(o.doneAt) ? o.doneAt : 0
     }));
+    const docs = (Array.isArray(v.docs) ? v.docs : []).filter(o => o && typeof o === 'object' && safeUrl(o.url)).slice(0, 100).map((o, n) => ({
+      id: typeof o.id === 'string' && /^[\w-]{1,60}$/.test(o.id) ? o.id : 'k' + n,
+      title: typeof o.title === 'string' && o.title.trim() ? o.title.slice(0, 200) : docLabel(safeUrl(o.url)), url: safeUrl(o.url)
+    }));
     return { name: typeof v.name === 'string' ? v.name.slice(0, 200) : 'Bucket', order: Number.isFinite(v.order) ? v.order : 999,
-      items, updatedAt: Number.isFinite(v.updatedAt) ? v.updatedAt : 0 };
+      items, docs, updatedAt: Number.isFinite(v.updatedAt) ? v.updatedAt : 0 };
   }
   async function startShared() {
     if (!window.claude || typeof window.claude.use !== 'function') return;
@@ -1084,8 +1139,9 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     trackerRows().forEach((tr, i) => {
       const st = localStore(tr, false); if (!st) return;
       const bk = rowKey(tr), items = localItems(tr).filter(o => o.t.trim()).map(o => ({ ...o, id: o.id.startsWith('l') ? newId('t') : o.id }));
-      if (items.length && !shared.has(bk)) {
-        const body = { name: rowName(tr), order: i, items, updatedAt: Date.now() };
+      const docs = localDocs(tr).map(o => ({ ...o, id: o.id.startsWith('k') ? newId('d') : o.id }));
+      if ((items.length || docs.length) && !shared.has(bk)) {
+        const body = { name: rowName(tr), order: i, items, docs, updatedAt: Date.now() };
         shared.set(bk, body); migrating.add(bk); queueWrite(bk, body); moved++;
       } else { st.remove(); commit(); }
     });
@@ -1107,7 +1163,8 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       const keep = keys.length > 1 && keys.find(k => onBoard.has(k)); if (!keep) return;
       const texts = new Set(shared.get(keep).items.map(i => i.t.trim()));
       keys.forEach(k => {
-        if (k === keep || onBoard.has(k) || !shared.get(k).items.every(i => texts.has(i.t.trim()))) return;
+        const urls = new Set((shared.get(keep).docs || []).map(d => d.url));
+        if (k === keep || onBoard.has(k) || !shared.get(k).items.every(i => texts.has(i.t.trim())) || !(shared.get(k).docs || []).every(d => urls.has(d.url))) return;
         shared.delete(k); queueWrite(k, null);
       });
     });
@@ -1126,9 +1183,11 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   function noteBadge(tr) {
     const b = tr.querySelector('.ftc-note'); if (!b) return;
     const it = shared ? itemsOf(rowKey(tr)) : localItems(tr), open = it.filter(i => !i.done).length;
-    b.classList.toggle('has', it.length > 0);
-    b.querySelector('.nb-n').textContent = it.length ? (open ? String(open) : '✓') : '';
-    b.title = it.length ? `To-dos: ${open} open of ${it.length}. Click to open.` : (readOnly() ? 'No to-dos for this bucket yet' : 'Add a to-do list for this bucket');
+    const nd = (shared ? docsOf(rowKey(tr)) : localDocs(tr)).length;
+    b.classList.toggle('has', it.length > 0 || nd > 0);
+    b.querySelector('.nb-n').textContent = (it.length ? (open ? String(open) : '✓') : '') + (nd ? (it.length ? ' · ' : '') + '🔗' + nd : '');
+    const parts = [it.length ? `${open} open to-do${open === 1 ? '' : 's'}` : '', nd ? `${nd} linked doc${nd === 1 ? '' : 's'}` : ''].filter(Boolean);
+    b.title = parts.length ? parts.join(', ') + '. Click to open.' : (readOnly() ? 'Nothing for this bucket yet' : 'Add to-dos and Google Docs for this bucket');
     b.setAttribute('aria-label', b.title);
   }
   const refreshBadges = () => trackerRows().forEach(noteBadge);
@@ -1175,7 +1234,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     todoPop.classList.toggle('ro', ro);
     $('#tpTitle').textContent = rowName(tr);
     $('#tpMode').textContent = modeText();
-    const items = itemsOf(bk);
+    const allItems = itemsOf(bk), items = allItems.filter(i => !i.done);
     tpList.replaceChildren(...items.map(it => {
       const li = document.createElement('li'); li.dataset.id = it.id; if (it.done) li.className = 'done';
       const c = document.createElement('span'); c.className = 'chk' + (it.done ? ' done' : ''); c.setAttribute('role', 'checkbox');
@@ -1187,10 +1246,21 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       if (!ro) { const d = document.createElement('button'); d.type = 'button'; d.className = 'tp-del'; d.textContent = '✕'; d.title = 'Delete this to-do'; d.setAttribute('aria-label', 'Delete this to-do'); li.append(d); }
       return li;
     }));
-    if (!items.length) tpList.innerHTML = `<li class="tp-empty">${ro ? 'No to-dos for this bucket yet.' : 'No to-dos yet. Add the first one below.'}</li>`;
-    const open = items.filter(i => !i.done).length;
-    $('#tpCount').textContent = items.length ? `${open} open · ${items.length - open} done` : '';
-    $('#tpClearDone').hidden = ro || !(items.length - open);
+    const nDone = allItems.length - items.length;
+    if (!items.length) tpList.innerHTML = `<li class="tp-empty">${nDone ? 'All done here. 🎉' : ro ? 'No to-dos for this bucket yet.' : 'No to-dos yet. Add the first one below.'}</li>`;
+    $('#tpCount').textContent = allItems.length ? `${items.length} open · ${nDone} done` : '';
+    $('#tpSeeDone').hidden = !nDone;
+    const docs = docsOf(bk);
+    $('#tpDocs').replaceChildren(...docs.map(dc => {
+      const li = document.createElement('li'); li.dataset.id = dc.id;
+      const a = document.createElement('a'); a.href = dc.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = dc.url;
+      const ic = document.createElement('span'); ic.className = 'tp-dic'; ic.textContent = docIcon(dc.url); ic.setAttribute('aria-hidden', 'true');
+      const tx = document.createElement('span'); tx.textContent = dc.title;
+      a.append(ic, tx); li.append(a);
+      if (!ro) { const d = document.createElement('button'); d.type = 'button'; d.className = 'tp-del'; d.textContent = '✕'; d.title = 'Remove this link'; d.setAttribute('aria-label', 'Remove link: ' + dc.title); li.append(d); }
+      return li;
+    }));
+    if (!docs.length) $('#tpDocs').innerHTML = `<li class="tp-empty">${ro ? 'No linked docs yet.' : 'No docs linked yet. Paste a link below.'}</li>`;
   }
   function mutate(bk, fn, soft) {
     if (!bk || readOnly()) return false;
@@ -1205,7 +1275,10 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   }
   tpList.addEventListener('click', e => {
     const bk = tpRef && tpRef.bk, li = e.target.closest('li[data-id]'); if (!bk || !li) return;
-    if (e.target.closest('.chk')) { if (toggleItem(bk, li.dataset.id)) renderTodo(); return; }
+    if (e.target.closest('.chk')) {
+      if (toggleItem(bk, li.dataset.id)) { renderTodo(); toast('Checked off. It’s kept in the ☑ To-do list.'); }
+      return;
+    }
     if (e.target.closest('.tp-del') && mutate(bk, items => { const i = items.findIndex(o => o.id === li.dataset.id); if (i < 0) return false; items.splice(i, 1); })) {
       renderTodo(); tpInput.focus();
     }
@@ -1214,7 +1287,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     const c = e.target.closest('.chk'), li = e.target.closest('li[data-id]');
     if (c && li && (e.key === ' ' || e.key === 'Enter')) {
       e.preventDefault();
-      if (toggleItem(tpRef && tpRef.bk, li.dataset.id)) { renderTodo(); const n = tpList.querySelector(`li[data-id="${li.dataset.id}"] .chk`); if (n) n.focus(); }
+      if (toggleItem(tpRef && tpRef.bk, li.dataset.id)) { renderTodo(); toast('Checked off. It’s kept in the ☑ To-do list.'); tpInput.focus(); }
       return;
     }
     if (e.target.classList.contains('tp-text') && e.key === 'Enter') { e.preventDefault(); if (!readOnly()) tpInput.focus(); }
@@ -1229,13 +1302,22 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     if (!mutate(tpRef.bk, items => { items.push({ id: newId('t'), t: v, done: false, doneAt: 0 }); })) return;
     renderTodo(); tpInput.value = ''; tpInput.focus(); tpList.scrollTop = tpList.scrollHeight;
   });
-  $('#tpClearDone').addEventListener('click', () => {
-    const bk = tpRef && tpRef.bk; if (!bk) return;
-    const n = itemsOf(bk).filter(i => i.done).length;
-    if (shared && !confirm(`Remove ${n} done to-do${n === 1 ? '' : 's'} from this list? ${n === 1 ? 'It' : 'They'} will also disappear from the master list, and this can’t be undone.`)) return;
-    mutate(bk, items => { const k = items.filter(i => !i.done); items.length = 0; items.push(...k); });
-    renderTodo();
-    if (!shared) toast('Done to-dos cleared. Ctrl/Cmd+Z undoes this.');
+  $('#tpSeeDone').addEventListener('click', () => { closeTodo(); mFilter = 'done'; openMaster(); });
+  $('#tpAddDoc').addEventListener('submit', e => {
+    e.preventDefault();
+    const bk = tpRef && tpRef.bk; if (!bk || readOnly()) return;
+    const url = safeUrl($('#tpUrl').value);
+    if (!url) { toast('Paste a full link that starts with https://'); return $('#tpUrl').focus(); }
+    const docs = docsOf(bk);
+    if (docs.some(d => d.url === url)) { toast('That link is already here.'); return; }
+    docs.push({ id: newId('d'), title: $('#tpUrlName').value.trim().slice(0, 200) || docLabel(url), url });
+    saveDocs(bk, docs); renderTodo();
+    $('#tpUrl').value = ''; $('#tpUrlName').value = ''; $('#tpUrl').focus();
+  });
+  $('#tpDocs').addEventListener('click', e => {
+    const bk = tpRef && tpRef.bk, li = e.target.closest('li[data-id]');
+    if (!bk || !li || !e.target.closest('.tp-del') || readOnly()) return;
+    saveDocs(bk, docsOf(bk).filter(d => d.id !== li.dataset.id)); renderTodo();
   });
   $('#tpClose').addEventListener('click', closeTodo);
   document.addEventListener('pointerdown', e => {
@@ -1247,9 +1329,9 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   let mFilter = 'all';
   function masterGroups() {
     const g = [];
-    if (shared) shared.forEach((v, bk) => g.push({ bk, name: v.name, order: v.order, items: v.items }));
-    else trackerRows().forEach((tr, i) => g.push({ bk: rowKey(tr), name: rowName(tr), order: i, items: localItems(tr) }));
-    return g.filter(x => x.items.some(i => i.t.trim())).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+    if (shared) shared.forEach((v, bk) => g.push({ bk, name: v.name, order: v.order, items: v.items, docs: v.docs || [] }));
+    else trackerRows().forEach((tr, i) => g.push({ bk: rowKey(tr), name: rowName(tr), order: i, items: localItems(tr), docs: localDocs(tr) }));
+    return g.filter(x => x.items.some(i => i.t.trim()) || x.docs.length).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
   }
   function renderMaster() {
     const ro = readOnly(), groups = masterGroups();
@@ -1264,14 +1346,15 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     const frag = [];
     groups.forEach(g => {
       const items = g.items.filter(i => i.t.trim() && (mFilter === 'all' || (mFilter === 'done') === i.done));
-      if (!items.length) return;
+      if (!items.length && !(mFilter === 'all' && g.docs.length)) return;
       const gd = g.items.filter(i => i.t.trim() && i.done).length, gt = g.items.filter(i => i.t.trim()).length;
       const sec = document.createElement('section'); sec.className = 'm-grp';
       const h = document.createElement('div'); h.className = 'm-gh';
       const nm = document.createElement('h3'); nm.textContent = g.name;
       const ct = document.createElement('span'); ct.className = 'm-gc'; ct.textContent = `${gd}/${gt} done`;
-      const bar = document.createElement('span'); bar.className = 'm-gbar'; const fill = document.createElement('i'); fill.style.width = Math.round(gd / gt * 100) + '%'; bar.append(fill);
-      h.append(nm, bar, ct);
+      const bar = document.createElement('span'); bar.className = 'm-gbar'; const fill = document.createElement('i'); fill.style.width = (gt ? Math.round(gd / gt * 100) : 0) + '%'; bar.append(fill);
+      h.append(nm);
+      if (gt) h.append(bar, ct);
       const ul = document.createElement('ul');
       items.forEach(it => {
         const li = document.createElement('li'); li.dataset.bk = g.bk; li.dataset.id = it.id; if (it.done) li.className = 'done';
@@ -1283,7 +1366,17 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
         if (it.done && it.doneAt) { const w = document.createElement('span'); w.className = 'tp-when'; w.textContent = 'Done ' + fmtDay(it.doneAt); w.title = new Date(it.doneAt).toLocaleString(); li.append(w); }
         ul.append(li);
       });
-      sec.append(h, ul); frag.push(sec);
+      sec.append(h);
+      if (g.docs.length) {
+        const dl = document.createElement('div'); dl.className = 'm-docs';
+        g.docs.forEach(dc => {
+          const a = document.createElement('a'); a.href = dc.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = dc.url;
+          a.textContent = docIcon(dc.url) + ' ' + dc.title; dl.append(a);
+        });
+        sec.append(dl);
+      }
+      if (items.length) sec.append(ul);
+      frag.push(sec);
     });
     mList.replaceChildren(...frag);
     if (!frag.length) {
@@ -1303,10 +1396,8 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   mList.addEventListener('click', e => { const c = e.target.closest('.chk'); if (c) masterToggle(c); });
   mList.addEventListener('keydown', e => { const c = e.target.closest('.chk'); if (c && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); masterToggle(c); } });
   mmodal.querySelector('.m-filter').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) { mFilter = b.dataset.f; renderMaster(); } });
-  $('#todoBtn').addEventListener('click', () => {
-    if (connectMode) setConnect(false);
-    closeTodo(); syncNames(); renderMaster(); mmodal.hidden = false; $('#mClose').focus();
-  });
+  function openMaster() { if (connectMode) setConnect(false); closeTodo(); syncNames(); renderMaster(); mmodal.hidden = false; $('#mClose').focus(); }
+  $('#todoBtn').addEventListener('click', () => { mFilter = 'all'; openMaster(); });
   $('#mClose').addEventListener('click', () => { mmodal.hidden = true; });
   mmodal.addEventListener('click', e => { if (e.target === mmodal) mmodal.hidden = true; });
 
