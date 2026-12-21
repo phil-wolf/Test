@@ -953,7 +953,9 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       let k = tr.dataset.bk;
       if (!k || !/^[\w-]{1,40}$/.test(k) || used.has(k)) {
         const pos = 'b' + (i + 1);
-        k = i < FOCUS_ROWS.length && !used.has(pos) && !rows.some(o => o !== tr && o.dataset.bk === pos) ? pos : newId('b');
+        const free = c => !used.has(c) && !rows.some(o => o !== tr && o.dataset.bk === c);
+        const named = 'n' + [...rowName(tr)].reduce((h, ch) => (h * 31 + ch.codePointAt(0)) >>> 0, 7).toString(36);
+        k = i < FOCUS_ROWS.length && free(pos) ? pos : free(named) ? named : newId('b');   // same key on every load
         tr.dataset.bk = k;
       }
       used.add(k);
@@ -1069,7 +1071,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
         });
         if (shared) [...pend.keys(), ...busy, ...softT.keys()].forEach(k => { shared.has(k) ? m.set(k, shared.get(k)) : m.delete(k); });
         shared = m;
-        if (first) { first = false; migrateLocal(); }
+        if (first) { first = false; migrateLocal(); dedupe(); }
         renderAllTodo();
       }, err => {
         if (err && (err.code === 'revoked' || err.code === 'not_granted')) { canWrite = false; renderAllTodo(); }
@@ -1088,6 +1090,27 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       } else { st.remove(); commit(); }
     });
     if (moved) toast('Your to-do lists are now shared live with everyone who has the link.');
+  }
+  function dedupe() {               // a list copied up twice: keep the one the tracker uses, drop identical copies
+    if (!shared || !canWrite) return;
+    let adopted = false;              // a tracker row whose list sits under another key: point the row at it
+    trackerRows().forEach(tr => {
+      if (shared.has(rowKey(tr))) return;
+      const n = rowName(tr).toLowerCase(), boardKeys = new Set(trackerRows().map(rowKey));
+      const k = [...shared.keys()].find(k => !boardKeys.has(k) && shared.get(k).name.trim().toLowerCase() === n);
+      if (k) { tr.dataset.bk = k; adopted = true; }
+    });
+    if (adopted) { commit(); refreshBadges(); }
+    const onBoard = new Set(trackerRows().map(rowKey)), byName = new Map();
+    shared.forEach((v, k) => { const n = v.name.trim().toLowerCase(); if (!byName.has(n)) byName.set(n, []); byName.get(n).push(k); });
+    byName.forEach(keys => {
+      const keep = keys.length > 1 && keys.find(k => onBoard.has(k)); if (!keep) return;
+      const texts = new Set(shared.get(keep).items.map(i => i.t.trim()));
+      keys.forEach(k => {
+        if (k === keep || onBoard.has(k) || !shared.get(k).items.every(i => texts.has(i.t.trim()))) return;
+        shared.delete(k); queueWrite(k, null);
+      });
+    });
   }
   function syncNames() {           // keep each shared list's bucket name and order in step with the tracker
     if (!shared || !canWrite) return;
@@ -1329,7 +1352,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     renderConnections(); showTools(); commit();
     if (act === 'add-row') {
       const cell = tbody.querySelector('tr:last-child .ft-bucket');
-      if (cell) { el.focus({ preventScroll: true }); const r = document.createRange(); r.selectNodeContents(cell); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+      if (cell) { el.focus({ preventScroll: true }); const r = document.createRange(), tn = [...cell.childNodes].find(n => n.nodeType === 3); r.selectNodeContents(tn || cell); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
     }
   }
   function placeTracker(el) {
