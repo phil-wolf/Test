@@ -1310,6 +1310,23 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   $('#mClose').addEventListener('click', () => { mmodal.hidden = true; });
   mmodal.addEventListener('click', e => { if (e.target === mmodal) mmodal.hidden = true; });
 
+  // times follow the boxes: one box = one 25-min session a day, five days a week (+5 min break per session)
+  const fmtMin = m => { const h = Math.floor(m / 60), r = m % 60; return h && r ? `${h} h ${r} min` : h ? `${h} h` : `${r} min`; };
+  const rowBoxes = tr => Math.max(0, ...[...tr.querySelectorAll(':scope > td.ft-cell')].map(td => td.querySelectorAll('.chk').length));
+  function ftTimes(ft, rows) {     // recompute these rows (all when omitted); the totals row always follows every box
+    const all = [...ft.querySelectorAll('tbody tr')];
+    (rows || all).forEach(tr => {
+      const n = tr.querySelectorAll(':scope > td.ft-num'), m = rowBoxes(tr) * 25;
+      if (n[0]) n[0].textContent = fmtMin(m);
+      if (n[1]) n[1].textContent = fmtMin(m * 5);
+    });
+    const k = all.reduce((a, tr) => a + rowBoxes(tr), 0), tot = ft.querySelector('tr.ft-total');
+    if (!tot) return;
+    const n = tot.querySelectorAll(':scope > td.ft-num'), note = tot.querySelector('.ft-note');
+    if (n[0]) n[0].textContent = fmtMin(k * 25);
+    if (n[1]) n[1].textContent = fmtMin(k * 125);
+    if (note) note.textContent = `With 5-min breaks: ${fmtMin(k * 30)} a day, ${fmtMin(k * 150)} a week.`;
+  }
   function ftCounts(ft) {
     const rows = [...ft.querySelectorAll('tbody tr')], counts = ft.querySelectorAll('tr.ft-done .ft-count');
     FT_DAYS.forEach((_, d) => {
@@ -1348,6 +1365,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     } else if (act === 'add-row' && tbody) {
       tbody.insertAdjacentHTML('beforeend', ftRowHtml('New bucket', '25 min', '2 h 5 min', 1, newId('b')));
     } else return;
+    ftTimes(ft, act === 'add-chk' || act === 'del-chk' ? [tr] : []);
     enhanceTracker(el);
     renderConnections(); showTools(); commit();
     if (act === 'add-row') {
@@ -2097,7 +2115,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   // one-time: swap the saved Offering plan key for its v2 text (letter codes added)
   const offering = restored && !sections.includes('offering-v2') && start.keys.find(k => k.id === 'key-offering');
   if (offering) { offering.html = DEFAULT_KEYS[0].html; addedSection = true; }
-  const flags = [...new Set([...sections, 'hospitality', 'offering-v2', 'focus-tracker'])];
+  const flags = [...new Set([...sections, 'hospitality', 'offering-v2', 'focus-tracker', 'ft-times'])];
   try { if (flags.length !== sections.length) localStorage.setItem(SKEY, JSON.stringify(flags)); } catch (err) { /* convenience only */ }
   build(start);
   startShared();
@@ -2108,6 +2126,9 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     renderConnections();
     addedSection = true;
   }
+  // one-time: times on saved boards catch up with boxes added or removed before they were calculated
+  const ftEl = restored && !sections.includes('ft-times') && document.getElementById('node-focus');
+  if (ftEl && ftEl.querySelector('.ft')) { ftTimes(ftEl.querySelector('.ft')); renderConnections(); addedSection = true; }
   saved = snapshot();
   syncButtons();
   saveState.textContent = restored ? 'Restored your saved board' : 'Original layout';
