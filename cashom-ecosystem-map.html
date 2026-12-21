@@ -230,6 +230,44 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
 .ft .ftc-b.del { color: var(--red); }
 .ft-addrow { margin-top: 8px; padding: 6px 10px; }
 .canvas.connecting .ftc { display: none; }
+/* per-bucket to-do lists: stored hidden inside the row, edited in a pop-up */
+.ft-todo { display: none; }
+.ft .ftc-b.ftc-note { margin-left: 6px; height: 20px; min-width: 22px; padding: 0 5px; gap: 3px; vertical-align: middle; font-size: 11px; }
+.ft .ftc.ftc-note { opacity: .4; }
+.ft .ftc-note.has { opacity: 1; border-color: var(--green); color: var(--green); background: var(--green-soft); }
+.ft tr:hover .ftc.ftc-note { opacity: 1; }
+.ftc-note .nb-i { font-size: 12px; line-height: 1; }
+.ftc-note .nb-n:empty { display: none; }
+.todo-pop {
+  position: fixed; z-index: 25; width: min(380px, calc(100vw - 32px)); box-sizing: border-box;
+  background: var(--surface); color: var(--ink); border: 2px solid var(--green); border-radius: 12px;
+  box-shadow: 0 10px 30px var(--shadow); padding: 12px 12px 10px; font: 500 14px/1.35 var(--font-body);
+}
+.todo-pop[hidden] { display: none; }
+.tp-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.tp-head > div { flex: 1; min-width: 0; }
+.tp-kicker { font: 700 10.5px/1.2 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--green); }
+.tp-title { font: 700 16px/1.25 var(--font-ui); overflow-wrap: anywhere; }
+.todo-pop button { font: 600 12px/1 var(--font-ui); padding: 6px 10px; border-radius: 7px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--ink); box-shadow: none; cursor: pointer; min-height: 0; }
+.todo-pop button:hover { border-color: var(--muted); }
+.todo-pop .tp-x { padding: 4px 8px; flex: none; }
+.tp-list { list-style: none; margin: 0; padding: 0; max-height: min(50vh, 360px); overflow: auto; }
+.tp-list li { display: flex; align-items: center; gap: 6px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.tp-list li.tp-empty { color: var(--muted); font-style: italic; font-size: 13px; padding: 6px 0; border: 0; }
+.tp-list .chk { flex: none; width: 18px; height: 18px; }
+.tp-list .chk.done::after { left: 4.5px; top: 1px; width: 4.5px; height: 8.5px; }
+.tp-text { flex: 1; min-width: 0; font: inherit; color: inherit; background: transparent; border: 1px solid transparent; border-radius: 6px; padding: 5px 6px; }
+.tp-text:hover { border-color: var(--line); }
+.tp-text:focus { outline: none; border-color: var(--focus); background: var(--paper); }
+.tp-list li.done .tp-text { color: var(--muted); text-decoration: line-through; }
+.todo-pop .tp-del { flex: none; padding: 4px 7px; color: var(--red); border-color: transparent; }
+.todo-pop .tp-del:hover { border-color: var(--line); }
+.tp-add { display: flex; gap: 6px; margin-top: 8px; }
+.tp-add input { flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px; }
+.tp-add input:focus { outline: none; border-color: var(--focus); }
+.todo-pop .tp-add button { border-color: var(--green); color: var(--green); }
+.tp-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font: 600 12px/1.2 var(--font-ui); color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .ft .ftc { transition: none; } }
 /* side grab bars for resizing width */
 .h.h-rsz {
@@ -359,7 +397,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     </div>
   </div>
   <span class="status" id="saveState" role="status"></span>
-  <p class="hint" id="hint">Click any text to edit it. In the Focus tracker, click a box to check it off. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline, the top-middle button for left / center / right text. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
+  <p class="hint" id="hint">Click any text to edit it. In the Focus tracker, click a box to check it off, and click 📝 beside a bucket for its to-do list. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline, the top-middle button for left / center / right text. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
 </header>
 
 <div class="stage">
@@ -443,6 +481,13 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
 </div>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 <div class="toast" id="toast"></div>
+<div class="todo-pop" id="todoPop" hidden role="dialog" aria-labelledby="tpTitle">
+  <div class="tp-head"><div><div class="tp-kicker">To-do list</div><div class="tp-title" id="tpTitle"></div></div>
+    <button type="button" class="tp-x" id="tpClose" aria-label="Close to-do list">✕</button></div>
+  <ul class="tp-list" id="tpList"></ul>
+  <form class="tp-add" id="tpAdd"><input id="tpInput" maxlength="300" placeholder="Add a to-do, then press Enter" aria-label="New to-do"><button type="submit">Add</button></form>
+  <div class="tp-foot"><span id="tpCount"></span><button type="button" id="tpClearDone">Clear done</button></div>
+</div>
 
 <script>
 (() => {
@@ -744,7 +789,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
         id: e.id, kind: e.kind, x: clamp(num(e.x) + sx, 0, W - 20), y: clamp(num(e.y), 0, H - 20),
         w: num(e.w) > 0 ? clamp(num(e.w), 40, 2000) : undefined, h: num(e.h) > 0 ? clamp(num(e.h), 20, 900) : undefined,
         color: colorOf(e.color), shape: SHAPES.includes(e.shape) ? e.shape : 'pill',
-        html: typeof e.html === 'string' ? e.html.slice(0, 20000) : '',
+        html: typeof e.html === 'string' ? e.html.slice(0, 100000) : '',
         ...(e.dash && e.kind === 'node' ? { dash: true } : {}),
         ...(ALIGNS.includes(e.align) ? { align: e.align } : {})
       });
@@ -836,6 +881,12 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       g.append(ftBtn('del-chk', '−☐', 'Remove a checkbox from each day'), ftBtn('add-chk', '+☐', 'Add a checkbox to each day'),
         ftBtn('del-row', '✕', 'Remove this row', ' del'));
       td.append(g);
+      const name = tr.querySelector(':scope > td.ft-bucket');
+      if (name) {
+        const nb = ftBtn('todo', '', '', ' ftc ftc-note');
+        nb.innerHTML = '<span class="nb-i" aria-hidden="true">📝</span><span class="nb-n"></span>';
+        name.append(nb); noteBadge(tr);
+      }
     });
     const add = document.createElement('span');
     add.className = 'ftc ft-addrow'; add.dataset.act = 'add-row'; add.textContent = '+ Add row';
@@ -843,6 +894,121 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     ft.append(add);
     ftCounts(ft);
   }
+  // ---- to-do lists, one per bucket row (kept in a hidden .ft-todo inside the row's control cell)
+  function todoStore(tr, create) {
+    let td = tr.querySelector(':scope > td.ft-ctl');
+    if (!td) { if (!create) return null; td = document.createElement('td'); td.className = 'ft-ctl'; tr.append(td); }
+    let st = td.querySelector('.ft-todo');
+    if (!st && create) { st = document.createElement('div'); st.className = 'ft-todo'; td.prepend(st); }
+    return st;
+  }
+  function todoItems(tr) {
+    const st = todoStore(tr, false);
+    return st ? [...st.querySelectorAll('.td-i')].map(i => ({ t: (i.querySelector('.td-t') || i).textContent, done: i.classList.contains('done') })) : [];
+  }
+  function writeTodos(tr, items) {
+    if (!items.length) { const st = todoStore(tr, false); if (st) st.remove(); }
+    else todoStore(tr, true).replaceChildren(...items.map(it => {
+      const d = document.createElement('div'), t = document.createElement('span');
+      d.className = 'td-i' + (it.done ? ' done' : ''); t.className = 'td-t'; t.textContent = it.t; d.append(t);
+      return d;
+    }));
+    noteBadge(tr);
+  }
+  function noteBadge(tr) {
+    const b = tr.querySelector('.ftc-note'); if (!b) return;
+    const it = todoItems(tr), open = it.filter(i => !i.done).length;
+    b.classList.toggle('has', it.length > 0);
+    b.querySelector('.nb-n').textContent = it.length ? (open ? String(open) : '✓') : '';
+    b.title = it.length ? `To-dos: ${open} open of ${it.length}. Click to open.` : 'Add a to-do list for this bucket';
+    b.setAttribute('aria-label', b.title);
+  }
+  const todoPop = $('#todoPop'), tpList = $('#tpList'), tpInput = $('#tpInput');
+  let tpRef = null;
+  function tpRow() {
+    const el = tpRef && document.getElementById(tpRef.id);
+    return el ? el.querySelectorAll('.ft tbody tr')[tpRef.idx] || null : null;
+  }
+  function openTodo(el, tr, btn) {
+    const idx = [...tr.parentNode.children].indexOf(tr);
+    if (!todoPop.hidden && tpRef && tpRef.id === el.id && tpRef.idx === idx) return closeTodo();
+    closeTodo();
+    tpRef = { id: el.id, idx };
+    todoPop.hidden = false; renderTodo();
+    const r = btn.getBoundingClientRect(), pw = todoPop.offsetWidth, ph = todoPop.offsetHeight;
+    let top = r.bottom + 6;
+    if (top + ph > innerHeight - 12) top = Math.max(12, r.top - ph - 6);
+    todoPop.style.left = clamp(r.left - 12, 16, Math.max(16, innerWidth - pw - 16)) + 'px';
+    todoPop.style.top = top + 'px';
+    tpInput.focus({ preventScroll: true });
+  }
+  function closeTodo() {
+    if (todoPop.hidden) return;
+    const tr = tpRow();
+    if (tr) {                                     // drop to-dos left blank
+      const items = todoItems(tr), kept = items.filter(i => i.t.trim());
+      if (kept.length !== items.length) { writeTodos(tr, kept); commit(); }
+      else if (commitTimer) { clearTimeout(commitTimer); commit(); }
+    }
+    todoPop.hidden = true; tpRef = null;
+  }
+  function renderTodo() {
+    const tr = tpRow(); if (!tr) { todoPop.hidden = true; tpRef = null; return; }
+    const nm = tr.querySelector('.ft-bucket').cloneNode(true);
+    nm.querySelectorAll('.ftc').forEach(n => n.remove());
+    $('#tpTitle').textContent = nm.textContent.trim() || 'Bucket';
+    const items = todoItems(tr);
+    tpList.replaceChildren(...items.map((it, i) => {
+      const li = document.createElement('li'); li.dataset.i = i; if (it.done) li.className = 'done';
+      const c = document.createElement('span'); c.className = 'chk' + (it.done ? ' done' : ''); c.setAttribute('role', 'checkbox');
+      c.setAttribute('aria-checked', String(it.done)); c.tabIndex = 0; c.setAttribute('aria-label', 'Done');
+      const t = document.createElement('input'); t.className = 'tp-text'; t.value = it.t; t.maxLength = 300; t.setAttribute('aria-label', 'To-do');
+      const d = document.createElement('button'); d.type = 'button'; d.className = 'tp-del'; d.textContent = '✕'; d.title = 'Delete this to-do'; d.setAttribute('aria-label', 'Delete this to-do');
+      li.append(c, t, d); return li;
+    }));
+    if (!items.length) tpList.innerHTML = '<li class="tp-empty">No to-dos yet. Add the first one below.</li>';
+    const open = items.filter(i => !i.done).length;
+    $('#tpCount').textContent = items.length ? `${open} open · ${items.length - open} done` : '';
+    $('#tpClearDone').hidden = !(items.length - open);
+  }
+  function readList() {
+    return [...tpList.querySelectorAll('li[data-i]')].map(li => ({ t: li.querySelector('.tp-text').value, done: li.querySelector('.chk').classList.contains('done') }));
+  }
+  function todoToggle(c) {
+    const tr = tpRow(); if (!tr) return;
+    c.classList.toggle('done'); writeTodos(tr, readList()); commit(); renderTodo();
+  }
+  tpList.addEventListener('click', e => {
+    const tr = tpRow(); if (!tr) return;
+    const c = e.target.closest('.chk'), d = e.target.closest('.tp-del');
+    if (c) return todoToggle(c);
+    if (d) { d.closest('li').remove(); writeTodos(tr, readList()); commit(); renderTodo(); tpInput.focus(); }
+  });
+  tpList.addEventListener('keydown', e => {
+    const c = e.target.closest('.chk');
+    if (c && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); return todoToggle(c); }
+    if (e.target.classList.contains('tp-text') && e.key === 'Enter') { e.preventDefault(); tpInput.focus(); }
+  });
+  tpList.addEventListener('input', e => {
+    const tr = tpRow(); if (!tr || !e.target.classList.contains('tp-text')) return;
+    writeTodos(tr, readList()); scheduleCommit();
+  });
+  $('#tpAdd').addEventListener('submit', e => {
+    e.preventDefault();
+    const tr = tpRow(), v = tpInput.value.trim(); if (!tr || !v) return;
+    writeTodos(tr, [...readList(), { t: v, done: false }]); commit(); renderTodo();
+    tpInput.value = ''; tpInput.focus(); tpList.scrollTop = tpList.scrollHeight;
+  });
+  $('#tpClearDone').addEventListener('click', () => {
+    const tr = tpRow(); if (!tr) return;
+    writeTodos(tr, readList().filter(i => !i.done)); commit(); renderTodo();
+    toast('Done to-dos cleared. Ctrl/Cmd+Z undoes this.');
+  });
+  $('#tpClose').addEventListener('click', closeTodo);
+  document.addEventListener('pointerdown', e => {
+    if (!todoPop.hidden && !todoPop.contains(e.target) && !e.target.closest('.ftc-note')) closeTodo();
+  }, true);
+
   function ftCounts(ft) {
     const rows = [...ft.querySelectorAll('tbody tr')], counts = ft.querySelectorAll('tr.ft-done .ft-count');
     FT_DAYS.forEach((_, d) => {
@@ -867,6 +1033,8 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       return toast('Checks cleared. Ctrl/Cmd+Z undoes this.');
     }
     const act = t.dataset.act, tr = t.closest('tr'), tbody = ft.querySelector('tbody');
+    if (act === 'todo' && tr) return openTodo(el, tr, t);
+    if (act === 'del-row' || act === 'add-row') closeTodo();
     if (act === 'add-chk' && tr) {
       tr.querySelectorAll(':scope > td.ft-cell').forEach(td => td.insertAdjacentHTML('beforeend', chkHtml()));
     } else if (act === 'del-chk' && tr) {
@@ -944,6 +1112,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     };
   }
   function build(data) {
+    todoPop.hidden = true; tpRef = null;
     allEls().forEach(e => e.remove());
     labelMap.forEach(l => l.remove()); labelMap.clear();
     selConn = hoverConn = null; tools.hidden = true;
@@ -1586,6 +1755,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     if (mod && k === 'z') { e.preventDefault(); return e.shiftKey ? redo() : undo(); }
     if (mod && k === 'y') { e.preventDefault(); return redo(); }
     if (e.key === 'Escape') {
+      if (!todoPop.hidden) { closeTodo(); return; }
       if (!modal.hidden) { modal.hidden = true; return; }
       if (!vmodal.hidden) { vmodal.hidden = true; return; }
       if (!rmodal.hidden) { rmodal.hidden = true; return; }
