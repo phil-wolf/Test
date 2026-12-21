@@ -267,6 +267,34 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
 .tp-add input { flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px; }
 .tp-add input:focus { outline: none; border-color: var(--focus); }
 .todo-pop .tp-add button { border-color: var(--green); color: var(--green); }
+.tp-when { flex: none; font: 600 11px/1 var(--font-ui); color: var(--green); white-space: nowrap; }
+.tp-mode { margin-top: 8px; padding-top: 7px; border-top: 1px solid var(--line); font: 600 11px/1.3 var(--font-ui); color: var(--muted); }
+.todo-pop.ro .tp-add { display: none; }
+.chk[aria-disabled="true"] { cursor: default; }
+.chk[aria-disabled="true"]:hover { box-shadow: none; }
+.msheet { width: min(680px, 100%); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); grid-template-rows: auto auto auto minmax(0, 1fr) auto; }
+.m-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.m-mode { font: 600 12px/1.2 var(--font-ui); color: var(--muted); padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; }
+.m-mode.live { color: var(--green); border-color: var(--green); background: var(--green-soft); }
+.m-sum { display: flex; align-items: center; gap: 10px; font: 600 13px/1.2 var(--font-ui); }
+.m-bar { flex: 1; max-width: 260px; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.m-bar[hidden] { display: none; }
+.m-bar i, .m-gbar i { display: block; height: 100%; background: var(--green); border-radius: 99px; }
+.m-filter { display: flex; gap: 4px; }
+.m-filter button { font: 600 12px/1 var(--font-ui); padding: 6px 12px; border-radius: 999px; box-shadow: none; min-height: 0; }
+.m-filter button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.m-list { overflow: auto; min-height: 80px; display: grid; gap: 14px; align-content: start; padding-right: 2px; }
+.m-grp h3 { margin: 0; font: 700 14px/1.25 var(--font-ui); flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.m-gh { display: flex; align-items: center; gap: 10px; padding-bottom: 5px; border-bottom: 2px solid var(--green); }
+.m-gbar { width: 70px; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; flex: none; }
+.m-gc { font: 600 12px/1 var(--font-ui); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.m-grp ul { list-style: none; margin: 0; padding: 0; }
+.m-grp li { display: flex; align-items: center; gap: 9px; padding: 7px 2px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.m-grp li .chk { flex: none; width: 18px; height: 18px; }
+.m-grp li .chk.done::after { left: 4.5px; top: 1px; width: 4.5px; height: 8.5px; }
+.m-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.m-grp li.done .m-t { color: var(--muted); text-decoration: line-through; }
+.m-empty { color: var(--muted); font-style: italic; }
 .tp-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font: 600 12px/1.2 var(--font-ui); color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .ft .ftc { transition: none; } }
 /* side grab bars for resizing width */
@@ -378,6 +406,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     <div class="grp">
       <button id="addBox" class="primary" type="button">+ Add box</button>
       <button id="addLine" type="button" aria-pressed="false">🔗 Add line</button>
+      <button id="todoBtn" type="button" title="Every bucket’s to-dos in one list">☑ To-do list</button>
     </div>
     <div class="grp">
       <button id="undoBtn" type="button" title="Undo (Ctrl/Cmd+Z)">↶ Undo</button>
@@ -397,7 +426,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     </div>
   </div>
   <span class="status" id="saveState" role="status"></span>
-  <p class="hint" id="hint">Click any text to edit it. In the Focus tracker, click a box to check it off, and click 📝 beside a bucket for its to-do list. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline, the top-middle button for left / center / right text. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
+  <p class="hint" id="hint">Click any text to edit it. In the Focus tracker, click a box to check it off, and click 📝 beside a bucket for its to-do list, and use <b>☑ To-do list</b> to see every bucket’s to-dos together. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline, the top-middle button for left / center / right text. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
 </header>
 
 <div class="stage">
@@ -487,6 +516,16 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   <ul class="tp-list" id="tpList"></ul>
   <form class="tp-add" id="tpAdd"><input id="tpInput" maxlength="300" placeholder="Add a to-do, then press Enter" aria-label="New to-do"><button type="submit">Add</button></form>
   <div class="tp-foot"><span id="tpCount"></span><button type="button" id="tpClearDone">Clear done</button></div>
+  <div class="tp-mode" id="tpMode"></div>
+</div>
+<div class="modal" id="mmodal" hidden>
+  <div class="sheet msheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="m-head"><h2 id="mTitle">Master to-do list</h2><span class="m-mode" id="mMode"></span></div>
+    <div class="m-sum"><span class="m-bar" id="mBar"><i id="mBarFill"></i></span><span id="mSum"></span></div>
+    <div class="m-filter" role="group" aria-label="Show"><button type="button" data-f="all">All</button><button type="button" data-f="open">Open</button><button type="button" data-f="done">Done</button></div>
+    <div class="m-list" id="mList"></div>
+    <div class="row"><button type="button" id="mClose" class="primary">Close</button></div>
+  </div>
 </div>
 
 <script>
@@ -708,7 +747,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   /* ---------------- focus tracker (weekly 25-min session checklist) ---------------- */
   const FT_DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
   const chkHtml = (cls = '') => `<span class="chk${cls}" role="checkbox" aria-checked="false"></span>`;
-  const ftRowHtml = (name, perDay, perWeek, n) => `<tr class="ft-row"><td class="ft-bucket">${name}</td>` +
+  const ftRowHtml = (name, perDay, perWeek, n, bk) => `<tr class="ft-row" data-bk="${bk}"><td class="ft-bucket">${name}</td>` +
     `<td class="ft-num">${perDay}</td><td class="ft-num">${perWeek}</td>` +
     FT_DAYS.map(() => `<td class="ft-cell">${chkHtml().repeat(n)}</td>`).join('') + '<td class="ft-ctl"></td></tr>';
   const FOCUS_ROWS = [
@@ -727,7 +766,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     '<span class="ft-clear" role="button">Clear checks</span></div>' +
     '<table class="ft-table"><thead><tr><th>Bucket</th><th>Per day</th><th>Per week</th>' +
     FT_DAYS.map(d => `<th class="ft-dayh">${d}</th>`).join('') + '<th class="ft-ctl"></th></tr></thead><tbody>' +
-    FOCUS_ROWS.map(r => ftRowHtml(...r)).join('') + '</tbody><tfoot>' +
+    FOCUS_ROWS.map((r, i) => ftRowHtml(...r, 'b' + (i + 1))).join('') + '</tbody><tfoot>' +
     '<tr class="ft-total"><td>Focused work</td><td class="ft-num">5 h</td><td class="ft-num">25 h</td>' +
     '<td class="ft-note" colspan="5">With 5-min breaks: 6 h a day, 30 h a week.</td><td class="ft-ctl"></td></tr>' +
     '<tr class="ft-done"><td colspan="3">Day complete</td>' +
@@ -870,6 +909,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   }
   function enhanceTracker(el) {
     const ft = el.querySelector('.ft'); if (!ft) return;
+    ensureKeys(ft);
     ft.querySelectorAll('.ftc').forEach(n => n.remove());
     ft.querySelectorAll('.chk, .ft-clear, .ft-count').forEach(n => { n.contentEditable = 'false'; });
     ft.querySelectorAll('.chk').forEach(c => c.setAttribute('aria-checked', String(c.classList.contains('done'))));
@@ -894,120 +934,358 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     ft.append(add);
     ftCounts(ft);
   }
-  // ---- to-do lists, one per bucket row (kept in a hidden .ft-todo inside the row's control cell)
-  function todoStore(tr, create) {
+  // ---- to-do lists, one per bucket row.
+  // Shared mode: the lists live in this page's shared store (todos/<bucket key>), live for everyone
+  // with the link; only the owner and editors can change them. Local mode (no shared store, e.g. the
+  // file opened directly): kept hidden inside the row (.ft-todo) and saved with the board, as before.
+  const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const rowKey = tr => tr.dataset.bk || '';
+  const trackerRows = () => [...canvas.querySelectorAll('.ft tbody tr')];
+  const rowByKey = bk => trackerRows().find(tr => rowKey(tr) === bk) || null;
+  function rowName(tr) {
+    const c = tr.querySelector(':scope > td.ft-bucket'); if (!c) return 'Bucket';
+    const n = c.cloneNode(true); n.querySelectorAll('.ftc').forEach(x => x.remove());
+    return n.textContent.replace(/\s+/g, ' ').trim() || 'Bucket';
+  }
+  function ensureKeys(ft) {          // stable key per bucket row; the default rows are b1..b8 on every board
+    const rows = [...ft.querySelectorAll('tbody tr')], used = new Set();
+    rows.forEach((tr, i) => {
+      let k = tr.dataset.bk;
+      if (!k || !/^[\w-]{1,40}$/.test(k) || used.has(k)) {
+        const pos = 'b' + (i + 1);
+        k = i < FOCUS_ROWS.length && !used.has(pos) && !rows.some(o => o !== tr && o.dataset.bk === pos) ? pos : newId('b');
+        tr.dataset.bk = k;
+      }
+      used.add(k);
+    });
+  }
+  function localStore(tr, create) {
     let td = tr.querySelector(':scope > td.ft-ctl');
     if (!td) { if (!create) return null; td = document.createElement('td'); td.className = 'ft-ctl'; tr.append(td); }
     let st = td.querySelector('.ft-todo');
     if (!st && create) { st = document.createElement('div'); st.className = 'ft-todo'; td.prepend(st); }
     return st;
   }
-  function todoItems(tr) {
-    const st = todoStore(tr, false);
-    return st ? [...st.querySelectorAll('.td-i')].map(i => ({ t: (i.querySelector('.td-t') || i).textContent, done: i.classList.contains('done') })) : [];
+  function localItems(tr) {
+    const st = localStore(tr, false);
+    return st ? [...st.querySelectorAll('.td-i')].map((i, n) => ({
+      id: /^[\w-]{1,60}$/.test(i.dataset.id || '') ? i.dataset.id : 'l' + n,
+      t: (i.querySelector('.td-t') || i).textContent, done: i.classList.contains('done'), doneAt: +i.dataset.at || 0
+    })) : [];
   }
-  function writeTodos(tr, items) {
-    if (!items.length) { const st = todoStore(tr, false); if (st) st.remove(); }
-    else todoStore(tr, true).replaceChildren(...items.map(it => {
+  function writeLocal(tr, items) {
+    if (!items.length) { const st = localStore(tr, false); if (st) st.remove(); return; }
+    localStore(tr, true).replaceChildren(...items.map(it => {
       const d = document.createElement('div'), t = document.createElement('span');
-      d.className = 'td-i' + (it.done ? ' done' : ''); t.className = 'td-t'; t.textContent = it.t; d.append(t);
+      d.className = 'td-i' + (it.done ? ' done' : ''); d.dataset.id = it.id;
+      if (it.done && it.doneAt) d.dataset.at = String(it.doneAt);
+      t.className = 'td-t'; t.textContent = it.t; d.append(t);
       return d;
     }));
-    noteBadge(tr);
   }
+
+  let tdb = null, canWrite = true, shared = null;   // shared: Map(bucket key -> {name, order, items, updatedAt})
+  const pend = new Map(), busy = new Set(), softT = new Map(), migrating = new Set();
+  const isPending = bk => pend.has(bk) || busy.has(bk) || softT.has(bk);
+  const readOnly = () => !!shared && !canWrite;
+  function itemsOf(bk) {
+    if (shared) return ((shared.get(bk) || {}).items || []).map(o => ({ ...o }));
+    const tr = rowByKey(bk); return tr ? localItems(tr) : [];
+  }
+  function saveItems(bk, items, soft) {
+    if (shared) {
+      if (!canWrite) return;
+      const tr = rowByKey(bk), prev = shared.get(bk) || {};
+      const body = { name: tr ? rowName(tr) : (prev.name || 'Bucket'), order: tr ? trackerRows().indexOf(tr) : (prev.order ?? 999),
+        items, updatedAt: Date.now() };
+      shared.set(bk, body);
+      soft ? softWrite(bk, body) : queueWrite(bk, body);
+    } else {
+      const tr = rowByKey(bk); if (!tr) return;
+      writeLocal(tr, items); soft ? scheduleCommit() : commit();
+    }
+    refreshBadges();
+  }
+  function softWrite(bk, body) {
+    clearTimeout(softT.get(bk)); pend.set(bk, body);
+    softT.set(bk, setTimeout(() => { softT.delete(bk); runWrites(bk); }, 500));
+  }
+  function queueWrite(bk, body) { clearTimeout(softT.get(bk)); softT.delete(bk); pend.set(bk, body); runWrites(bk); }
+  function flushSoft(bk) { if (softT.has(bk)) { clearTimeout(softT.get(bk)); softT.delete(bk); runWrites(bk); } }
+  async function runWrites(bk) {      // one write at a time per bucket; the newest state wins
+    if (busy.has(bk)) return;
+    busy.add(bk);
+    while (pend.has(bk)) {
+      const body = pend.get(bk); pend.delete(bk);
+      const ref = tdb.doc('todos/' + bk), go = () => body ? ref.set(body) : ref.delete();
+      try { await go(); }
+      catch (e) {
+        let err = e;
+        if (err && err.code === 'unavailable') {
+          await new Promise(r => setTimeout(r, 400 + Math.random() * 800));
+          try { await go(); err = null; } catch (e2) { err = e2; }
+        }
+        if (err) { busy.delete(bk); pend.delete(bk); migrating.delete(bk); return writeFailed(err); }
+      }
+      if (migrating.delete(bk)) {              // copied to the shared list: drop the browser-only copy
+        const tr = rowByKey(bk), st = tr && localStore(tr, false);
+        if (st) { st.remove(); commit(); }
+      }
+    }
+    busy.delete(bk);
+  }
+  function writeFailed(e) {
+    const c = e && e.code;
+    if (c === 'invalid_argument' || c === 'not_granted' || c === 'revoked') {
+      canWrite = false; toast('These to-do lists are view-only for you, so that change wasn’t saved.');
+    } else if (c === 'quota_exceeded') toast('The shared to-do store is full, so that change wasn’t saved.');
+    else toast('That to-do change couldn’t be saved. Check your connection and try again.');
+    renderAllTodo();
+  }
+  function cleanDoc(v) {
+    if (!v || typeof v !== 'object') return null;
+    const items = (Array.isArray(v.items) ? v.items : []).filter(o => o && typeof o === 'object').slice(0, 500).map((o, n) => ({
+      id: typeof o.id === 'string' && /^[\w-]{1,60}$/.test(o.id) ? o.id : 'r' + n,
+      t: typeof o.t === 'string' ? o.t.slice(0, 300) : '', done: o.done === true,
+      doneAt: Number.isFinite(o.doneAt) ? o.doneAt : 0
+    }));
+    return { name: typeof v.name === 'string' ? v.name.slice(0, 200) : 'Bucket', order: Number.isFinite(v.order) ? v.order : 999,
+      items, updatedAt: Number.isFinite(v.updatedAt) ? v.updatedAt : 0 };
+  }
+  async function startShared() {
+    if (!window.claude || typeof window.claude.use !== 'function') return;
+    let db = null, user = null;
+    try { [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user').catch(() => null)]); } catch { return; }
+    if (!db) return;
+    if (user) { try { canWrite = (await user.canEdit()) === true; } catch { /* unknown: let a refused write decide */ } }
+    tdb = db;
+    let first = true;
+    try {
+      db.collection('todos').onSnapshot(snap => {
+        const m = new Map();
+        snap.docs.forEach(d => {
+          if (!d.exists || !/^[\w-]{1,40}$/.test(d.id)) return;
+          const v = cleanDoc(d.data()); if (v) m.set(d.id, v);
+        });
+        if (shared) [...pend.keys(), ...busy, ...softT.keys()].forEach(k => { shared.has(k) ? m.set(k, shared.get(k)) : m.delete(k); });
+        shared = m;
+        if (first) { first = false; migrateLocal(); }
+        renderAllTodo();
+      }, err => {
+        if (err && (err.code === 'revoked' || err.code === 'not_granted')) { canWrite = false; renderAllTodo(); }
+      });
+    } catch { tdb = null; }
+  }
+  function migrateLocal() {        // lists made before sharing was on move into the shared store once
+    if (!canWrite) return;
+    let moved = 0;
+    trackerRows().forEach((tr, i) => {
+      const st = localStore(tr, false); if (!st) return;
+      const bk = rowKey(tr), items = localItems(tr).filter(o => o.t.trim()).map(o => ({ ...o, id: o.id.startsWith('l') ? newId('t') : o.id }));
+      if (items.length && !shared.has(bk)) {
+        const body = { name: rowName(tr), order: i, items, updatedAt: Date.now() };
+        shared.set(bk, body); migrating.add(bk); queueWrite(bk, body); moved++;
+      } else { st.remove(); commit(); }
+    });
+    if (moved) toast('Your to-do lists are now shared live with everyone who has the link.');
+  }
+  function syncNames() {           // keep each shared list's bucket name and order in step with the tracker
+    if (!shared || !canWrite) return;
+    trackerRows().forEach((tr, i) => {
+      const bk = rowKey(tr), d = shared.get(bk);
+      if (d && !isPending(bk) && (d.name !== rowName(tr) || d.order !== i)) {
+        const body = { ...d, name: rowName(tr), order: i, updatedAt: Date.now() };
+        shared.set(bk, body); queueWrite(bk, body);
+      }
+    });
+  }
+
   function noteBadge(tr) {
     const b = tr.querySelector('.ftc-note'); if (!b) return;
-    const it = todoItems(tr), open = it.filter(i => !i.done).length;
+    const it = shared ? itemsOf(rowKey(tr)) : localItems(tr), open = it.filter(i => !i.done).length;
     b.classList.toggle('has', it.length > 0);
     b.querySelector('.nb-n').textContent = it.length ? (open ? String(open) : '✓') : '';
-    b.title = it.length ? `To-dos: ${open} open of ${it.length}. Click to open.` : 'Add a to-do list for this bucket';
+    b.title = it.length ? `To-dos: ${open} open of ${it.length}. Click to open.` : (readOnly() ? 'No to-dos for this bucket yet' : 'Add a to-do list for this bucket');
     b.setAttribute('aria-label', b.title);
   }
+  const refreshBadges = () => trackerRows().forEach(noteBadge);
+  function renderAllTodo() {
+    refreshBadges();
+    const typing = document.activeElement && document.activeElement.classList.contains('tp-text') && todoPop.contains(document.activeElement);
+    if (!todoPop.hidden && !typing) renderTodo();
+    if (!mmodal.hidden) renderMaster();
+  }
+  const fmtDay = t => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  const modeText = () => !shared ? 'Saved in this browser only' : canWrite ? 'Shared live with everyone who has the link' : 'View only · updates live';
+
+  // ---- the pop-up for one bucket
   const todoPop = $('#todoPop'), tpList = $('#tpList'), tpInput = $('#tpInput');
   let tpRef = null;
-  function tpRow() {
-    const el = tpRef && document.getElementById(tpRef.id);
-    return el ? el.querySelectorAll('.ft tbody tr')[tpRef.idx] || null : null;
-  }
   function openTodo(el, tr, btn) {
-    const idx = [...tr.parentNode.children].indexOf(tr);
-    if (!todoPop.hidden && tpRef && tpRef.id === el.id && tpRef.idx === idx) return closeTodo();
+    const bk = rowKey(tr);
+    if (!todoPop.hidden && tpRef && tpRef.bk === bk) return closeTodo();
     closeTodo();
-    tpRef = { id: el.id, idx };
+    tpRef = { bk };
+    syncNames();
     todoPop.hidden = false; renderTodo();
     const r = btn.getBoundingClientRect(), pw = todoPop.offsetWidth, ph = todoPop.offsetHeight;
     let top = r.bottom + 6;
     if (top + ph > innerHeight - 12) top = Math.max(12, r.top - ph - 6);
     todoPop.style.left = clamp(r.left - 12, 16, Math.max(16, innerWidth - pw - 16)) + 'px';
     todoPop.style.top = top + 'px';
-    tpInput.focus({ preventScroll: true });
+    if (!readOnly()) tpInput.focus({ preventScroll: true }); else $('#tpClose').focus({ preventScroll: true });
   }
   function closeTodo() {
     if (todoPop.hidden) return;
-    const tr = tpRow();
-    if (tr) {                                     // drop to-dos left blank
-      const items = todoItems(tr), kept = items.filter(i => i.t.trim());
-      if (kept.length !== items.length) { writeTodos(tr, kept); commit(); }
-      else if (commitTimer) { clearTimeout(commitTimer); commit(); }
+    const bk = tpRef && tpRef.bk;
+    if (bk && !readOnly()) {                      // drop to-dos left blank, then save straight away
+      const items = itemsOf(bk), kept = items.filter(i => i.t.trim());
+      if (kept.length !== items.length) saveItems(bk, kept);
+      if (shared) flushSoft(bk); else if (commitTimer) { clearTimeout(commitTimer); commit(); }
     }
     todoPop.hidden = true; tpRef = null;
   }
   function renderTodo() {
-    const tr = tpRow(); if (!tr) { todoPop.hidden = true; tpRef = null; return; }
-    const nm = tr.querySelector('.ft-bucket').cloneNode(true);
-    nm.querySelectorAll('.ftc').forEach(n => n.remove());
-    $('#tpTitle').textContent = nm.textContent.trim() || 'Bucket';
-    const items = todoItems(tr);
-    tpList.replaceChildren(...items.map((it, i) => {
-      const li = document.createElement('li'); li.dataset.i = i; if (it.done) li.className = 'done';
+    const bk = tpRef && tpRef.bk, tr = bk && rowByKey(bk);
+    if (!tr) { todoPop.hidden = true; tpRef = null; return; }
+    const ro = readOnly();
+    todoPop.classList.toggle('ro', ro);
+    $('#tpTitle').textContent = rowName(tr);
+    $('#tpMode').textContent = modeText();
+    const items = itemsOf(bk);
+    tpList.replaceChildren(...items.map(it => {
+      const li = document.createElement('li'); li.dataset.id = it.id; if (it.done) li.className = 'done';
       const c = document.createElement('span'); c.className = 'chk' + (it.done ? ' done' : ''); c.setAttribute('role', 'checkbox');
-      c.setAttribute('aria-checked', String(it.done)); c.tabIndex = 0; c.setAttribute('aria-label', 'Done');
-      const t = document.createElement('input'); t.className = 'tp-text'; t.value = it.t; t.maxLength = 300; t.setAttribute('aria-label', 'To-do');
-      const d = document.createElement('button'); d.type = 'button'; d.className = 'tp-del'; d.textContent = '✕'; d.title = 'Delete this to-do'; d.setAttribute('aria-label', 'Delete this to-do');
-      li.append(c, t, d); return li;
+      c.setAttribute('aria-checked', String(it.done)); c.setAttribute('aria-label', 'Done');
+      if (ro) c.setAttribute('aria-disabled', 'true'); else c.tabIndex = 0;
+      const t = document.createElement('input'); t.className = 'tp-text'; t.value = it.t; t.maxLength = 300; t.readOnly = ro; t.setAttribute('aria-label', 'To-do');
+      li.append(c, t);
+      if (it.done && it.doneAt) { const w = document.createElement('span'); w.className = 'tp-when'; w.textContent = fmtDay(it.doneAt); w.title = 'Checked off ' + new Date(it.doneAt).toLocaleString(); li.append(w); }
+      if (!ro) { const d = document.createElement('button'); d.type = 'button'; d.className = 'tp-del'; d.textContent = '✕'; d.title = 'Delete this to-do'; d.setAttribute('aria-label', 'Delete this to-do'); li.append(d); }
+      return li;
     }));
-    if (!items.length) tpList.innerHTML = '<li class="tp-empty">No to-dos yet. Add the first one below.</li>';
+    if (!items.length) tpList.innerHTML = `<li class="tp-empty">${ro ? 'No to-dos for this bucket yet.' : 'No to-dos yet. Add the first one below.'}</li>`;
     const open = items.filter(i => !i.done).length;
     $('#tpCount').textContent = items.length ? `${open} open · ${items.length - open} done` : '';
-    $('#tpClearDone').hidden = !(items.length - open);
+    $('#tpClearDone').hidden = ro || !(items.length - open);
   }
-  function readList() {
-    return [...tpList.querySelectorAll('li[data-i]')].map(li => ({ t: li.querySelector('.tp-text').value, done: li.querySelector('.chk').classList.contains('done') }));
+  function mutate(bk, fn, soft) {
+    if (!bk || readOnly()) return false;
+    const items = itemsOf(bk); if (fn(items) === false) return false;
+    saveItems(bk, items, soft); return true;
   }
-  function todoToggle(c) {
-    const tr = tpRow(); if (!tr) return;
-    c.classList.toggle('done'); writeTodos(tr, readList()); commit(); renderTodo();
+  function toggleItem(bk, id) {
+    return mutate(bk, items => {
+      const it = items.find(o => o.id === id); if (!it) return false;
+      it.done = !it.done; it.doneAt = it.done ? Date.now() : 0;
+    });
   }
   tpList.addEventListener('click', e => {
-    const tr = tpRow(); if (!tr) return;
-    const c = e.target.closest('.chk'), d = e.target.closest('.tp-del');
-    if (c) return todoToggle(c);
-    if (d) { d.closest('li').remove(); writeTodos(tr, readList()); commit(); renderTodo(); tpInput.focus(); }
+    const bk = tpRef && tpRef.bk, li = e.target.closest('li[data-id]'); if (!bk || !li) return;
+    if (e.target.closest('.chk')) { if (toggleItem(bk, li.dataset.id)) renderTodo(); return; }
+    if (e.target.closest('.tp-del') && mutate(bk, items => { const i = items.findIndex(o => o.id === li.dataset.id); if (i < 0) return false; items.splice(i, 1); })) {
+      renderTodo(); tpInput.focus();
+    }
   });
   tpList.addEventListener('keydown', e => {
-    const c = e.target.closest('.chk');
-    if (c && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); return todoToggle(c); }
-    if (e.target.classList.contains('tp-text') && e.key === 'Enter') { e.preventDefault(); tpInput.focus(); }
+    const c = e.target.closest('.chk'), li = e.target.closest('li[data-id]');
+    if (c && li && (e.key === ' ' || e.key === 'Enter')) {
+      e.preventDefault();
+      if (toggleItem(tpRef && tpRef.bk, li.dataset.id)) { renderTodo(); const n = tpList.querySelector(`li[data-id="${li.dataset.id}"] .chk`); if (n) n.focus(); }
+      return;
+    }
+    if (e.target.classList.contains('tp-text') && e.key === 'Enter') { e.preventDefault(); if (!readOnly()) tpInput.focus(); }
   });
   tpList.addEventListener('input', e => {
-    const tr = tpRow(); if (!tr || !e.target.classList.contains('tp-text')) return;
-    writeTodos(tr, readList()); scheduleCommit();
+    const li = e.target.closest('li[data-id]'); if (!li || !e.target.classList.contains('tp-text')) return;
+    mutate(tpRef && tpRef.bk, items => { const it = items.find(o => o.id === li.dataset.id); if (!it) return false; it.t = e.target.value; }, true);
   });
   $('#tpAdd').addEventListener('submit', e => {
     e.preventDefault();
-    const tr = tpRow(), v = tpInput.value.trim(); if (!tr || !v) return;
-    writeTodos(tr, [...readList(), { t: v, done: false }]); commit(); renderTodo();
-    tpInput.value = ''; tpInput.focus(); tpList.scrollTop = tpList.scrollHeight;
+    const v = tpInput.value.trim(); if (!tpRef || !v) return;
+    if (!mutate(tpRef.bk, items => { items.push({ id: newId('t'), t: v, done: false, doneAt: 0 }); })) return;
+    renderTodo(); tpInput.value = ''; tpInput.focus(); tpList.scrollTop = tpList.scrollHeight;
   });
   $('#tpClearDone').addEventListener('click', () => {
-    const tr = tpRow(); if (!tr) return;
-    writeTodos(tr, readList().filter(i => !i.done)); commit(); renderTodo();
-    toast('Done to-dos cleared. Ctrl/Cmd+Z undoes this.');
+    const bk = tpRef && tpRef.bk; if (!bk) return;
+    const n = itemsOf(bk).filter(i => i.done).length;
+    if (shared && !confirm(`Remove ${n} done to-do${n === 1 ? '' : 's'} from this list? ${n === 1 ? 'It' : 'They'} will also disappear from the master list, and this can’t be undone.`)) return;
+    mutate(bk, items => { const k = items.filter(i => !i.done); items.length = 0; items.push(...k); });
+    renderTodo();
+    if (!shared) toast('Done to-dos cleared. Ctrl/Cmd+Z undoes this.');
   });
   $('#tpClose').addEventListener('click', closeTodo);
   document.addEventListener('pointerdown', e => {
     if (!todoPop.hidden && !todoPop.contains(e.target) && !e.target.closest('.ftc-note')) closeTodo();
   }, true);
+
+  // ---- the master list: every bucket's to-dos in one place
+  const mmodal = $('#mmodal'), mList = $('#mList');
+  let mFilter = 'all';
+  function masterGroups() {
+    const g = [];
+    if (shared) shared.forEach((v, bk) => g.push({ bk, name: v.name, order: v.order, items: v.items }));
+    else trackerRows().forEach((tr, i) => g.push({ bk: rowKey(tr), name: rowName(tr), order: i, items: localItems(tr) }));
+    return g.filter(x => x.items.some(i => i.t.trim())).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+  }
+  function renderMaster() {
+    const ro = readOnly(), groups = masterGroups();
+    let all = 0, done = 0;
+    groups.forEach(g => g.items.forEach(i => { if (i.t.trim()) { all++; if (i.done) done++; } }));
+    $('#mMode').textContent = modeText();
+    $('#mMode').className = 'm-mode' + (shared ? ' live' : '');
+    $('#mSum').textContent = all ? `${done} of ${all} done · ${all - done} open` : '';
+    $('#mBar').hidden = !all;
+    $('#mBarFill').style.width = (all ? Math.round(done / all * 100) : 0) + '%';
+    mmodal.querySelectorAll('.m-filter button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === mFilter)));
+    const frag = [];
+    groups.forEach(g => {
+      const items = g.items.filter(i => i.t.trim() && (mFilter === 'all' || (mFilter === 'done') === i.done));
+      if (!items.length) return;
+      const gd = g.items.filter(i => i.t.trim() && i.done).length, gt = g.items.filter(i => i.t.trim()).length;
+      const sec = document.createElement('section'); sec.className = 'm-grp';
+      const h = document.createElement('div'); h.className = 'm-gh';
+      const nm = document.createElement('h3'); nm.textContent = g.name;
+      const ct = document.createElement('span'); ct.className = 'm-gc'; ct.textContent = `${gd}/${gt} done`;
+      const bar = document.createElement('span'); bar.className = 'm-gbar'; const fill = document.createElement('i'); fill.style.width = Math.round(gd / gt * 100) + '%'; bar.append(fill);
+      h.append(nm, bar, ct);
+      const ul = document.createElement('ul');
+      items.forEach(it => {
+        const li = document.createElement('li'); li.dataset.bk = g.bk; li.dataset.id = it.id; if (it.done) li.className = 'done';
+        const c = document.createElement('span'); c.className = 'chk' + (it.done ? ' done' : ''); c.setAttribute('role', 'checkbox');
+        c.setAttribute('aria-checked', String(it.done)); c.setAttribute('aria-label', it.t);
+        if (ro || (!shared && !rowByKey(g.bk))) c.setAttribute('aria-disabled', 'true'); else c.tabIndex = 0;
+        const t = document.createElement('span'); t.className = 'm-t'; t.textContent = it.t;
+        li.append(c, t);
+        if (it.done && it.doneAt) { const w = document.createElement('span'); w.className = 'tp-when'; w.textContent = 'Done ' + fmtDay(it.doneAt); w.title = new Date(it.doneAt).toLocaleString(); li.append(w); }
+        ul.append(li);
+      });
+      sec.append(h, ul); frag.push(sec);
+    });
+    mList.replaceChildren(...frag);
+    if (!frag.length) {
+      const p = document.createElement('p'); p.className = 'm-empty';
+      p.textContent = !all ? (ro ? 'No to-dos yet.' : 'No to-dos yet. Click 📝 beside a bucket in the Focus tracker to start a list.')
+        : mFilter === 'done' ? 'Nothing checked off yet.' : 'Everything is done. 🎉';
+      mList.append(p);
+    }
+  }
+  function masterToggle(c) {
+    const li = c.closest('li[data-id]'); if (!li || c.getAttribute('aria-disabled') === 'true') return;
+    if (!toggleItem(li.dataset.bk, li.dataset.id)) return;
+    renderMaster();
+    if (!todoPop.hidden) renderTodo();
+    const n = mList.querySelector(`li[data-bk="${li.dataset.bk}"][data-id="${li.dataset.id}"] .chk`); if (n) n.focus({ preventScroll: true });
+  }
+  mList.addEventListener('click', e => { const c = e.target.closest('.chk'); if (c) masterToggle(c); });
+  mList.addEventListener('keydown', e => { const c = e.target.closest('.chk'); if (c && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); masterToggle(c); } });
+  mmodal.querySelector('.m-filter').addEventListener('click', e => { const b = e.target.closest('button[data-f]'); if (b) { mFilter = b.dataset.f; renderMaster(); } });
+  $('#todoBtn').addEventListener('click', () => {
+    if (connectMode) setConnect(false);
+    closeTodo(); syncNames(); renderMaster(); mmodal.hidden = false; $('#mClose').focus();
+  });
+  $('#mClose').addEventListener('click', () => { mmodal.hidden = true; });
+  mmodal.addEventListener('click', e => { if (e.target === mmodal) mmodal.hidden = true; });
 
   function ftCounts(ft) {
     const rows = [...ft.querySelectorAll('tbody tr')], counts = ft.querySelectorAll('tr.ft-done .ft-count');
@@ -1045,7 +1323,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       if (tbody.querySelectorAll('tr').length <= 1) return toast('The tracker keeps at least one row.');
       tr.remove();
     } else if (act === 'add-row' && tbody) {
-      tbody.insertAdjacentHTML('beforeend', ftRowHtml('New bucket', '25 min', '2 h 5 min', 1));
+      tbody.insertAdjacentHTML('beforeend', ftRowHtml('New bucket', '25 min', '2 h 5 min', 1, newId('b')));
     } else return;
     enhanceTracker(el);
     renderConnections(); showTools(); commit();
@@ -1756,6 +2034,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     if (mod && k === 'y') { e.preventDefault(); return redo(); }
     if (e.key === 'Escape') {
       if (!todoPop.hidden) { closeTodo(); return; }
+      if (!mmodal.hidden) { mmodal.hidden = true; return; }
       if (!modal.hidden) { modal.hidden = true; return; }
       if (!vmodal.hidden) { vmodal.hidden = true; return; }
       if (!rmodal.hidden) { rmodal.hidden = true; return; }
@@ -1798,6 +2077,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   const flags = [...new Set([...sections, 'hospitality', 'offering-v2', 'focus-tracker'])];
   try { if (flags.length !== sections.length) localStorage.setItem(SKEY, JSON.stringify(flags)); } catch (err) { /* convenience only */ }
   build(start);
+  startShared();
   // one-time: add the focus tracker to boards saved before it existed (if deleted later, it stays deleted)
   if (restored && !sections.includes('focus-tracker') && !document.getElementById('node-focus')) {
     const t = makeEl({ ...FOCUS_EL, x: 0, y: 0 });
