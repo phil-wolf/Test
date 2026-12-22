@@ -238,6 +238,8 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
 .ft tr:hover .ftc.ftc-note { opacity: 1; }
 .ftc-note .nb-i { font-size: 12px; line-height: 1; }
 .ftc-note .nb-n:empty { display: none; }
+.ft .ftc-b.ftc-docs { margin-left: 3px; }
+.ft .ftc-docs.has { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
 .todo-pop {
   position: fixed; z-index: 25; width: min(380px, calc(100vw - 32px)); box-sizing: border-box;
   background: var(--surface); color: var(--ink); border: 2px solid var(--green); border-radius: 12px;
@@ -267,7 +269,9 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
 .tp-add input { flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px; }
 .tp-add input:focus { outline: none; border-color: var(--focus); }
 .todo-pop .tp-add button { border-color: var(--green); color: var(--green); }
-.tp-sec { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); }
+.tp-sec { margin: 0; }
+.todo-pop.mode-todo .tp-sec, .todo-pop.mode-docs .tp-todo-sec { display: none; }
+.tp-docs { margin-top: 0 !important; }
 .tp-docs { list-style: none; margin: 5px 0 0; padding: 0; max-height: 160px; overflow: auto; }
 .tp-docs li { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
 .tp-docs li.tp-empty { padding: 3px 0; }
@@ -441,7 +445,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     </div>
   </div>
   <span class="status" id="saveState" role="status"></span>
-  <p class="hint" id="hint">Click any text to edit it. In the Focus tracker, click a box to check it off, and click 📝 beside a bucket for its to-dos and linked Google Docs, and use <b>☑ To-do list</b> to see every bucket’s to-dos together. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline, the top-middle button for left / center / right text. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
+  <p class="hint" id="hint">Click any text to edit it. In the Focus tracker, click a box to check it off, and click 📝 beside a bucket for its to-dos or 🔗 for its linked Google Docs, and use <b>☑ To-do list</b> to see every bucket’s to-dos together. Hover a box for <b>⠿</b> move, drag its <b>side bars</b> to resize, <b>✕</b> delete, <b>🎨</b> color, <b>┅</b> dashed outline, the top-middle button for left / center / right text. Click a key tab’s title or text to edit it. Click a line for its tools; drag its dot to bend it (double-click the dot to straighten). There’s open space on the left, right and below for new boxes.</p>
 </header>
 
 <div class="stage">
@@ -525,14 +529,15 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
 </div>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 <div class="toast" id="toast"></div>
-<div class="todo-pop" id="todoPop" hidden role="dialog" aria-labelledby="tpTitle">
-  <div class="tp-head"><div><div class="tp-kicker">To-dos</div><div class="tp-title" id="tpTitle"></div></div>
-    <button type="button" class="tp-x" id="tpClose" aria-label="Close to-do list">✕</button></div>
+<div class="todo-pop" id="todoPop" hidden role="dialog" aria-label="Bucket">
+  <div class="tp-head"><div><div class="tp-kicker" id="tpKind">To-dos</div><div class="tp-title" id="tpTitle"></div></div>
+    <button type="button" class="tp-x" id="tpClose" aria-label="Close">✕</button></div>
+  <div class="tp-todo-sec">
   <ul class="tp-list" id="tpList"></ul>
   <form class="tp-add" id="tpAdd"><input id="tpInput" maxlength="300" placeholder="Add a to-do, then press Enter" aria-label="New to-do"><button type="submit">Add</button></form>
   <div class="tp-foot"><span id="tpCount"></span><button type="button" id="tpSeeDone" hidden>See done in ☑ To-do list</button></div>
+  </div>
   <div class="tp-sec">
-    <div class="tp-kicker">Google Docs</div>
     <ul class="tp-docs" id="tpDocs"></ul>
     <form class="tp-add tp-adddoc" id="tpAddDoc"><input id="tpUrl" type="url" inputmode="url" maxlength="2000" placeholder="Paste a Google Docs link" aria-label="Google Docs link"><input id="tpUrlName" maxlength="200" placeholder="Name (optional)" aria-label="Name for the link"><button type="submit">Add</button></form>
   </div>
@@ -943,9 +948,11 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       td.append(g);
       const name = tr.querySelector(':scope > td.ft-bucket');
       if (name) {
-        const nb = ftBtn('todo', '', '', ' ftc ftc-note');
+        const nb = ftBtn('todo', '', '', ' ftc ftc-note ftc-todo');
         nb.innerHTML = '<span class="nb-i" aria-hidden="true">📝</span><span class="nb-n"></span>';
-        name.append(nb); noteBadge(tr);
+        const db = ftBtn('docs', '', '', ' ftc ftc-note ftc-docs');
+        db.innerHTML = '<span class="nb-i" aria-hidden="true">🔗</span><span class="nb-n"></span>';
+        name.append(nb, db); noteBadge(tr);
       }
     });
     const add = document.createElement('span');
@@ -1181,14 +1188,21 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   }
 
   function noteBadge(tr) {
-    const b = tr.querySelector('.ftc-note'); if (!b) return;
-    const it = shared ? itemsOf(rowKey(tr)) : localItems(tr), open = it.filter(i => !i.done).length;
-    const nd = (shared ? docsOf(rowKey(tr)) : localDocs(tr)).length;
-    b.classList.toggle('has', it.length > 0 || nd > 0);
-    b.querySelector('.nb-n').textContent = (it.length ? (open ? String(open) : '✓') : '') + (nd ? (it.length ? ' · ' : '') + '🔗' + nd : '');
-    const parts = [it.length ? `${open} open to-do${open === 1 ? '' : 's'}` : '', nd ? `${nd} linked doc${nd === 1 ? '' : 's'}` : ''].filter(Boolean);
-    b.title = parts.length ? parts.join(', ') + '. Click to open.' : (readOnly() ? 'Nothing for this bucket yet' : 'Add to-dos and Google Docs for this bucket');
-    b.setAttribute('aria-label', b.title);
+    const b = tr.querySelector('.ftc-todo'), g = tr.querySelector('.ftc-docs');
+    if (b) {
+      const it = shared ? itemsOf(rowKey(tr)) : localItems(tr), open = it.filter(i => !i.done).length;
+      b.classList.toggle('has', it.length > 0);
+      b.querySelector('.nb-n').textContent = it.length ? (open ? String(open) : '✓') : '';
+      b.title = it.length ? `To-dos: ${open} open of ${it.length}. Click to open.` : (readOnly() ? 'No to-dos for this bucket yet' : 'Add a to-do list for this bucket');
+      b.setAttribute('aria-label', b.title);
+    }
+    if (g) {
+      const nd = (shared ? docsOf(rowKey(tr)) : localDocs(tr)).length;
+      g.classList.toggle('has', nd > 0);
+      g.querySelector('.nb-n').textContent = nd ? String(nd) : '';
+      g.title = nd ? `${nd} linked Google Doc${nd === 1 ? '' : 's'}. Click to open.` : (readOnly() ? 'No linked docs for this bucket yet' : 'Link Google Docs to this bucket');
+      g.setAttribute('aria-label', g.title);
+    }
   }
   const refreshBadges = () => trackerRows().forEach(noteBadge);
   function renderAllTodo() {
@@ -1203,11 +1217,14 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   // ---- the pop-up for one bucket
   const todoPop = $('#todoPop'), tpList = $('#tpList'), tpInput = $('#tpInput');
   let tpRef = null;
-  function openTodo(el, tr, btn) {
+  function openTodo(el, tr, btn, mode = 'todo') {
     const bk = rowKey(tr);
-    if (!todoPop.hidden && tpRef && tpRef.bk === bk) return closeTodo();
+    if (!todoPop.hidden && tpRef && tpRef.bk === bk && tpRef.mode === mode) return closeTodo();
     closeTodo();
-    tpRef = { bk };
+    tpRef = { bk, mode };
+    todoPop.classList.toggle('mode-docs', mode === 'docs'); todoPop.classList.toggle('mode-todo', mode !== 'docs');
+    $('#tpKind').textContent = mode === 'docs' ? 'Google Docs' : 'To-dos';
+    todoPop.setAttribute('aria-label', (mode === 'docs' ? 'Google Docs for ' : 'To-dos for ') + rowName(tr));
     syncNames();
     todoPop.hidden = false; renderTodo();
     const r = btn.getBoundingClientRect(), pw = todoPop.offsetWidth, ph = todoPop.offsetHeight;
@@ -1215,7 +1232,8 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     if (top + ph > innerHeight - 12) top = Math.max(12, r.top - ph - 6);
     todoPop.style.left = clamp(r.left - 12, 16, Math.max(16, innerWidth - pw - 16)) + 'px';
     todoPop.style.top = top + 'px';
-    if (!readOnly()) tpInput.focus({ preventScroll: true }); else $('#tpClose').focus({ preventScroll: true });
+    if (readOnly()) $('#tpClose').focus({ preventScroll: true });
+    else (mode === 'docs' ? $('#tpUrl') : tpInput).focus({ preventScroll: true });
   }
   function closeTodo() {
     if (todoPop.hidden) return;
@@ -1442,7 +1460,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       return toast('Checks cleared. Ctrl/Cmd+Z undoes this.');
     }
     const act = t.dataset.act, tr = t.closest('tr'), tbody = ft.querySelector('tbody');
-    if (act === 'todo' && tr) return openTodo(el, tr, t);
+    if ((act === 'todo' || act === 'docs') && tr) return openTodo(el, tr, t, act);
     if (act === 'del-row' || act === 'add-row') closeTodo();
     if (act === 'add-chk' && tr) {
       tr.querySelectorAll(':scope > td.ft-cell').forEach(td => td.insertAdjacentHTML('beforeend', chkHtml()));
