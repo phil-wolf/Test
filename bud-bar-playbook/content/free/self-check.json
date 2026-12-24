@@ -2,7 +2,7 @@
   "_help": "Statements for the self-check on the 'Is this business right for you?' screen. Each choice is worth \"points\". A result shows when the score is at or above its \"min\". You can add, remove, or reword statements; adjust the \"min\" values if you change how many there are.",
   "intro": "For each statement, choose **Yes**, **Somewhat**, or **Not yet**.",
   "statements": [
-    "I know cannabis product types, effects, and pacing well enough to explain them to first-time guests.",
+    "I know cannabis product types and pacing well enough to explain them to first-time guests.",
     "I can work most Friday, Saturday, and Sunday nights during event season.",
     "I stay calm and keep service moving when an event gets busy or something goes wrong.",
     "I'm willing to build relationships with planners, event producers, and venues, and reply to inquiries quickly.",

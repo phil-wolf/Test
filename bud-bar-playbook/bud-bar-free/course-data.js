@@ -2,8 +2,8 @@
 window.COURSE_DATA = {
  "id": "com.cashom.budbar.free",
  "title": "Bud Bar Business Playbook: Is a Bud Bar Business Right for You?",
- "version": "1.0.9",
- "built": "2026-12-19 22:21",
+ "version": "1.0.10",
+ "built": "2026-12-24 17:10",
  "completion": "quiz",
  "passing_score": 80,
  "logo_mark": "cashom-mark.png",
@@ -80,7 +80,7 @@ window.COURSE_DATA = {
        "data": {
         "intro_html": "For each statement, choose <strong>Yes</strong>, <strong>Somewhat</strong>, or <strong>Not yet</strong>.",
         "statements_html": [
-         "I know cannabis product types, effects, and pacing well enough to explain them to first-time guests.",
+         "I know cannabis product types and pacing well enough to explain them to first-time guests.",
          "I can work most Friday, Saturday, and Sunday nights during event season.",
          "I stay calm and keep service moving when an event gets busy or something goes wrong.",
          "I'm willing to build relationships with planners, event producers, and venues, and reply to inquiries quickly.",
