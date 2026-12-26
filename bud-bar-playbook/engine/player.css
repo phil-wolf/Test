@@ -198,3 +198,26 @@ tbody th { color: var(--text-heading); font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) { .progress-bar { transition: none; } }
 @media print { .topbar, .navbar, .menu, .debug, .progress, .edit-toolbar { display: none !important; } }
+
+/* "Edit listings" form (online preview pages only) */
+.dir-dialog { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto; padding: 1.2rem 1.2rem 1rem; border: 1px solid var(--border-rosegold); border-radius: var(--radius); background: var(--surface); color: var(--text-body); font-family: var(--font-body); }
+.dir-dialog::backdrop { background: rgba(40, 20, 20, .45); }
+.dir-dialog h2 { margin: 0 0 .3rem; font-size: 1.25rem; color: var(--text-heading); }
+.dir-dialog h3 { margin: 1rem 0 .4rem; font-size: 1rem; color: var(--text-heading); }
+.dir-hint { font-size: .88rem; margin: .2rem 0 .6rem; }
+.dir-field { margin: 0 0 .7rem; }
+.dir-field label { display: block; font-weight: 600; font-size: .92rem; color: var(--text-heading); margin-bottom: .2rem; }
+.dir-field input, .dir-field select, .dir-field textarea { width: 100%; font: inherit; color: var(--text-heading); background: #fff; border: 1px solid var(--border-rosegold); border-radius: var(--radius); padding: .45rem .6rem; min-height: 44px; }
+.dir-field[hidden] { display: none; }
+.dir-fs { border: 1px solid var(--border-rosegold); border-radius: var(--radius); padding: .8rem 1rem; margin: .8rem 0 0; }
+.dir-fs legend { font-weight: 700; color: var(--text-heading); padding: 0 .3rem; }
+.dir-check { display: flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; color: var(--text-heading); margin-bottom: .5rem; cursor: pointer; }
+.dir-check input { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }
+.dir-current { list-style: none; margin: 0; padding: 0; }
+.dir-current li { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .5rem; padding: .45rem 0; border-bottom: 1px solid var(--surface-soft); }
+.dir-cur-name { flex: 1 1 12rem; font-weight: 600; color: var(--text-heading); overflow-wrap: anywhere; }
+.dir-none { font-style: italic; }
+.dir-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.dir-row .grow { flex: 1; }
+.dir-actions { margin-top: .8rem; padding-top: .8rem; border-top: 1px solid var(--border-rosegold); }
+.dir-status { min-height: 1.3em; font-weight: 600; margin: .6rem 0 0; }

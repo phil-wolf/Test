@@ -212,7 +212,76 @@
 
   /* ---------------- Embeds ---------------- */
   var EMBEDS = { quiz: renderQuiz, calculator: renderCalculator, checklist: renderChecklist,
-    static: function (box, data) { box.innerHTML = data.html; } };
+    directory: renderDirectory };
+
+  /* ---------- Resource directory ----------
+     Built from content/directory.json. On the online preview, listings saved with
+     "Edit listings" arrive in window.CourseDirectoryEdits (category id -> listings). */
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function miniInline(t) {   // same marks as the content files: **bold**, *italic*, [PHILIP TO VERIFY ...]
+    return esc(t)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      .replace(/(^|[^\w*])\*([^\s*](?:[^*]*[^\s*])?)\*(?![\w*])/g, '$1<em>$2</em>')
+      .replace(/\[PHILIP TO VERIFY[^\]]*\]/g, function (m) { return '<mark class="verify">' + m + '</mark>'; });
+  }
+  function dirSlug(t) { return String(t).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'listing'; }
+  function trackedUrl(url, tracking, name) {
+    // Add UTM parameters + utm_content=<company slug>. Uses & if there is already a query string.
+    // Short links (bit.ly etc.) get them too.
+    var hash = '', i = url.indexOf('#');
+    if (i >= 0) { hash = url.slice(i); url = url.slice(0, i); }
+    var params = [];
+    Object.keys(tracking || {}).forEach(function (k) {
+      if (k !== 'utm_content') params.push(encodeURIComponent(k) + '=' + encodeURIComponent(tracking[k]));
+    });
+    params.push('utm_content=' + encodeURIComponent(dirSlug(name)));
+    var sepr = url.indexOf('?') < 0 ? '?' : (/[?&]$/.test(url) ? '' : '&');
+    return url + sepr + params.join('&') + hash;
+  }
+  function renderDirectory(box, data) {
+    var ov = window.CourseDirectoryEdits || {};
+    var h = [];
+    if (data.intro_html) h.push('<p>' + data.intro_html + '</p>');
+    if (data.disclosure_html) h.push('<p class="dir-disclosure">' + data.disclosure_html + '</p>');
+    data.groups.forEach(function (g) {
+      h.push('<section class="dir-group"><h2>' + g.title_html + '</h2>');
+      g.categories.forEach(function (c) {
+        var list = Array.isArray(ov[c.id]) ? ov[c.id] : c.listings;
+        h.push('<div class="dir-cat" id="dir-' + esc(c.id) + '"><h3>' + c.name_html + '</h3>');
+        if (c.diy_html) h.push('<p class="dir-diy"><strong>Start DIY:</strong> ' + c.diy_html + '</p>');
+        if (!list.length) h.push('<p class="dir-empty">Listings coming soon.</p>');
+        else {
+          h.push('<ul class="dir-cards">');
+          list.forEach(function (li) {
+            var tag = li.sponsored ? 'Sponsored' : String(li.label || '').trim();
+            var tagHtml = tag ? '<span class="dir-tag' + (li.sponsored ? ' is-sponsored' : '') + '">' + esc(tag) + '</span>' : '';
+            var link = li.url && /^https?:\/\//i.test(li.url)
+              ? '<a class="dir-link" href="' + esc(trackedUrl(li.url, data.tracking, li.name)) + '" target="_blank" rel="' +
+                (li.sponsored ? 'sponsored noopener' : 'noopener') + '">Visit site<span class="sr-only">: ' + esc(li.name) +
+                ' (opens in a new tab)</span></a>'
+              : '<p class="dir-nourl">' + (li.url_note ? miniInline(li.url_note) : 'Website coming soon.') + '</p>';
+            h.push('<li class="dir-card"><div class="dir-card-head"><h4>' + esc(li.name) + '</h4>' + tagHtml + '</div>' +
+              (li.blurb ? '<p>' + miniInline(li.blurb) + '</p>' : '') + link + '</li>');
+          });
+          h.push('</ul>');
+        }
+        h.push('</div>');
+      });
+      h.push('</section>');
+    });
+    var lw = data.list_with_us || {};
+    if (lw.label_html) {
+      h.push(lw.url
+        ? '<p class="dir-listwithus"><a href="' + esc(lw.url) + '" target="_blank" rel="noopener">' + lw.label_html +
+          '<span class="sr-only"> (opens in a new tab)</span></a></p>'
+        : '<p class="dir-listwithus">' + lw.label_html + ' ' + (lw.note_html || '') + '</p>');
+    }
+    box.innerHTML = h.join('');
+  }
 
   /* Self-check: one Yes / Somewhat / Not yet row per statement, scored live. Not graded. */
   function renderChecklist(box, data) {

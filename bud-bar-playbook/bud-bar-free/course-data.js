@@ -2,8 +2,8 @@
 window.COURSE_DATA = {
  "id": "com.cashom.budbar.free",
  "title": "Bud Bar Business Playbook: Is a Bud Bar Business Right for You?",
- "version": "1.0.11",
- "built": "2026-12-26 16:42",
+ "version": "1.0.12",
+ "built": "2026-12-26 18:23",
  "completion": "quiz",
  "passing_score": 80,
  "logo_mark": "cashom-mark.png",
@@ -612,9 +612,198 @@ window.COURSE_DATA = {
      "title_html": "Resource directory",
      "blocks": [
       {
-       "embed": "static",
+       "embed": "directory",
        "data": {
-        "html": "<p>Providers that work with cannabis service businesses, grouped by what you need first.</p><p class=\"dir-disclosure\">Listings marked Sponsored paid to appear here. We list only providers that say they serve cannabis service businesses, but policies change. Confirm before you sign up.</p><section class=\"dir-group\"><h2>Must have before your first event</h2><div class=\"dir-cat\" id=\"dir-insurance\"><h3>Insurance</h3><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-banking\"><h3>Business banking</h3><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-payments\"><h3>Payment processing</h3><p class=\"dir-empty\">Listings coming soon.</p></div></section><section class=\"dir-group\"><h2>Can start DIY, upgrade later</h2><div class=\"dir-cat\" id=\"dir-accounting\"><h3>Accounting and bookkeeping</h3><p class=\"dir-diy\"><strong>Start DIY:</strong> A spreadsheet updated after every event</p><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-booking-tools\"><h3>Booking, invoicing, and email tools</h3><p class=\"dir-diy\"><strong>Start DIY:</strong> Free tiers of tools that allow cannabis businesses</p><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-website\"><h3>Website</h3><p class=\"dir-diy\"><strong>Start DIY:</strong> A simple website builder that allows cannabis services</p><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-listing-sites\"><h3>Listing sites</h3><p class=\"dir-diy\"><strong>Start DIY:</strong> Free listings first</p><p class=\"dir-empty\">Listings coming soon.</p></div></section><section class=\"dir-group\"><h2>Equipment and supplies</h2><div class=\"dir-cat\" id=\"dir-glassware\"><h3>Glassware and glass blowers</h3><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-papers\"><h3>Rolling papers and cones</h3><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-vaporizers\"><h3>Vaporizers and dab rigs</h3><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-accessories\"><h3>Grinders, trays, and accessories</h3><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-custom-branded\"><h3>Custom branded accessories</h3><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-odor-control\"><h3>Odor control and air purifiers</h3><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-storage\"><h3>Storage and lockable cases</h3><p class=\"dir-empty\">Listings coming soon.</p></div></section><section class=\"dir-group\"><h2>Business services</h2><div class=\"dir-cat\" id=\"dir-attorneys\"><h3>Cannabis attorneys</h3><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-staffing\"><h3>Staffing agencies</h3><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-marketing\"><h3>Marketing and SEO agencies that take cannabis clients</h3><p class=\"dir-empty\">Listings coming soon.</p></div><div class=\"dir-cat\" id=\"dir-branding\"><h3>Branding and design</h3><p class=\"dir-empty\">Listings coming soon.</p></div></section><section class=\"dir-group\"><h2>Education</h2><div class=\"dir-cat\" id=\"dir-education\"><h3>Education and certification</h3><ul class=\"dir-cards\"><li class=\"dir-card\"><div class=\"dir-card-head\"><h4>CashoM</h4><span class=\"dir-tag\">Our program</span></div><p><mark class=\"verify\">[PHILIP TO VERIFY — one line on CashoM]</mark></p><p class=\"dir-nourl\"><mark class=\"verify\">[PHILIP TO VERIFY — URL]</mark></p></li><li class=\"dir-card\"><div class=\"dir-card-head\"><h4>THC ServePro</h4><span class=\"dir-tag\">Our program</span></div><p><mark class=\"verify\">[PHILIP TO VERIFY — one line on THC ServePro]</mark></p><p class=\"dir-nourl\"><mark class=\"verify\">[PHILIP TO VERIFY — URL]</mark></p></li></ul></div></section><p class=\"dir-listwithus\">Want your company listed? <mark class=\"verify\">[PHILIP TO VERIFY — contact URL]</mark></p>"
+        "source": "content/directory.json",
+        "intro_html": "Providers that work with cannabis service businesses, grouped by what you need first.",
+        "disclosure_html": "Listings marked Sponsored paid to appear here. We list only providers that say they serve cannabis service businesses, but policies change. Confirm before you sign up.",
+        "tracking": {
+         "utm_source": "budbar-playbook",
+         "utm_medium": "directory",
+         "utm_campaign": "free-course"
+        },
+        "list_with_us": {
+         "label_html": "Want your company listed?",
+         "url": "",
+         "note_html": "<mark class=\"verify\">[PHILIP TO VERIFY — contact URL]</mark>"
+        },
+        "groups": [
+         {
+          "title_html": "Must have before your first event",
+          "categories": [
+           {
+            "id": "insurance",
+            "name_html": "Insurance",
+            "name": "Insurance",
+            "diy_html": "",
+            "listings": []
+           },
+           {
+            "id": "banking",
+            "name_html": "Business banking",
+            "name": "Business banking",
+            "diy_html": "",
+            "listings": []
+           },
+           {
+            "id": "payments",
+            "name_html": "Payment processing",
+            "name": "Payment processing",
+            "diy_html": "",
+            "listings": []
+           }
+          ]
+         },
+         {
+          "title_html": "Can start DIY, upgrade later",
+          "categories": [
+           {
+            "id": "accounting",
+            "name_html": "Accounting and bookkeeping",
+            "name": "Accounting and bookkeeping",
+            "diy_html": "A spreadsheet updated after every event",
+            "listings": []
+           },
+           {
+            "id": "booking-tools",
+            "name_html": "Booking, invoicing, and email tools",
+            "name": "Booking, invoicing, and email tools",
+            "diy_html": "Free tiers of tools that allow cannabis businesses",
+            "listings": []
+           },
+           {
+            "id": "website",
+            "name_html": "Website",
+            "name": "Website",
+            "diy_html": "A simple website builder that allows cannabis services",
+            "listings": []
+           },
+           {
+            "id": "listing-sites",
+            "name_html": "Listing sites",
+            "name": "Listing sites",
+            "diy_html": "Free listings first",
+            "listings": []
+           }
+          ]
+         },
+         {
+          "title_html": "Equipment and supplies",
+          "categories": [
+           {
+            "id": "glassware",
+            "name_html": "Glassware and glass blowers",
+            "name": "Glassware and glass blowers",
+            "diy_html": "",
+            "listings": []
+           },
+           {
+            "id": "papers",
+            "name_html": "Rolling papers and cones",
+            "name": "Rolling papers and cones",
+            "diy_html": "",
+            "listings": []
+           },
+           {
+            "id": "vaporizers",
+            "name_html": "Vaporizers and dab rigs",
+            "name": "Vaporizers and dab rigs",
+            "diy_html": "",
+            "listings": []
+           },
+           {
+            "id": "accessories",
+            "name_html": "Grinders, trays, and accessories",
+            "name": "Grinders, trays, and accessories",
+            "diy_html": "",
+            "listings": []
+           },
+           {
+            "id": "custom-branded",
+            "name_html": "Custom branded accessories",
+            "name": "Custom branded accessories",
+            "diy_html": "",
+            "listings": []
+           },
+           {
+            "id": "odor-control",
+            "name_html": "Odor control and air purifiers",
+            "name": "Odor control and air purifiers",
+            "diy_html": "",
+            "listings": []
+           },
+           {
+            "id": "storage",
+            "name_html": "Storage and lockable cases",
+            "name": "Storage and lockable cases",
+            "diy_html": "",
+            "listings": []
+           }
+          ]
+         },
+         {
+          "title_html": "Business services",
+          "categories": [
+           {
+            "id": "attorneys",
+            "name_html": "Cannabis attorneys",
+            "name": "Cannabis attorneys",
+            "diy_html": "",
+            "listings": []
+           },
+           {
+            "id": "staffing",
+            "name_html": "Staffing agencies",
+            "name": "Staffing agencies",
+            "diy_html": "",
+            "listings": []
+           },
+           {
+            "id": "marketing",
+            "name_html": "Marketing and SEO agencies that take cannabis clients",
+            "name": "Marketing and SEO agencies that take cannabis clients",
+            "diy_html": "",
+            "listings": []
+           },
+           {
+            "id": "branding",
+            "name_html": "Branding and design",
+            "name": "Branding and design",
+            "diy_html": "",
+            "listings": []
+           }
+          ]
+         },
+         {
+          "title_html": "Education",
+          "categories": [
+           {
+            "id": "education",
+            "name_html": "Education and certification",
+            "name": "Education and certification",
+            "diy_html": "",
+            "listings": [
+             {
+              "name": "CashoM",
+              "blurb": "[PHILIP TO VERIFY — one line on CashoM]",
+              "url": "",
+              "url_note": "[PHILIP TO VERIFY — URL]",
+              "sponsored": false,
+              "label": "Our program"
+             },
+             {
+              "name": "THC ServePro",
+              "blurb": "[PHILIP TO VERIFY — one line on THC ServePro]",
+              "url": "",
+              "url_note": "[PHILIP TO VERIFY — URL]",
+              "sponsored": false,
+              "label": "Our program"
+             }
+            ]
+           }
+          ]
+         }
+        ]
        }
       }
      ]

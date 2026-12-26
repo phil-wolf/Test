@@ -185,7 +185,9 @@ To see exactly what the course sent, open the registration's details or launch h
 
 ### Adding a company to the Resource directory
 
-Edit only `content/directory.json`, then run `python build.py`. Add an entry to a category's `"listings"`:
+**Easiest: use the form on the online preview page.** Go to the Resource directory screen and click **Edit listings** (only people with edit access see it). Pick a category, then add, edit or remove companies: name, one-line description, website, and a **Sponsored** checkbox (or an optional tag such as "Our program"). Click **Save listings**. Everyone with the link sees them right away, marked "Listings edited on this page". When you're ready, ask Claude to **"apply my edits"**: the listings are copied into `content/directory.json` and the zip is rebuilt. Or just tell Claude in plain words what to add.
+
+**Or edit the file yourself:** change only `content/directory.json`, then run `python build.py`. Add an entry to a category's `"listings"`:
 
 ```json
 { "name": "Acme Event Insurance", "blurb": "One line on what they offer.",
@@ -195,6 +197,6 @@ Edit only `content/directory.json`, then run `python build.py`. Add an entry to 
 - `"sponsored": true` shows a **Sponsored** tag and marks the link `rel="sponsored"`. Otherwise the tag shows `"label"`, or nothing if it is empty.
 - Every link automatically gets the `"tracking"` UTM parameters plus `utm_content` (the company name as a slug, e.g. `acme-event-insurance`), even short links.
 - A category with no listings shows "Listings coming soon." To remove a company, delete its entry.
-- The directory can't be edited on the online preview page; it changes only through this file.
+- "Edit text" mode doesn't change the directory; use **Edit listings** instead.
 
 Go through **`VERIFY_LIST.md`**. It lists every `[PHILIP TO VERIFY]` item with file, line and screen. Fix each in the content file, delete the marker, and rebuild; the list updates itself. Also replace the placeholder link `https://example.com/bud-bar-playbook` in `content/free/09-next-steps.md` and `content/paid-sample/03-sample-complete.md`.

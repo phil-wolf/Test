@@ -77,11 +77,15 @@
   /* ---------- Badge on edited screens (everyone sees it) ---------- */
   window.addEventListener('course:rendered', function (e) {
     var s = e.detail.screen;
-    if (!edits[s.key]) return;
+    var hasDir = screenHasDir(s);
+    if (listBtn) listBtn.hidden = !hasDir || editing;
+    var text = edits[s.key] ? 'Edited on this page · not in the SCORM zip yet'
+      : (hasDir && Object.keys(window.CourseDirectoryEdits).length ? 'Listings edited on this page · not in the SCORM zip yet' : '');
+    if (!text) return;
     var h1 = document.getElementById('screen-title');
     var badge = document.createElement('span');
     badge.className = 'edited-badge';
-    badge.textContent = 'Edited on this page · not in the SCORM zip yet';
+    badge.textContent = text;
     h1.parentNode.insertBefore(badge, h1);
   });
 
@@ -197,9 +201,10 @@
     revertBtn.hidden = !edits[P().current().key];
     bar.hidden = false;
     closeLink();
-    say('Click any outlined text to change it. Quiz, calculator and tables of data stay as they are.');
+    say('Click any outlined text to change it. Quiz, calculator, directory and tables of data stay as they are.');
     editBtn.textContent = 'Editing…';
     editBtn.disabled = true;
+    if (listBtn) listBtn.hidden = true;
     h1.focus();
   }
   function noEnter(e) { if (e.key === 'Enter') e.preventDefault(); }
@@ -272,6 +277,221 @@
     b.hidden = false;
   }
 
+  /* ---------- Resource directory: "Edit listings" form ----------
+     Saved as one document (kind "directory") holding only the categories that
+     differ from content/directory.json. apply_edits.py copies them into that file. */
+  window.CourseDirectoryEdits = window.CourseDirectoryEdits || {};
+  var dirSaved = false, dlg = null, listBtn = null, work = null, editIndex = -1;
+  var DIR_DOC = docId('directory');
+
+  function dirBlock() {
+    for (var m = 0; m < C.modules.length; m++)
+      for (var s = 0; s < C.modules[m].screens.length; s++) {
+        var bl = C.modules[m].screens[s].blocks;
+        for (var b = 0; b < bl.length; b++) if (bl[b].embed === 'directory') return bl[b].data;
+      }
+    return null;
+  }
+  function screenHasDir(s) { return !!(s && s.blocks.some(function (b) { return b.embed === 'directory'; })); }
+  function allCats() {
+    var d = dirBlock(), out = [];
+    if (d) d.groups.forEach(function (g) { g.categories.forEach(function (c) { out.push(c); }); });
+    return out;
+  }
+  function str(v, max) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max); }
+  function normListing(li) {
+    var url = str(li.url, 500);
+    return { name: str(li.name, 120), blurb: str(li.blurb, 300), url: /^https?:\/\//i.test(url) ? url : '',
+             url_note: str(li.url_note, 200), sponsored: li.sponsored === true, label: li.sponsored === true ? '' : str(li.label, 40) };
+  }
+  function cleanDirCats(cats) {
+    var out = {};
+    if (!cats || typeof cats !== 'object') return out;
+    allCats().forEach(function (c) {
+      if (Array.isArray(cats[c.id])) out[c.id] = cats[c.id].filter(function (x) { return x && x.name; }).slice(0, 50).map(normListing);
+    });
+    return out;
+  }
+  function effective(c) {
+    var o = window.CourseDirectoryEdits[c.id];
+    return (Array.isArray(o) ? o : c.listings).map(normListing);
+  }
+
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function field(id, labelText, input, hint) {
+    var w = el('div', { 'class': 'dir-field' });
+    var l = el('label', { 'for': id }, labelText);
+    input.id = id;
+    w.append(l, input);
+    if (hint) { var h = el('p', { 'class': 'dir-hint', id: id + '-hint' }, hint); input.setAttribute('aria-describedby', h.id); w.appendChild(h); }
+    return w;
+  }
+
+  var f = {};
+  function buildDialog() {
+    dlg = el('dialog', { id: 'dir-dialog', 'class': 'dir-dialog', 'aria-labelledby': 'dir-dlg-title' });
+    var form = el('form', { 'class': 'dir-form', novalidate: '' });
+    form.addEventListener('submit', function (e) { e.preventDefault(); addOrUpdate(); });
+    form.appendChild(el('h2', { id: 'dir-dlg-title' }, 'Edit directory listings'));
+    form.appendChild(el('p', { 'class': 'dir-hint' }, 'Saved listings show for everyone with this link. Ask Claude to "apply my edits" to add them to the SCORM zip.'));
+
+    f.cat = el('select');
+    var d = dirBlock();
+    d.groups.forEach(function (g) {
+      var og = el('optgroup', { label: g.title_html.replace(/<[^>]+>/g, '') });
+      g.categories.forEach(function (c) { og.appendChild(el('option', { value: c.id }, c.name)); });
+      f.cat.appendChild(og);
+    });
+    f.cat.addEventListener('change', function () { clearForm(); renderCurrent(); });
+    form.appendChild(field('dir-f-cat', 'Category', f.cat));
+
+    form.appendChild(el('h3', {}, 'Listings in this category'));
+    f.current = el('ul', { 'class': 'dir-current' });
+    form.appendChild(f.current);
+
+    var fs = el('fieldset', { 'class': 'dir-fs' });
+    f.legend = el('legend', {}, 'Add a listing');
+    fs.appendChild(f.legend);
+    f.name = el('input', { type: 'text', maxlength: '120', autocomplete: 'organization' });
+    f.blurb = el('textarea', { rows: '2', maxlength: '300' });
+    f.url = el('input', { type: 'text', inputmode: 'url', maxlength: '500', placeholder: 'acme.com/quote', autocomplete: 'url' });
+    f.sponsored = el('input', { type: 'checkbox', id: 'dir-f-sponsored' });
+    f.label = el('input', { type: 'text', maxlength: '40', placeholder: 'e.g. Our program' });
+    fs.append(field('dir-f-name', 'Company name (required)', f.name),
+      field('dir-f-blurb', 'One-line description', f.blurb),
+      field('dir-f-url', 'Website', f.url, 'Tracking codes are added automatically. Leave empty if they have no site yet.'));
+    var cb = el('label', { 'class': 'dir-check', 'for': 'dir-f-sponsored' });
+    cb.append(f.sponsored, document.createTextNode(' Sponsored (they paid to be listed)'));
+    fs.appendChild(cb);
+    f.labelWrap = field('dir-f-label', 'Tag (optional)', f.label, 'Shown on the card when not sponsored. Leave empty for no tag.');
+    fs.appendChild(f.labelWrap);
+    f.sponsored.addEventListener('change', function () { f.labelWrap.hidden = f.sponsored.checked; });
+    var row = el('div', { 'class': 'dir-row' });
+    f.addBtn = el('button', { type: 'submit', 'class': 'btn btn-primary btn-small' }, 'Add listing');
+    var clr = el('button', { type: 'button', 'class': 'btn btn-secondary btn-small' }, 'Clear form');
+    clr.addEventListener('click', clearForm);
+    row.append(f.addBtn, clr);
+    fs.appendChild(row);
+    form.appendChild(fs);
+
+    f.status = el('p', { 'class': 'dir-status', role: 'status', 'aria-live': 'polite' });
+    form.appendChild(f.status);
+    var acts = el('div', { 'class': 'dir-row dir-actions' });
+    f.revert = el('button', { type: 'button', 'class': 'btn btn-secondary btn-small' }, 'Revert all listings to original');
+    f.revert.addEventListener('click', revertDir);
+    var cancel = el('button', { type: 'button', 'class': 'btn btn-secondary btn-small' }, 'Cancel');
+    cancel.addEventListener('click', function () { dlg.close(); });
+    var saveB = el('button', { type: 'button', 'class': 'btn btn-primary btn-small' }, 'Save listings');
+    saveB.addEventListener('click', saveDir);
+    acts.append(f.revert, el('span', { 'class': 'grow' }), cancel, saveB);
+    form.appendChild(acts);
+    dlg.appendChild(form);
+    document.body.appendChild(dlg);
+  }
+
+  function sayDir(t) { f.status.textContent = t; }
+  function clearForm() {
+    editIndex = -1;
+    f.name.value = f.blurb.value = f.url.value = f.label.value = '';
+    f.sponsored.checked = false; f.labelWrap.hidden = false;
+    f.legend.textContent = 'Add a listing';
+    f.addBtn.textContent = 'Add listing';
+  }
+  function renderCurrent() {
+    var list = work[f.cat.value] || [];
+    f.current.innerHTML = '';
+    if (!list.length) { f.current.appendChild(el('li', { 'class': 'dir-none' }, 'No listings yet. This category shows "Listings coming soon."')); return; }
+    list.forEach(function (li, i) {
+      var row = el('li');
+      var tag = li.sponsored ? 'Sponsored' : li.label;
+      row.appendChild(el('span', { 'class': 'dir-cur-name' }, li.name + (tag ? ' · ' + tag : '')));
+      var eb = el('button', { type: 'button', 'class': 'btn btn-secondary btn-small', 'aria-label': 'Edit ' + li.name }, 'Edit');
+      eb.addEventListener('click', function () { loadListing(i); });
+      var rb = el('button', { type: 'button', 'class': 'btn btn-secondary btn-small', 'aria-label': 'Remove ' + li.name }, 'Remove');
+      rb.addEventListener('click', function () {
+        list.splice(i, 1);
+        if (editIndex === i) clearForm(); else if (editIndex > i) editIndex--;
+        renderCurrent();
+        sayDir('Removed ' + li.name + '. Click Save listings to keep this change.');
+      });
+      row.append(eb, rb);
+      f.current.appendChild(row);
+    });
+  }
+  function loadListing(i) {
+    var li = work[f.cat.value][i];
+    editIndex = i;
+    f.name.value = li.name; f.blurb.value = li.blurb; f.url.value = li.url;
+    f.sponsored.checked = li.sponsored; f.label.value = li.label; f.labelWrap.hidden = li.sponsored;
+    f.legend.textContent = 'Edit ' + li.name;
+    f.addBtn.textContent = 'Update listing';
+    f.name.focus();
+  }
+  function addOrUpdate() {
+    var name = str(f.name.value, 120);
+    if (!name) { sayDir('Enter a company name.'); f.name.focus(); return; }
+    var url = str(f.url.value, 500).replace(/\s/g, '');
+    if (url && !/^https?:\/\//i.test(url)) url = 'https://' + url;
+    if (url && !/^https?:\/\/[^\/\s.]+\.[^\/\s]+/i.test(url)) { sayDir('That website doesn\'t look right. Example: acme.com/quote'); f.url.focus(); return; }
+    var list = work[f.cat.value];
+    var prev = editIndex >= 0 ? list[editIndex] : null;
+    var li = normListing({ name: name, blurb: f.blurb.value, url: url, sponsored: f.sponsored.checked, label: f.label.value,
+                           url_note: url ? '' : (prev ? prev.url_note : '') });
+    if (prev) list[editIndex] = li; else list.push(li);
+    sayDir((prev ? 'Updated ' : 'Added ') + name + '. Click Save listings to keep this change.');
+    clearForm();
+    renderCurrent();
+  }
+
+  function openDir() {
+    if (!dlg) buildDialog();
+    work = {};
+    allCats().forEach(function (c) { work[c.id] = effective(c); });
+    clearForm();
+    renderCurrent();
+    f.revert.hidden = !dirSaved;
+    sayDir('');
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    f.cat.focus();
+  }
+
+  function saveDir() {
+    var changed = {};
+    allCats().forEach(function (c) {
+      if (JSON.stringify(work[c.id]) !== JSON.stringify(c.listings.map(normListing))) changed[c.id] = work[c.id];
+    });
+    var ref = col.doc(DIR_DOC);
+    var none = !Object.keys(changed).length;
+    sayDir('Saving…');
+    var job = none
+      ? (dirSaved ? ref.delete() : Promise.resolve())
+      : ref.set({ course: C.id, kind: 'directory', source: dirBlock().source, categories: changed,
+                  course_version: C.version, updated_at: new Date().toISOString() });
+    job.then(function () {
+      window.CourseDirectoryEdits = changed;
+      dirSaved = !none;
+      dlg.close();
+      P().rerender();
+      showNote(none ? 'Listings match the original. Nothing saved.'
+        : 'Listings saved. Everyone with this link now sees them. Ask Claude to "apply my edits" to update the SCORM zip.');
+    }, function (err) { failed(err); sayDir(status ? status.textContent : 'Could not save.'); });
+  }
+  function revertDir() {
+    sayDir('Reverting…');
+    col.doc(DIR_DOC).delete().then(function () {
+      window.CourseDirectoryEdits = {};
+      dirSaved = false;
+      dlg.close();
+      P().rerender();
+      showNote('Directory listings reverted to the original.');
+    }, function (err) { failed(err); sayDir(status ? status.textContent : 'Could not revert.'); });
+  }
+
   /* ---------- Connect to the page's shared store ---------- */
   var editBtn = document.createElement('button');
   editBtn.type = 'button';
@@ -281,16 +501,23 @@
 
   function applySnapshot(snap) {
     var before = JSON.stringify(edits[P().current().key] || null);
+    var dirBefore = JSON.stringify(window.CourseDirectoryEdits);
+    var dirNext = {};
+    dirSaved = false;
     Object.keys(edits).forEach(function (k) { delete edits[k]; });
     snap.docs.forEach(function (d) {
       var v = d.data();
+      if (v && v.course === C.id && v.kind === 'directory') { dirNext = cleanDirCats(v.categories); dirSaved = true; return; }
       if (!v || v.course !== C.id || typeof v.key !== 'string') return;
       edits[v.key] = {
         title_html: clean(String(v.title_html || '')),
         blocks: Array.isArray(v.blocks) ? v.blocks.map(function (h) { return typeof h === 'string' ? clean(h) : null; }) : []
       };
     });
-    if (!editing && JSON.stringify(edits[P().current().key] || null) !== before) P().rerender();
+    window.CourseDirectoryEdits = dirNext;
+    var dirChanged = JSON.stringify(dirNext) !== dirBefore && screenHasDir(P().current());
+    var dlgOpen = dlg && dlg.open;
+    if (!editing && !dlgOpen && (dirChanged || JSON.stringify(edits[P().current().key] || null) !== before)) P().rerender();
   }
 
   if (!window.claude || typeof window.claude.use !== 'function') return;   // local file or SCORM: no edit mode
@@ -304,6 +531,15 @@
       if (!can) return;
       buildToolbar();
       document.getElementById('top-actions').insertBefore(editBtn, document.getElementById('menu-btn'));
+      if (dirBlock()) {
+        listBtn = document.createElement('button');
+        listBtn.type = 'button';
+        listBtn.className = 'btn btn-primary btn-small';
+        listBtn.textContent = 'Edit listings';
+        listBtn.addEventListener('click', openDir);
+        listBtn.hidden = !screenHasDir(P().current());
+        document.getElementById('top-actions').insertBefore(listBtn, editBtn);
+      }
     });
   }).catch(function () { /* no edit mode */ });
 })();

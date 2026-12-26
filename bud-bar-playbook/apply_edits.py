@@ -223,7 +223,8 @@ def load_edits(path):
 
     def walk(x):
         if isinstance(x, dict):
-            if "key" in x and "blocks" in x and "course" in x:
+            if ("key" in x and "blocks" in x and "course" in x) or \
+                    (x.get("kind") == "directory" and isinstance(x.get("categories"), dict)):
                 found.append(x)
             else:
                 for v in x.values():
@@ -288,14 +289,59 @@ def apply(edits, check=False):
     return changed, problems
 
 
+def _listing(li):
+    """One directory listing, in the same field order as content/directory.json."""
+    out = {"name": str(li.get("name", "")).strip(), "blurb": str(li.get("blurb") or "").strip(),
+           "url": str(li.get("url") or "").strip()}
+    if str(li.get("url_note") or "").strip() and not out["url"]:
+        out["url_note"] = str(li["url_note"]).strip()
+    out["sponsored"] = li.get("sponsored") is True
+    out["label"] = "" if out["sponsored"] else str(li.get("label") or "").strip()
+    return out
+
+
+def apply_directory(docs, check=False):
+    """Copy listings saved with the preview page's "Edit listings" form into directory.json."""
+    changed, problems = [], []
+    for doc in docs:
+        src = (ROOT / str(doc.get("source") or "content/directory.json")).resolve()
+        if (ROOT / "content") not in src.parents or src.suffix != ".json" or not src.exists():
+            problems.append(f"directory edits point to an unknown file: {doc.get('source')!r}")
+            continue
+        data = json.loads(src.read_text(encoding="utf-8"))
+        cats = {c.get("id"): c for g in data.get("groups", []) for c in g.get("categories", [])}
+        rel = src.relative_to(ROOT).as_posix()
+        hits = []
+        for cid, listings in doc["categories"].items():
+            if cid not in cats:
+                problems.append(f"{rel}: no category with id {cid!r}; those listings were skipped")
+                continue
+            new = [_listing(li) for li in listings if isinstance(li, dict) and str(li.get("name", "")).strip()]
+            if new != [_listing(li) for li in cats[cid].get("listings", [])]:
+                cats[cid]["listings"] = new
+                hits.append(cats[cid].get("name", cid))
+        if hits:
+            changed.append(f"{rel} — listings in: " + ", ".join(hits))
+            if not check:
+                src.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return changed, problems
+
+
 def main():
     ap = argparse.ArgumentParser(description="Apply preview-page edits to /content.")
     ap.add_argument("edits_json")
     ap.add_argument("--check", action="store_true", help="report only; change nothing")
     args = ap.parse_args()
-    edits = load_edits(args.edits_json)
+    found = load_edits(args.edits_json)
+    edits = [e for e in found if "blocks" in e]
+    dir_docs = [e for e in found if e.get("kind") == "directory"]
     changed, problems = apply(edits, args.check)
-    print(f"{len(edits)} saved edit(s) found.")
+    c2, p2 = apply_directory(dir_docs, args.check)
+    changed += c2
+    problems += p2
+    if dir_docs:
+        print(f"{len(dir_docs)} saved directory listing edit(s) found.")
+    print(f"{len(edits)} saved text edit(s) found.")
     for c in changed:
         print(("  would update " if args.check else "  updated ") + c)
     for p in problems:
