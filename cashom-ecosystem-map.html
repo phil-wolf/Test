@@ -239,6 +239,8 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
 .ftc-note .nb-i { font-size: 12px; line-height: 1; }
 .ftc-note .nb-n:empty { display: none; }
 .ft .ftc-b.ftc-docs { margin-left: 3px; }
+.ft .ftc.ft-nbtns { opacity: 1; white-space: nowrap; margin-left: 6px; display: inline-block; }
+.ft .ft-nbtns .ftc-b.ftc-todo { margin-left: 0; }
 .ft .ftc-docs.has { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
 .todo-pop {
   position: fixed; z-index: 25; width: min(380px, calc(100vw - 32px)); box-sizing: border-box;
@@ -314,6 +316,9 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
 .m-t { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .m-grp li.done .m-t { color: var(--muted); text-decoration: line-through; }
 .m-empty { color: var(--muted); font-style: italic; }
+.m-arch-h { margin-top: 6px; font: 700 10.5px/1.2 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.m-grp.arch .m-gh { border-bottom-color: var(--line); }
+.m-arch-tag { font: 600 11px/1 var(--font-ui); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 3px 7px; vertical-align: 2px; white-space: nowrap; }
 .tp-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font: 600 12px/1.2 var(--font-ui); color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .ft .ftc { transition: none; } }
 /* side grab bars for resizing width */
@@ -952,7 +957,8 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
         nb.innerHTML = '<span class="nb-i" aria-hidden="true">📝</span><span class="nb-n"></span>';
         const db = ftBtn('docs', '', '', ' ftc ftc-note ftc-docs');
         db.innerHTML = '<span class="nb-i" aria-hidden="true">🔗</span><span class="nb-n"></span>';
-        name.append(nb, db); noteBadge(tr);
+        const pair = document.createElement('span'); pair.className = 'ftc ft-nbtns'; pair.contentEditable = 'false';
+        pair.append(nb, db); name.append(pair); noteBadge(tr);
       }
     });
     const add = document.createElement('span');
@@ -1055,7 +1061,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       if (!canWrite) return;
       const tr = rowByKey(bk), prev = shared.get(bk) || {};
       const body = { name: tr ? rowName(tr) : (prev.name || 'Bucket'), order: tr ? trackerRows().indexOf(tr) : (prev.order ?? 999),
-        items, docs, updatedAt: Date.now() };
+        items, docs, updatedAt: Date.now(), ...(!tr && prev.archived ? { archived: true, archivedAt: prev.archivedAt || Date.now() } : {}) };
       shared.set(bk, body);
       soft ? softWrite(bk, body) : queueWrite(bk, body);
     } else {
@@ -1114,7 +1120,8 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       title: typeof o.title === 'string' && o.title.trim() ? o.title.slice(0, 200) : docLabel(safeUrl(o.url)), url: safeUrl(o.url)
     }));
     return { name: typeof v.name === 'string' ? v.name.slice(0, 200) : 'Bucket', order: Number.isFinite(v.order) ? v.order : 999,
-      items, docs, updatedAt: Number.isFinite(v.updatedAt) ? v.updatedAt : 0 };
+      items, docs, updatedAt: Number.isFinite(v.updatedAt) ? v.updatedAt : 0,
+      ...(v.archived === true ? { archived: true, archivedAt: Number.isFinite(v.archivedAt) ? v.archivedAt : 0 } : {}) };
   }
   async function startShared() {
     if (!window.claude || typeof window.claude.use !== 'function') return;
@@ -1160,12 +1167,12 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     trackerRows().forEach(tr => {
       if (shared.has(rowKey(tr))) return;
       const n = rowName(tr).toLowerCase(), boardKeys = new Set(trackerRows().map(rowKey));
-      const k = [...shared.keys()].find(k => !boardKeys.has(k) && shared.get(k).name.trim().toLowerCase() === n);
+      const k = [...shared.keys()].find(k => !boardKeys.has(k) && !shared.get(k).archived && shared.get(k).name.trim().toLowerCase() === n);
       if (k) { tr.dataset.bk = k; adopted = true; }
     });
     if (adopted) { commit(); refreshBadges(); }
     const onBoard = new Set(trackerRows().map(rowKey)), byName = new Map();
-    shared.forEach((v, k) => { const n = v.name.trim().toLowerCase(); if (!byName.has(n)) byName.set(n, []); byName.get(n).push(k); });
+    shared.forEach((v, k) => { if (v.archived) return; const n = v.name.trim().toLowerCase(); if (!byName.has(n)) byName.set(n, []); byName.get(n).push(k); });
     byName.forEach(keys => {
       const keep = keys.length > 1 && keys.find(k => onBoard.has(k)); if (!keep) return;
       const texts = new Set(shared.get(keep).items.map(i => i.t.trim()));
@@ -1176,12 +1183,25 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       });
     });
   }
-  function syncNames() {           // keep each shared list's bucket name and order in step with the tracker
+  function reconcileRows(before) {  // after undo/redo: buckets that left the tracker are completed, ones that came back are active
     if (!shared || !canWrite) return;
+    const now = new Set(trackerRows().map(rowKey));
+    before.forEach(bk => {
+      const d = shared.get(bk);
+      if (now.has(bk) || !d || d.archived) return;
+      const body = { ...d, archived: true, archivedAt: Date.now(), updatedAt: Date.now() };
+      shared.set(bk, body); queueWrite(bk, body);
+    });
+    syncNames(true); renderAllTodo();
+  }
+  function syncNames(revive) {     // keep each shared list's bucket name and order in step with the tracker;
+    if (!shared || !canWrite) return; // revive (undo/redo only): a completed bucket back on the tracker is active again
     trackerRows().forEach((tr, i) => {
       const bk = rowKey(tr), d = shared.get(bk);
-      if (d && !isPending(bk) && (d.name !== rowName(tr) || d.order !== i)) {
+      if (d && d.archived && !revive) return;
+      if (d && !isPending(bk) && (d.name !== rowName(tr) || d.order !== i || d.archived)) {
         const body = { ...d, name: rowName(tr), order: i, updatedAt: Date.now() };
+        delete body.archived; delete body.archivedAt;
         shared.set(bk, body); queueWrite(bk, body);
       }
     });
@@ -1347,9 +1367,10 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
   let mFilter = 'all';
   function masterGroups() {
     const g = [];
-    if (shared) shared.forEach((v, bk) => g.push({ bk, name: v.name, order: v.order, items: v.items, docs: v.docs || [] }));
+    if (shared) shared.forEach((v, bk) => g.push({ bk, name: v.name, order: v.order, items: v.items, docs: v.docs || [], archived: !!v.archived, archivedAt: v.archivedAt || 0 }));
     else trackerRows().forEach((tr, i) => g.push({ bk: rowKey(tr), name: rowName(tr), order: i, items: localItems(tr), docs: localDocs(tr) }));
-    return g.filter(x => x.items.some(i => i.t.trim()) || x.docs.length).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+    return g.filter(x => x.items.some(i => i.t.trim()) || x.docs.length)
+      .sort((a, b) => (a.archived - b.archived) || (a.archived ? b.archivedAt - a.archivedAt : a.order - b.order) || a.name.localeCompare(b.name));
   }
   function renderMaster() {
     const ro = readOnly(), groups = masterGroups();
@@ -1366,9 +1387,13 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       const items = g.items.filter(i => i.t.trim() && (mFilter === 'all' || (mFilter === 'done') === i.done));
       if (!items.length && !(mFilter === 'all' && g.docs.length)) return;
       const gd = g.items.filter(i => i.t.trim() && i.done).length, gt = g.items.filter(i => i.t.trim()).length;
-      const sec = document.createElement('section'); sec.className = 'm-grp';
+      if (g.archived && !frag.some(n => n.classList.contains('m-arch-h'))) {
+        const ah = document.createElement('div'); ah.className = 'm-arch-h'; ah.textContent = 'Completed buckets'; frag.push(ah);
+      }
+      const sec = document.createElement('section'); sec.className = 'm-grp' + (g.archived ? ' arch' : '');
       const h = document.createElement('div'); h.className = 'm-gh';
       const nm = document.createElement('h3'); nm.textContent = g.name;
+      if (g.archived) { const tag = document.createElement('span'); tag.className = 'm-arch-tag'; tag.textContent = g.archivedAt ? 'Completed ' + fmtDay(g.archivedAt) : 'Completed'; nm.append(' ', tag); }
       const ct = document.createElement('span'); ct.className = 'm-gc'; ct.textContent = `${gd}/${gt} done`;
       const bar = document.createElement('span'); bar.className = 'm-gbar'; const fill = document.createElement('i'); fill.style.width = (gt ? Math.round(gd / gt * 100) : 0) + '%'; bar.append(fill);
       h.append(nm);
@@ -1470,7 +1495,16 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
       cells.forEach(td => { const cs = td.querySelectorAll('.chk'); if (cs.length > 1) cs[cs.length - 1].remove(); });
     } else if (act === 'del-row' && tr) {
       if (tbody.querySelectorAll('tr').length <= 1) return toast('The tracker keeps at least one row.');
+      const bk = rowKey(tr), name = rowName(tr), d = shared && shared.get(bk);
+      const kept = d ? d.items.some(i => i.t.trim()) || d.docs.length : localItems(tr).length || localDocs(tr).length;
       tr.remove();
+      if (d && canWrite) {
+        const body = { ...d, name, archived: true, archivedAt: Date.now(), updatedAt: Date.now() };
+        shared.set(bk, body); queueWrite(bk, body);
+      }
+      if (kept) setTimeout(() => toast(d && canWrite
+        ? `“${name}” removed. Its to-dos and links are kept in ☑ To-do list under Completed buckets.`
+        : `“${name}” removed. Its to-dos and links were saved only in this browser: Ctrl/Cmd+Z brings them back.`), 0);
     } else if (act === 'add-row' && tbody) {
       tbody.insertAdjacentHTML('beforeend', ftRowHtml('New bucket', '25 min', '2 h 5 min', 1, newId('b')));
     } else return;
@@ -1551,6 +1585,7 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     conns = data.connections.map(c => ({ ...c, bend: c.bend ? { ...c.bend } : undefined }));
     renderConnections();
     renderKeys(data.keys || []);
+    if (shared) renderAllTodo();
   }
 
   /* ---------------- key tabs (legend) ---------------- */
@@ -1950,15 +1985,19 @@ svg.lines { position: absolute; left: 0; top: 0; width: 8280px; height: 5480px; 
     commit();
     if (!undoStack.length) return toast('Nothing to undo');
     redoStack.push(saved);
+    const before = trackerRows().map(rowKey);
     restoreSnap(undoStack.pop());
+    reconcileRows(before);
   }
   function redo() {
     commit();
     if (!redoStack.length) return toast('Nothing to redo');
     undoStack.push(saved);
     const s = redoStack.pop(), keep = redoStack.slice();
+    const before = trackerRows().map(rowKey);
     restoreSnap(s);
     redoStack.length = 0; redoStack.push(...keep); syncButtons();
+    reconcileRows(before);
   }
   undoBtn.addEventListener('click', undo);
   redoBtn.addEventListener('click', redo);
