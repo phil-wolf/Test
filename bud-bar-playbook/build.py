@@ -17,6 +17,7 @@ import shutil
 import sys
 import zipfile
 from pathlib import Path
+from urllib.parse import quote, urlsplit, urlunsplit
 from xml.etree import ElementTree as ET
 from xml.sax.saxutils import escape as xml_escape
 
@@ -159,8 +160,89 @@ def load_json(path):
         raise BuildError(f"{path.relative_to(ROOT)} is not valid JSON (line {e.lineno}, column {e.colno}): {e.msg}")
 
 
+def slugify(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "listing"
+
+
+def tracked_url(url, tracking, name):
+    """Append UTM parameters (plus utm_content=<company slug>) to a listing URL.
+    Uses & when the URL already has a query string. Short links get them too."""
+    params = dict(tracking or {})
+    params["utm_content"] = slugify(name)
+    extra = "&".join(f"{quote(str(k), safe='')}={quote(str(v), safe='')}" for k, v in params.items())
+    parts = urlsplit(url)
+    query = f"{parts.query}&{extra}" if parts.query else extra
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, query, parts.fragment))
+
+
+def render_directory(data, rel):
+    """Resource directory: groups > categories > listing cards. Built as static HTML."""
+    esc = lambda t: html.escape(str(t), quote=True)
+    tracking = data.get("tracking") or {}
+    out = []
+    if data.get("intro_html"):
+        out.append(f'<p>{inline(data["intro_html"])}</p>')
+    if data.get("disclosure_html"):
+        out.append(f'<p class="dir-disclosure">{inline(data["disclosure_html"])}</p>')
+    groups = data.get("groups") or []
+    if not groups:
+        raise BuildError(f"{rel}: no \"groups\" found")
+    for gi, g in enumerate(groups, 1):
+        if not g.get("title"):
+            raise BuildError(f"{rel}: group {gi} needs a \"title\"")
+        out.append(f'<section class="dir-group"><h2>{inline(g["title"])}</h2>')
+        for c in g.get("categories") or []:
+            if not c.get("name"):
+                raise BuildError(f"{rel}: a category in \"{g['title']}\" needs a \"name\"")
+            out.append(f'<div class="dir-cat" id="dir-{esc(c.get("id") or slugify(c["name"]))}">'
+                       f'<h3>{inline(c["name"])}</h3>')
+            if c.get("diy_html"):
+                out.append(f'<p class="dir-diy"><strong>Start DIY:</strong> {inline(c["diy_html"])}</p>')
+            listings = c.get("listings") or []
+            if not listings:
+                out.append('<p class="dir-empty">Listings coming soon.</p>')
+            else:
+                out.append('<ul class="dir-cards">')
+                for li in listings:
+                    name = li.get("name", "").strip()
+                    if not name:
+                        raise BuildError(f"{rel}: a listing in \"{c['name']}\" needs a \"name\"")
+                    if not isinstance(li.get("sponsored", False), bool):
+                        raise BuildError(f"{rel}: \"sponsored\" for {name} must be true or false")
+                    sponsored = li.get("sponsored", False)
+                    tag = "Sponsored" if sponsored else (li.get("label") or "").strip()
+                    tag_html = (f'<span class="dir-tag{" is-sponsored" if sponsored else ""}">{esc(tag)}</span>'
+                                if tag else "")
+                    url = (li.get("url") or "").strip()
+                    if url:
+                        if not url.startswith(("http://", "https://")):
+                            raise BuildError(f"{rel}: url for {name} must start with https://")
+                        rel_attr = "sponsored noopener" if sponsored else "noopener"
+                        link = (f'<a class="dir-link" href="{esc(tracked_url(url, tracking, name))}" '
+                                f'target="_blank" rel="{rel_attr}">Visit site<span class="sr-only">: '
+                                f'{esc(name)} (opens in a new tab)</span></a>')
+                    else:
+                        link = f'<p class="dir-nourl">{inline(li.get("url_note") or "Website coming soon.")}</p>'
+                    blurb = f'<p>{inline(li["blurb"])}</p>' if li.get("blurb") else ""
+                    out.append(f'<li class="dir-card"><div class="dir-card-head"><h4>{esc(name)}</h4>{tag_html}</div>'
+                               f'{blurb}{link}</li>')
+                out.append('</ul>')
+            out.append('</div>')
+        out.append('</section>')
+    lw = data.get("list_with_us") or {}
+    if lw.get("label"):
+        lw_url = (lw.get("url") or "").strip()
+        if lw_url:
+            out.append(f'<p class="dir-listwithus"><a href="{esc(lw_url)}" target="_blank" rel="noopener">'
+                       f'{inline(lw["label"])}<span class="sr-only"> (opens in a new tab)</span></a></p>')
+        else:
+            out.append(f'<p class="dir-listwithus">{inline(lw["label"])} '
+                       f'{inline(lw.get("url_note") or "")}</p>')
+    return "".join(out)
+
+
 def handle_embed(kind, fname, label, ctx, where):
-    path = ctx["dir"] / fname
+    path = (ctx["dir"] / fname).resolve()
     data = load_json(path)
     rel = path.relative_to(ROOT)
 
@@ -238,7 +320,12 @@ def handle_embed(kind, fname, label, ctx, where):
             "note_html": inline(data.get("note", "")),
         }}
 
-    raise BuildError(f"{where}: unknown embed [[{kind}:...]] (use quiz, calculator, checklist, state-table, or download)")
+    if kind == "directory":
+        # Static HTML, but sent as an embed so it can't be changed by on-page editing:
+        # the directory is edited only in its JSON file.
+        return {"embed": "static", "data": {"html": render_directory(data, rel)}}
+
+    raise BuildError(f"{where}: unknown embed [[{kind}:...]] (use quiz, calculator, checklist, directory, state-table, or download)")
 
 
 def render_form(data, cfg):

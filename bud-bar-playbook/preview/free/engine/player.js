@@ -211,7 +211,8 @@
   function closeMenuIfOverlay() { if (!wide.matches) setMenu(false); }
 
   /* ---------------- Embeds ---------------- */
-  var EMBEDS = { quiz: renderQuiz, calculator: renderCalculator, checklist: renderChecklist };
+  var EMBEDS = { quiz: renderQuiz, calculator: renderCalculator, checklist: renderChecklist,
+    static: function (box, data) { box.innerHTML = data.html; } };
 
   /* Self-check: one Yes / Somewhat / Not yet row per statement, scored live. Not graded. */
   function renderChecklist(box, data) {

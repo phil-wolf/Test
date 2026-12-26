@@ -1,0 +1,173 @@
+{
+  "_help": "Resource directory shown near the end of the free course. To add a company, add an entry to a category's \"listings\": {\"name\", \"blurb\", \"url\", \"sponsored\": true/false, \"label\"}. Sponsored listings show a \"Sponsored\" tag; others show \"label\" (leave it empty for no tag). Links get the \"tracking\" UTM parameters plus utm_content=<company name slug> automatically. \"url_note\" is shown when \"url\" is empty. Empty categories show \"Listings coming soon.\" Run python build.py after editing.",
+  "intro_html": "Providers that work with cannabis service businesses, grouped by what you need first.",
+  "disclosure_html": "Listings marked Sponsored paid to appear here. We list only providers that say they serve cannabis service businesses, but policies change. Confirm before you sign up.",
+  "tracking": {
+    "utm_source": "budbar-playbook",
+    "utm_medium": "directory",
+    "utm_campaign": "free-course"
+  },
+  "list_with_us": {
+    "label": "Want your company listed?",
+    "url": "",
+    "url_note": "[PHILIP TO VERIFY — contact URL]"
+  },
+  "groups": [
+    {
+      "title": "Must have before your first event",
+      "categories": [
+        {
+          "id": "insurance",
+          "name": "Insurance",
+          "diy_html": "",
+          "listings": []
+        },
+        {
+          "id": "banking",
+          "name": "Business banking",
+          "diy_html": "",
+          "listings": []
+        },
+        {
+          "id": "payments",
+          "name": "Payment processing",
+          "diy_html": "",
+          "listings": []
+        }
+      ]
+    },
+    {
+      "title": "Can start DIY, upgrade later",
+      "categories": [
+        {
+          "id": "accounting",
+          "name": "Accounting and bookkeeping",
+          "diy_html": "A spreadsheet updated after every event",
+          "listings": []
+        },
+        {
+          "id": "booking-tools",
+          "name": "Booking, invoicing, and email tools",
+          "diy_html": "Free tiers of tools that allow cannabis businesses",
+          "listings": []
+        },
+        {
+          "id": "website",
+          "name": "Website",
+          "diy_html": "A simple website builder that allows cannabis services",
+          "listings": []
+        },
+        {
+          "id": "listing-sites",
+          "name": "Listing sites",
+          "diy_html": "Free listings first",
+          "listings": []
+        }
+      ]
+    },
+    {
+      "title": "Equipment and supplies",
+      "categories": [
+        {
+          "id": "glassware",
+          "name": "Glassware and glass blowers",
+          "diy_html": "",
+          "listings": []
+        },
+        {
+          "id": "papers",
+          "name": "Rolling papers and cones",
+          "diy_html": "",
+          "listings": []
+        },
+        {
+          "id": "vaporizers",
+          "name": "Vaporizers and dab rigs",
+          "diy_html": "",
+          "listings": []
+        },
+        {
+          "id": "accessories",
+          "name": "Grinders, trays, and accessories",
+          "diy_html": "",
+          "listings": []
+        },
+        {
+          "id": "custom-branded",
+          "name": "Custom branded accessories",
+          "diy_html": "",
+          "listings": []
+        },
+        {
+          "id": "odor-control",
+          "name": "Odor control and air purifiers",
+          "diy_html": "",
+          "listings": []
+        },
+        {
+          "id": "storage",
+          "name": "Storage and lockable cases",
+          "diy_html": "",
+          "listings": []
+        }
+      ]
+    },
+    {
+      "title": "Business services",
+      "categories": [
+        {
+          "id": "attorneys",
+          "name": "Cannabis attorneys",
+          "diy_html": "",
+          "listings": []
+        },
+        {
+          "id": "staffing",
+          "name": "Staffing agencies",
+          "diy_html": "",
+          "listings": []
+        },
+        {
+          "id": "marketing",
+          "name": "Marketing and SEO agencies that take cannabis clients",
+          "diy_html": "",
+          "listings": []
+        },
+        {
+          "id": "branding",
+          "name": "Branding and design",
+          "diy_html": "",
+          "listings": []
+        }
+      ]
+    },
+    {
+      "title": "Education",
+      "categories": [
+        {
+          "id": "education",
+          "name": "Education and certification",
+          "diy_html": "",
+          "listings": [
+            {
+              "name": "CashoM",
+              "blurb": "[PHILIP TO VERIFY — one line on CashoM]",
+              "url": "",
+              "url_note": "[PHILIP TO VERIFY — URL]",
+              "sponsored": false,
+              "label": "Our program"
+            },
+            {
+              "name": "THC ServePro",
+              "blurb": "[PHILIP TO VERIFY — one line on THC ServePro]",
+              "url": "",
+              "url_note": "[PHILIP TO VERIFY — URL]",
+              "sponsored": false,
+              "label": "Our program"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

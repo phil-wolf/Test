@@ -88,6 +88,23 @@ th, td { border: 1px solid var(--border-rosegold); padding: .55rem .7rem; text-a
 thead th { background: var(--surface-soft); color: var(--text-heading); font-weight: 600; }
 tbody th { color: var(--text-heading); font-weight: 600; }
 .download { margin: .5rem 0 1rem; }
+.dir-disclosure { font-size: .92rem; background: var(--surface); border-left: 4px solid var(--border-rosegold); padding: .6rem .8rem; border-radius: var(--radius); }
+.dir-group { margin: 1.6rem 0 0; }
+.dir-group h2 { font-size: 1.15rem; margin: 0 0 .6rem; padding-bottom: .25rem; border-bottom: 2px solid var(--border-rosegold); text-align: left; }
+.dir-cat { background: var(--surface); border: 1px solid var(--border-rosegold); border-radius: var(--radius); padding: .8rem 1rem .9rem; margin: 0 0 .75rem; }
+.dir-cat h3 { font-size: 1rem; margin: 0 0 .3rem; color: var(--text-heading); }
+.dir-diy { font-size: .92rem; margin: 0 0 .4rem; }
+.dir-empty { margin: .2rem 0 0; font-style: italic; }
+.dir-cards { list-style: none; margin: .5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .6rem; }
+.dir-card { background: var(--surface-soft); border-radius: var(--radius); padding: .7rem .8rem; min-width: 0; }
+.dir-card p { margin: .3rem 0; }
+.dir-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; }
+.dir-card h4 { margin: 0; font-size: 1rem; color: var(--text-heading); overflow-wrap: anywhere; }
+.dir-tag { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .5rem; border-radius: 999px; border: 1px solid var(--accent); color: var(--text-heading); background: var(--surface); }
+.dir-tag.is-sponsored { background: var(--accent); color: var(--on-accent); }
+.dir-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--accent); }
+.dir-nourl { font-size: .92rem; }
+.dir-listwithus { margin-top: 1.2rem; font-weight: 600; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Quiz */

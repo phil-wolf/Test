@@ -37,6 +37,7 @@ All wording lives in `content/`. You never need to touch HTML or JavaScript.
 
 ```
 content/
+  directory.json              Resource directory listings and sponsors (see below)
   free/
     course.json               title, version, passing score, module order
     01-what-is-a-bud-bar.md   one Markdown file per module
@@ -80,6 +81,7 @@ Normal paragraph text. **bold**, *italic*, [link text](https://example.com)
 [[calculator:calculator.json]]          <- interactive pieces ("embeds")
 [[quiz:quiz.json]]
 [[checklist:self-check.json]]           <- ungraded Yes / Somewhat / Not yet self-check
+[[directory:../directory.json]]         <- Resource directory, built from content/directory.json
 [[state-table:state-table.json]]
 [[download:intake-form.json|Button text]]
 ```
@@ -180,5 +182,19 @@ To see exactly what the course sent, open the registration's details or launch h
 - **Fonts:** Montserrat, bundled in `brand/fonts/` under the SIL Open Font License (license file included).
 
 ## 5. Before real learners see this
+
+### Adding a company to the Resource directory
+
+Edit only `content/directory.json`, then run `python build.py`. Add an entry to a category's `"listings"`:
+
+```json
+{ "name": "Acme Event Insurance", "blurb": "One line on what they offer.",
+  "url": "https://acme.example/quote", "sponsored": true, "label": "" }
+```
+
+- `"sponsored": true` shows a **Sponsored** tag and marks the link `rel="sponsored"`. Otherwise the tag shows `"label"`, or nothing if it is empty.
+- Every link automatically gets the `"tracking"` UTM parameters plus `utm_content` (the company name as a slug, e.g. `acme-event-insurance`), even short links.
+- A category with no listings shows "Listings coming soon." To remove a company, delete its entry.
+- The directory can't be edited on the online preview page; it changes only through this file.
 
 Go through **`VERIFY_LIST.md`**. It lists every `[PHILIP TO VERIFY]` item with file, line and screen. Fix each in the content file, delete the marker, and rebuild; the list updates itself. Also replace the placeholder link `https://example.com/bud-bar-playbook` in `content/free/09-next-steps.md` and `content/paid-sample/03-sample-complete.md`.
